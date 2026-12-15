@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer}
   <header><div class="wrap hero"><div>
     <h1>SSP class slides</h1>
     <p>Student Success Program. Pick your course, choose a module, and present it in class. Each one follows Connect, Coach and Check, with a timer for each part.</p>
-    <div class="howto"><span><b>← →</b> or clicker to move</span><span><b>F</b> full screen</span><span><b>G</b> all slides</span><span><b>T</b> start or pause timer</span><span><b>N</b> pick a student</span><span><b>Esc</b> back to modules</span></div>
+    <div class="howto"><span><b>← →</b> or clicker to move</span><span><b>F</b> full screen</span><span><b>G</b> all slides</span><span><b>T</b> start or pause timer</span><span><b>N</b> pick a student</span><span><b>V</b> virtual teacher (M&amp;M)</span><span><b>Esc</b> back to modules</span></div>
   </div>
   <svg class="heroart" viewBox="0 0 420 260" aria-hidden="true">
    <circle cx="330" cy="70" r="34" fill="#f2b705"/>
@@ -78,6 +78,30 @@ button{font:inherit;cursor:pointer}
 #cnt{color:#c9d3e3;padding:0 4px;white-space:nowrap}
 #tmr{font-variant-numeric:tabular-nums;font-weight:700}
 #tmr.run{background:#1f5c3d!important}#tmr.low{background:#f2b705!important;color:#111a2b!important}#tmr.over{background:#b3261e!important}
+
+#bVT{background:#1f5c3d!important}#bVT.on{background:#f2b705!important;color:#111a2b!important;font-weight:700}
+#vt{display:flex;align-items:center;gap:16px;padding:10px 16px;background:#0e1a30;color:#eef2f8;border-top:3px solid #f2b705}
+#vt[hidden]{display:none}
+#vt .av{width:74px;height:74px;flex:none}
+#vt .av svg{width:100%;height:100%;display:block}
+#vt .mo{transform-origin:50px 66px;transition:transform .1s}
+#vt.talk .mo{animation:vtm .32s infinite alternate}
+@keyframes vtm{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
+#vt.talk .av{animation:vtb 1.6s ease-in-out infinite}
+@keyframes vtb{50%{transform:translateY(-3px)}}
+#vt .vb{flex:1;min-width:0;background:#fff;color:#111a2b;border-radius:14px;padding:10px 16px;position:relative}
+#vt .vb:before{content:"";position:absolute;left:-9px;top:24px;border:9px solid transparent;border-left:0;border-right-color:#fff}
+#vt .vn{font-size:13px;color:#5a6475;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#vt .vn b{color:#16325c}
+#vtSt{font-weight:700;color:#1f5c3d;font-variant-numeric:tabular-nums}
+#vtSt.low{color:#b3261e}
+#vtCap{font-size:20px;line-height:1.35;margin-top:2px;min-height:27px}
+#vt .vc{display:flex;gap:6px;flex-wrap:wrap;max-width:460px;justify-content:flex-end}
+#vt .vc button{background:#1d2d4a;border:0;color:#fff;border-radius:8px;min-height:40px;padding:0 12px;font-size:14px}
+#vt .vc button:hover{background:#2a3e63}
+#vt .vc #vtN{background:#f2b705;color:#111a2b;font-weight:700}
+#vt .vc #vtX{background:#5c1f1f}
+@media (prefers-reduced-motion:reduce){#vt.talk .mo,#vt.talk .av{animation:none}}
 #stagewrap{flex:1;display:grid;place-items:center;overflow:hidden;position:relative}
 #stage{width:1280px;height:720px;transform-origin:center;position:absolute;left:50%;top:50%}
 #prog{height:5px;background:#1d2d4a}#prog i{display:block;height:100%;background:var(--yel);transition:width .2s}
@@ -92,11 +116,13 @@ button{font:inherit;cursor:pointer}
     <button id="bNext" aria-label="Next slide">›</button>
     <button id="tmr" aria-label="Timer">⏱ --:--</button>
     <button id="bGrid">Slides</button>
+    <button id="bVT" hidden title="Virtual teacher (V)">🧑‍🏫 Virtual teacher</button>
     <button id="bTools">Tools</button>
     <button id="bFull">Full screen</button>
   </div>
   <div id="prog"><i></i></div>
   <div id="stagewrap"><div id="tapL"></div><div id="stage"></div><div id="tapR"></div></div>
+  <div id="vt" hidden role="region" aria-label="Virtual teacher" aria-live="polite"><div class="av"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1f5c3d"/><path d="M14 100c4-20 18-28 36-28s32 8 36 28z" fill="#16325c"/><path d="M42 72l8 10 8-10z" fill="#fff"/><circle cx="50" cy="46" r="24" fill="#f5c9a0"/><path d="M25 44c0-18 10-26 25-26s25 8 25 26c-4-8-10-12-16-13-6 6-20 9-34 13z" fill="#2b1d16"/><circle cx="41" cy="48" r="3" fill="#111a2b"/><circle cx="59" cy="48" r="3" fill="#111a2b"/><circle cx="41" cy="48" r="7.5" fill="none" stroke="#16325c" stroke-width="2"/><circle cx="59" cy="48" r="7.5" fill="none" stroke="#16325c" stroke-width="2"/><path d="M48.5 48h3" stroke="#16325c" stroke-width="2"/><circle cx="34" cy="57" r="3.5" fill="#f2a08a" opacity=".6"/><circle cx="66" cy="57" r="3.5" fill="#f2a08a" opacity=".6"/><ellipse class="mo" cx="50" cy="61" rx="6" ry="3.2" fill="#8a2c2c"/><circle cx="80" cy="20" r="11" fill="#f2b705"/><path d="M75 20l4 4 7-8" fill="none" stroke="#111a2b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="vb"><div class="vn"><b>Teacher Joy</b><span>Virtual teacher</span><span id="vtSt"></span></div><div id="vtCap"></div></div><div class="vc"><button id="vtP">⏸ Pause</button><button id="vtR">↺ Repeat</button><button id="vtA">+1 min</button><button id="vtN">Next ›</button><button id="vtX">✕ Stop</button></div></div>
 </div>
 
 <style>
@@ -1768,15 +1794,18 @@ function show(){
   st.querySelectorAll(".enx").forEach(b=>b.onclick=e=>{e.stopPropagation();openM(+b.dataset.n,0)});
   st.querySelectorAll(".ehome").forEach(b=>b.onclick=e=>{e.stopPropagation();closeM()});
   const h=`m${cur+1}-${idx+1}`;if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h);
+  if(VT.on)vtSlide();
 }
 function rev(td){td.classList.add("on");td.textContent=td.classList.contains("R")?td.dataset.y:td.dataset.n}
 function openM(mi,si){
   cur=mi;slides=build(mi);idx=Math.max(0,Math.min(si,slides.length-1));
   $("dName").textContent=`SSP ${M[mi].c} · ${M[mi].code} · ${M[mi].title}`;course=M[mi].c;
   $("deck").classList.add("on");document.body.style.overflow="hidden";
+  if(VT.on&&!isMM(M[mi]))vtStop();VT.planFor=-1;$("bVT").hidden=!isMM(M[mi]);
   scale();show();
 }
 function closeM(){
+  vtStop();
   $("deck").classList.remove("on");$("ov").hidden=true;document.body.style.overflow="";
   history.replaceState(null,"","#ssp"+course);home();
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
@@ -1795,6 +1824,115 @@ function tick(){
   const b=$("bigt");b.textContent=txt;b.className=tLeft<0?"over":tLeft<=60?"low":"";
 }
 $("tmr").onclick=()=>{if(!tInt)return;if(tRun){tRun=false}else{tRun=true;tEnd=Date.now()+tLeft*1000}tick()};
+
+
+/* ---------- Virtual teacher (for M&M sessions) ---------- */
+const SY=window.speechSynthesis||null;
+const VT={on:false,paused:false,greeted:false,lines:[],li:0,stage:"",left:0,int:null,tok:0,voice:null,plan:[],planFor:-1};
+const isMM=m=>/M&M/.test(m.code);
+function pickVoice(){if(!SY)return;const v=SY.getVoices().filter(x=>/^en[-_]/i.test(x.lang));
+  for(const re of [/Natural/i,/Google US English/i,/Samantha/i,/Aria|Jenny|Zira/i,/Google UK English Female/i]){const f=v.find(x=>re.test(x.name));if(f){VT.voice=f;return}}
+  VT.voice=v.find(x=>/en[-_]US/i.test(x.lang))||v[0]||null}
+if(SY){pickVoice();SY.onvoiceschanged=pickVoice}
+const clean=h=>String(h??"").replace(/<br\s*\/?>/gi,". ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"and").replace(/&[a-z]+;/g," ").replace(/M&M/g,"M and M").replace(/&/g," and ")
+  .replace(/\s*·\s*/g,", ").replace(/\s*[—–]\s*/g,", ").replace(/→/g," to ").replace(/(\d)\s*=\s*/g,"$1 means ").replace(/\be\.g\.,?/gi,"for example,").replace(/\bi\.e\.,?/gi,"that is,")
+  .replace(/#(\d)/g,"number $1").replace(/_{2,}/g," blank ").replace(/[“”"]/g,"").replace(/[✔✘✅☐⚡🔥💡]/gu,"").replace(/\s+/g," ").replace(/\s+([,.!?])/g,"$1").replace(/^[,\s]+/,"").trim();
+const sent=t=>{t=clean(t);if(!t)return[];if(!/[.!?:]$/.test(t))t+=".";return t.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/)};
+function script(s,m){
+  const L=[],add=(...a)=>a.forEach(x=>L.push(...sent(x))),note=n=>{if(n&&!/^\s*Teacher/i.test(n))add(n)};
+  const arr=x=>Array.isArray(x)?x:x?[x]:[];
+  switch(s.t){
+    case "cover":add("Hello, everyone! I am Teacher Joy, your virtual teacher for today.","Your teacher is doing one-on-one check-ins, so I will guide you in this session.","When your teacher calls your name, go to them. Your group will keep working.","Today's session is: "+m.title,"Please get your activity sheet and a pen.","Let's begin!");break;
+    case "obj":add("Here is what we will do today.");s.i.forEach((x,i)=>add("Number "+(i+1)+": "+x));if(s.mat)add("You will need: "+s.mat);break;
+    case "ph":add(`It is time for ${PH[s.p].toLowerCase()}. ${s.h}`);if(s.m)add(`You have ${s.m} minutes for this part.`);if(s.g)add("Our goal: "+s.g);add(...arr(s.x));note(s.n);break;
+    case "tx":add(s.h,...arr(s.x));if(s.big)add(s.big);arr(s.b).forEach(x=>add(x));note(s.n);break;
+    case "st":add(s.h,...arr(s.x),"Follow these steps.");s.s.forEach((x,i)=>{const[a,b]=Array.isArray(x)?x:[x];add("Step "+(i+1)+": "+a);if(b)add(b)});note(s.n);break;
+    case "cd":add(s.h,...arr(s.x));s.c.forEach(([a,b])=>{add(a);if(b)add(b)});note(s.n);break;
+    case "pr":add(s.h,...arr(s.x),"Write your answers on your activity sheet.");s.q.forEach(([q,h],i)=>{add("Question "+(i+1)+": "+q);if(h)add(h)});note(s.n);break;
+    case "rt":add(s.h,"Read each statement on the screen.","Rate yourself on your activity sheet using this scale. "+(s.sc||""),"Be honest. There are no wrong answers.");note(s.n);break;
+    case "tb":add(s.h,...arr(s.x),"Copy this table on your activity sheet and fill it in.");note(s.n);break;
+    case "wd":add(s.h,...arr(s.x));note(s.n);break;
+    case "rv":add(s.h,...arr(s.x),"Read each one and decide. I will show the answers soon.");break;
+    case "cmp":add(s.h,...arr(s.x),s.a[0]+". "+s.a[1],s.b[0]+". "+s.b[1]);note(s.n);break;
+    case "qt":add("Let's read this together.",s.x);if(s.s)add(s.s);break;
+    case "end":add("Great job, everyone!","You finished today's session.","Please keep your activity sheet and wait for your teacher.","Thank you for working so well today!");break;
+    default:add(s.h,...arr(s.x));
+  }
+  return L;
+}
+const WT={pr:3,rt:3,tb:3,st:2,wd:2,rv:2,cd:1,tx:1,cmp:1};
+const secs=lines=>lines.join(" ").split(/\s+/).length/2.4+lines.length*.4;
+function plan(){
+  const m=M[cur];VT.planFor=cur;VT.plan=slides.map(()=>0);
+  for(let i=0;i<slides.length;i++){
+    if(slides[i].t!=="ph")continue;
+    let j=i+1;while(j<slides.length&&slides[j].t!=="ph"&&slides[j].t!=="end")j++;
+    const grp=[];for(let k=i+1;k<j;k++)if(WT[slides[k].t])grp.push(k);
+    const sw=grp.reduce((a,k)=>a+WT[slides[k].t],0);if(!sw)continue;
+    let talk=0;for(let k=i;k<j;k++)talk+=secs(script(slides[k],m))+3;
+    const total=slides[i].m?slides[i].m*60:sw*90,work=Math.max(sw*30,total-talk);
+    grp.forEach(k=>VT.plan[k]=Math.max(30,Math.round(work*WT[slides[k].t]/sw/15)*15));
+  }
+}
+const fmt=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
+function vtStatus(t,low){const e=$("vtSt");e.textContent=t;e.className=low?"low":""}
+function vtTalk(on){$("vt").classList.toggle("talk",on)}
+function speak(t,tok,done){
+  $("vtCap").textContent=t;vtTalk(true);
+  let fin=false;const end=()=>{if(fin)return;fin=true;clearTimeout(safe);if(tok!==VT.tok||VT.paused)return;vtTalk(false);setTimeout(()=>{if(tok===VT.tok&&!VT.paused)done()},300)};
+  const safe=setTimeout(end,t.split(/\s+/).length*650+4000);
+  if(SY&&VT.voice!==false){const u=new SpeechSynthesisUtterance(t);if(VT.voice)u.voice=VT.voice;u.lang=VT.voice?.lang||"en-US";u.rate=.9;u.onend=end;u.onerror=end;SY.speak(u)}
+  else setTimeout(end,Math.max(1600,t.split(/\s+/).length*420));
+}
+function vtSlide(){
+  const tok=++VT.tok;clearInterval(VT.int);VT.int=null;if(SY)SY.cancel();vtTalk(false);
+  if(!VT.on)return;
+  if(VT.planFor!==cur)plan();
+  const s=slides[idx];let L=script(s,M[cur]);
+  if(!VT.greeted&&s.t!=="cover")L=sent("Hello, everyone! I am Teacher Joy, your virtual teacher. Your teacher is doing one-on-one check-ins, so I will guide the class for now.").concat(L);
+  VT.greeted=true;VT.lines=L;VT.li=0;VT.stage="talk";VT.paused=false;$("vtP").textContent="⏸ Pause";
+  vtStatus("Speaking");talkNext(tok);
+}
+function talkNext(tok){
+  if(tok!==VT.tok||!VT.on||VT.paused)return;
+  if(VT.li>=VT.lines.length){afterTalk(tok);return}
+  speak(VT.lines[VT.li],tok,()=>{VT.li++;talkNext(tok)});
+}
+function afterTalk(tok){
+  const s=slides[idx];
+  if(s.t==="end"){VT.stage="done";vtStatus("Session complete");return}
+  if(s.t==="ph"&&s.m)startT(s.m);
+  const w=VT.plan[idx]||0;
+  VT.stage=w?"work":"wait";VT.left=w||(s.t==="ph"?4:s.t==="qt"?8:5);
+  vtStatus(w?"Work time "+fmt(VT.left):"Next slide soon");
+  if(w)$("vtCap").textContent=s.t==="rv"?"Think about each one. I will show the answers when time is up.":"Work on your activity sheet. Next slide in "+fmt(VT.left)+".";
+  VT.int=setInterval(()=>{
+    if(VT.paused||tok!==VT.tok)return;
+    VT.left--;
+    if(VT.stage==="work"){vtStatus("Work time "+fmt(Math.max(0,VT.left)),VT.left<=60);
+      if(VT.left===60&&w>=120){speak("One minute left. Please finish your answer.",tok,()=>{})}
+      else if(VT.left>0&&!$("vt").classList.contains("talk"))$("vtCap").textContent=(s.t==="rv"?"Think about each one. Answers in ":"Work on your activity sheet. Next slide in ")+fmt(VT.left)+"."}
+    if(VT.left<=0){clearInterval(VT.int);VT.int=null;
+      if(VT.stage==="work"){
+        if(s.t==="rv"){$("stage").querySelectorAll(".rv td.a").forEach(rev);speak("Time is up! Here are the answers. Check your work.",tok,()=>{VT.stage="wait";VT.left=12;afterWait(tok)})}
+        else speak("Time is up! Let's move on.",tok,()=>vtNext(tok));
+      }else vtNext(tok)}
+  },1000);
+}
+function afterWait(tok){VT.int=setInterval(()=>{if(VT.paused||tok!==VT.tok)return;if(--VT.left<=0){clearInterval(VT.int);VT.int=null;vtNext(tok)}},1000)}
+function vtNext(tok){if(tok===VT.tok&&VT.on&&idx<slides.length-1)go(1)}
+function vtStart(){VT.on=true;VT.greeted=false;VT.planFor=-1;$("vt").hidden=false;$("bVT").classList.add("on");$("bVT").setAttribute("aria-pressed","true");scale();vtSlide()}
+function vtStop(){VT.on=false;VT.tok++;clearInterval(VT.int);VT.int=null;if(SY)SY.cancel();vtTalk(false);$("vt").hidden=true;$("bVT").classList.remove("on");$("bVT").setAttribute("aria-pressed","false");if($("deck").classList.contains("on"))scale()}
+function vtPause(){
+  if(!VT.on||VT.stage==="done")return;
+  VT.paused=!VT.paused;$("vtP").textContent=VT.paused?"▶ Resume":"⏸ Pause";
+  if(VT.paused){if(SY)SY.cancel();vtTalk(false);vtStatus("Paused")}
+  else if(VT.stage==="talk"){vtStatus("Speaking");talkNext(VT.tok)}
+  else vtStatus(VT.stage==="work"?"Work time "+fmt(VT.left):"Next slide soon");
+}
+$("bVT").onclick=()=>VT.on?vtStop():vtStart();
+$("vtX").onclick=vtStop;$("vtP").onclick=vtPause;$("vtR").onclick=vtSlide;$("vtN").onclick=()=>go(1);
+$("vtA").onclick=()=>{if(VT.stage==="work"||VT.stage==="wait"){VT.stage="work";VT.left+=60;vtStatus("Work time "+fmt(VT.left))}};
 
 /* ---------- Overview ---------- */
 function overview(){
@@ -1863,6 +2001,8 @@ document.addEventListener("keydown",e=>{
   else if(k==="f"||k==="F")$("bFull").click();
   else if(k==="g"||k==="G")overview();
   else if(k==="n"||k==="N"){openTools("pick");pick()}
+  else if((k==="v"||k==="V")&&isMM(M[cur]))$("bVT").click();
+  else if(k==="p"||k==="P"){if(VT.on)vtPause()}
   else if(k==="t"||k==="T"){const s=slides[idx];if(s.t==="ph"&&s.m&&!tInt)startT(s.m);else $("tmr").click()}
   else if(k==="Escape"&&!document.fullscreenElement)closeM();
 });
