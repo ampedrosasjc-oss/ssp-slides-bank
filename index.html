@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SSP 006 Class Slides</title>
-<meta name="claude:search" content="A module library and classroom slide presenter for SSP 2, SSP 006, SSP 008 and SSP 009 (Student Success Program), with a tab per course. Teachers pick a module from a grid grouped by I Want, I Can and I Belong, then present it full screen as Connect, Coach and Check slides with a phase timer and keyboard controls. Deep red and white design, like a lesson deck viewer.">
+<meta name="claude:search" content="A module library and classroom slide presenter for SSP 2, SSP 005, SSP 006, SSP 007, SSP 008 and SSP 009 (Student Success Program), with a tab per course. Teachers pick a module from a grid grouped by I Want, I Can and I Belong, then present it full screen as Connect, Coach and Check slides with a phase timer and keyboard controls. Dark blue, green and yellow design, like a lesson deck viewer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ button{font:inherit;cursor:pointer}
 .mod .ds{font-size:14px;color:var(--mut);line-height:1.4}
 .mod .ft{margin-top:auto;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;padding-top:8px}
 .mod .ft span:last-child{color:var(--ink);font-weight:600}
-.tabsw{padding:22px 20px 0}#tabs{display:flex;gap:10px;flex-wrap:wrap}.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 18px;min-height:56px;text-align:left;font-weight:700;font-size:18px}.tab small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.tab.on{background:var(--red);border-color:var(--red);color:#fff}.tab.on small{color:#dbe4f2}footer.home{padding:34px 20px 40px;color:var(--mut);font-size:13px;text-align:center}
+.tabsw{padding:22px 20px 0}#tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 18px;min-height:56px;text-align:left;font-weight:700;font-size:18px}.tab small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.tab.on{background:var(--red);border-color:var(--red);color:#fff}.tab.on small{color:#dbe4f2}footer.home{padding:34px 20px 40px;color:var(--mut);font-size:13px;text-align:center}
 </style>
 <div id="home">
   <header><div class="wrap hero"><div>
@@ -65,7 +65,7 @@ button{font:inherit;cursor:pointer}
   </div></header>
   <div class="wrap tabsw"><div id="tabs" role="group" aria-label="Course"></div></div>
   <div id="groups"></div>
-  <footer class="home">Content from the SSP 2, SSP 006, SSP 008 and SSP 009 Student Activity Sheets, Version 2627. This document is the property of PHINMA Education.</footer>
+  <footer class="home">Content from the SSP 2, SSP 005, SSP 006, SSP 007, SSP 008 and SSP 009 Student Activity Sheets, Version 2627. This document is the property of PHINMA Education.</footer>
 </div>
 
 <style>
@@ -1241,6 +1241,450 @@ const coverArt=g=>`<svg viewBox="0 0 400 400" class="art" aria-hidden="true"><ci
 <circle cx="335" cy="95" r="22" fill="#f2b705"/><circle cx="70" cy="300" r="14" fill="#fff" opacity=".6"/><circle cx="90" cy="85" r="8" fill="#f2b705"/></svg>`;
 const DECO=`<svg class="deco" viewBox="0 0 300 300" aria-hidden="true"><circle cx="190" cy="110" r="110" fill="var(--pc)" opacity=".07"/>${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>`<circle cx="${60+c*22}" cy="${170+r*22}" r="3.5" fill="var(--pc)" opacity=".25"/>`).join("")).join("")}</svg><svg class="deco2" viewBox="0 0 180 180" aria-hidden="true"><circle cx="70" cy="110" r="70" fill="#f2b705" opacity=".14"/></svg>`;
 
+/* ---------- SSP 005 (2nd year), Version 2627 ---------- */
+{
+const O6=M.find(m=>m.c==="006"&&m.g==="orient").s;
+const FEEL=M.find(m=>m.c==="006"&&m.g==="close").s.find(s=>s.t==="wd");
+const RADAR6=M.find(m=>m.c==="006"&&m.title.includes("Commitment Radar")).s;
+const SC4="1 = Not true at all · 2 = Slightly true · 3 = Mostly true · 4 = Very true";
+const OBJ_BP=["Identify the connection between my daily “grind” and my future career dreams.","Recognize my inner critic and practice shifting to a “growth mindset” after a setback.","Master one independent tool to track my tasks without needing reminders."];
+const MAT_BP="My curriculum guide or degree roadmap; a planner or phone calendar; pen and this activity sheet";
+const REF_BP="Experiential learning, self-regulated learning, academic resilience and reflective practice (Dweck & Yeager, 2021; Miller & Lovler, 2023; Tan & Park, 2025; Santiago et al., 2026).";
+const OBJ_NY=["Analyze how past mistakes and “not yet” behaviors have contributed to cognitive growth.","Apply “peace of mind” strategies and priority-filtering to manage the stress of the upcoming Period 2 exams.","Outline a concrete action plan for a difficult subject that aligns current study habits with a specific learning goal."];
+const CHECKIN="Your teacher may call you for a short one-on-one check-in while you work. This is normal and expected. Your group keeps going — you’ll rejoin after your check-in.";
+
+M.push(
+{c:"005",g:"orient",code:"Orientation",title:"Student Success Program Orientation",ds:"Get to know each other, what SSP is, the 3Cs and the SSP components.",s:O6},
+
+/* SAS 1 */
+{c:"005",g:"want",code:"SAS #1",title:"The “I Want” Blueprint",ds:"Design your degree around your passions and build an independence system.",s:[
+ {t:"obj",i:["Connect my passion to my degree so that I see a deeper sense of purpose in my studies.","Choose subjects and elective paths that align with my specific interests.","Manage my own schedule and deadlines independently without needing reminders."],mat:MAT_BP,ref:REF_BP},
+ {t:"ph",p:"connect",h:"Fueling the Fire",m:10,g:"Radical Alignment",x:"Your degree isn’t just a checklist of requirements. It’s a vehicle. Where are you pointing it? Let’s anchor everything in what you genuinely care about.",n:"The clearer your “why,” the easier it is to keep going when things get hard."},
+ {t:"pr",h:"Passion Pulse Check",q:[["What genuinely excites, energizes, or pulls your curiosity outside of schoolwork?","Creating things, solving problems, understanding people, building a business, community work, tech, arts…"],["The “Why” Link: “I want to finish this degree because it gives me the exact skills, credentials, or network to successfully…”","Even a dry, required subject builds something — logic, stamina, critical thinking. Find the overlap."]]},
+ {t:"ph",p:"coach",h:"Designing My Path",m:30,g:"Curriculum Architecture & Autonomy",x:"An “I Want” mindset means stepping up as the architect of your own education — making strategic choices that fit your life and goals, without anyone else holding you accountable."},
+ {t:"pr",h:"Step 1: Mapping My Custom Curricular Path",x:"Open your curriculum guide. Look for elective clusters, specialization tracks, or capstone projects.",q:[["The elective paths or specialized subjects closest to my interests are…"],["How I will tailor my upcoming projects or assignments to fit my personal interests","Is there an angle or topic in your next major project where you can bring your own passion?"]]},
+ {t:"cd",h:"Step 2: Building My Independence System",x:"You don’t need reminders when you own your schedule. Fill in the four cells.",col:2,c:[["Weekly Study Rhythm","Days I’m guarding for study (Mon–Sun). My peak-energy window."],["Study Time Blocks","My focused session length. Break length."],["No-Reminder Deadline System","Tool I’ll use to track deliverables. My “buffer deadline” rule (e.g., 24 hours early)."],["Low-Battery Plan","When I’m unmotivated, my minimum move is…"]]},
+ {t:"ph",p:"check",h:"Lock It In",m:10,g:"Immediate Ownership",x:"Good intentions don’t build dreams — deliberate, self-directed actions do. Write three concrete moves for this week. Not someday. This week."},
+ {t:"pr",h:"Three moves this week",q:[["One elective or subject path I want to research further this week","Name the elective, the track, or the professor you want to look up."],["One way I will manage my deadlines this week without anyone reminding me","“I will set a calendar alert for every submission 24 hours before it’s due.”"],["The ultimate life dream that makes all of this effort worth it","Go big. Write the dream, not the safe answer."]]},
+ {t:"qt",k:"Before you go",x:"“I am not studying just to clear a requirement. I am studying because I want to build a specific future, master a chosen field, and unlock my highest potential. The schedule is mine, the choices are mine, and the victory is mine.”"}
+]},
+
+/* SAS 2 */
+{c:"005",g:"want",code:"SAS #2 · Peer M&M I",title:"The Blueprint Debrief",ds:"Rate your Blueprint, troubleshoot with peers, and commit to one move.",s:[
+ {t:"obj",i:OBJ_BP,mat:MAT_BP,ref:REF_BP},
+ {t:"ph",p:"connect",h:"Look Back & Own Your Journey",m:10,g:"Honor What You’ve Built",x:"You’re almost at the finish line of your second year. Rate how strongly you’ve experienced each statement."},
+ {t:"rt",h:"Self-rating",sc:SC4,i:["I can clearly explain how my degree connects to something I genuinely care about outside of school.","I found meaning in at least one subject this semester because I linked it to my personal passion.","When things get hard, I remind myself why my degree matters to the future I want to build.","I have looked at my curriculum guide and identified elective paths that match my interests.","I choose how to approach my projects and assignments in ways that reflect what I actually care about.","I make active decisions about my academic direction instead of just following the default path.","I track my own deadlines without waiting for a teacher or classmate to remind me.","I have a personal system (planner, app, alarm, etc.) that keeps me on top of my schedule.","When I feel unmotivated, I have a minimum move I fall back on so I don’t fall behind.","I finish tasks ahead of time or with enough buffer that I don’t have to rush at the last minute."]},
+ {t:"pr",h:"Peer Session (4–5 minutes each)",x:"Share: “The rating I’m proudest of is [#] because… The one that surprised me was [#] because…” Your partner asks one follow-up: “What made that one hard?”",q:[["One thing I heard from my partner that I want to remember"]]},
+ {t:"ph",p:"coach",h:"Get Real & Troubleshoot",m:30,g:"Learn from Real Data",x:"Get honest about what actually happened since you built your Blueprint. Together, tell the difference between a system that broke and a mindset that needs shifting."},
+ {t:"cd",h:"Round 1: The Real-Life Blueprint Check (15 min)",col:2,c:[["Your turn to share","One thing from your Blueprint you actually tried this week — your passion-degree link, an elective choice, or your independence system. It doesn’t have to be a win. It just has to be real."],["Peer Support Protocol","When someone shares, ask: “Was it a <b>system issue</b> (time, tools, planning) or a <b>mindset issue</b> (motivation, confidence, distraction)?” Don’t fix — just help them name it."]]},
+ {t:"cd",h:"Round 2: The Reframe & Patch (15 min)",col:2,c:[["The Reframe","How do you turn what didn’t work into useful learning data?<br><i>“I learned I don’t actually know my elective options well — I need to open my curriculum guide this week.”</i>"],["The Blueprint Patch","Which part of your independence system needs a small fix?<br><i>“My deadline tracker isn’t working — I’ll switch to a physical planner by Friday.”</i>"]],n:CHECKIN},
+ {t:"ph",p:"check",h:"Lock It In & Commit",m:10,g:"Your Next Move",x:"Decide your next move — one specific action this week — and say it out loud in front of your group."},
+ {t:"pr",h:"My Blueprint Progress",q:[["Strategy Reflection: which part of your Blueprint did you actually attempt this week?"],["Future Connection: a challenge is coming this week. Which move from your Blueprint will you use to face it?"],["My Commitment: one specific action I will take this week to move my Blueprint forward"]],n:"Read #3 aloud to your partner; they initial as your witness. Then, as a group, choose one word for your collective mindset next week."},
+ {t:"qt",k:"Before you go",x:"“The Blueprint was always yours. You just needed your peers to help you own it.”",s:"You came back. You got real. You held each other accountable."}
+]},
+
+/* SAS 3 */
+{c:"005",g:"want",code:"SAS #3 · Peer M&M II",title:"Strengthening the Blueprint",ds:"Score your tool, stress-test your roadmap, and reframe setbacks as data.",s:[
+ {t:"obj",i:OBJ_BP,mat:MAT_BP,ref:REF_BP},
+ {t:"ph",p:"connect",h:"The System Check-In",m:15,g:"Ground & Reconnect",x:"This week tested your commitment against actual pressure. Did your system hold up? Did your passion-degree link stay visible when things got hard?"},
+ {t:"pr",h:"Peer Session (5 minutes each)",x:"Share: (a) the tool you chose, (b) a score from 1–5 for how helpful it was this week, (c) why you gave that score. Listen — no fixing yet.",q:[["One thing I heard from my partner that surprised me or stuck with me"]],n:"Your tool doesn’t need to be perfect. It just needs to show you what’s working and what isn’t."},
+ {t:"ph",p:"coach",h:"Roadmap Stress-Test & Deep Reframing",m:30,g:"Dig Deeper Together",x:"Your Blueprint is a building being tested in a storm. Find the cracks — then patch them. Not to shame yourself, but to build something stronger. Peer pressure is now peer power."},
+ {t:"pr",h:"Three rounds (10 minutes each)",q:[["Round 1 · The Roadmap Reality: my biggest academic “boss level” right now"],["Round 2 · Deep Reframing: a mistake from the last 48 hours — and the data it gave me","Ask your group: “What data did this give me?” Don’t vent — reframe."],["Round 3 · The System Patch: the patch I’ll try this week","If stuck, ask: “What do you use when you lose motivation?”"]],n:CHECKIN},
+ {t:"ph",p:"check",h:"Deepening Commitment",m:15,g:"Lock It In & Witness It",x:"A commitment witnessed by someone who knows your Blueprint is a commitment with weight behind it."},
+ {t:"pr",h:"My Blueprint Deep Dive",q:[["Strategy Application: one moment this week when you caught yourself spiraling and chose to reframe"],["Milestone Connection: how does bouncing back keep you on your longer roadmap?"],["Independent Growth: one habit you’ll start today to manage deadlines without reminders"]],n:"Read your answers aloud. Your peers listen without interrupting, then initial as your witness."},
+ {t:"qt",k:"Before you leave",x:"“Strengthening my blueprint means listening to my system, not ignoring its failures.”",s:"Your system will never be perfect. But each week you learn something new about what works."}
+]},
+
+/* SAS 4 */
+{c:"005",g:"want",code:"SAS #4 · Peer M&M III",title:"Locking in the Blueprint",ds:"The habit that stayed, your inner-critic script, and the Contract Shout-Out.",s:[
+ {t:"obj",i:OBJ_BP,mat:MAT_BP,ref:REF_BP},
+ {t:"ph",p:"connect",h:"Habit Recall",m:10,g:"Know Where You Stand",x:"You made it to the final session of this series. Look at what actually changed — not what you planned to change, but what actually stuck.",n:"One honest habit is worth more than five good intentions."},
+ {t:"pr",h:"Group Task: The Consistency Check (3–4 peers)",q:[["The Habit That Stayed: one Blueprint strategy that finally feels automatic"],["Why It Stuck: simpler? More satisfying? Less effort to remember?"],["The Career Link: how does this habit make you more career-ready than three weeks ago?"],["One thing I heard from my group that I want to carry into next semester"]]},
+ {t:"ph",p:"coach",h:"Future-Proofing Your Progress",m:30,g:"Own Your System",x:"Anyone can follow a routine when things go well. The real test is when you’re exhausted, behind, or not feeling it. That moment needs a plan, not willpower."},
+ {t:"cd",h:"Round 1: Inner Critic Mastery (15 min, pairs)",col:2,c:[["The “Final Boss” Thought","The one negative thought that still sneaks in. (“I’ll do it tomorrow.” “I’m just tired.”)"],["Your Mental Script","The exact phrase you’ll say to yourself when that thought shows up."],["When It Happens","One specific situation this week when you’ll need that script."],["The Practice","How will you rehearse the script before the situation hits?"]],n:"Read your script aloud to each other — does it sound like something you would actually say?"},
+ {t:"cd",h:"Round 2: The Independent System Audit (15 min)",col:2,c:[["The Automation Check","Is your tracking tool working FOR you, or are you working FOR it?"],["The Zero-Reminder Goal","One upgrade that makes your system more automatic: a recurring alarm, a visual cue, a habit stack."],["What Drains You","Which part of your system takes the most energy to maintain? How do you simplify it?"],["The One Commitment","The single system you’ll keep for the rest of this semester — no exceptions."]],n:CHECKIN},
+ {t:"ph",p:"check",h:"Lock It In",m:10,g:"Make It Real",x:"The students who follow through don’t have more motivation than you. They just made their commitment specific."},
+ {t:"pr",h:"My Blueprint Mastery (8 min)",q:[["My Growth Script: when a major setback hits next month, what exact words will I say to keep moving?"],["My Independent Habit: the one system I’m keeping for the rest of the semester — no matter what"]]},
+ {t:"tx",h:"The Contract Shout-Out",x:"Look at your group. Each person makes a 10-second vow out loud:",big:"“Next week, you can count on me to ________.”"},
+ {t:"qt",x:"“The Blueprint was always yours. Your peers helped you lock it in.”",s:"You built something real — a system, a script, a commitment that belongs to you."}
+]},
+
+/* Top Skills */
+{c:"005",g:"want",code:"SSP 005 · Careers",title:"Top Skills for My Field",ds:"The most important skill, career-ready soft skills, and a professional interview.",s:[
+ {t:"obj",i:["Identify and understand the critical skills necessary for my chosen field.","Reflect on my current competencies through structured self-assessment.","Develop a personal action plan for continuous skill enhancement."],mat:"SAS"},
+ {t:"ph",p:"connect",h:"The Most Important Skill",m:10,x:"We explored your course, its career opportunities, and the industries that hire graduates. Now we focus on the essential skills you need to succeed in those careers."},
+ {t:"pr",h:"THINK",q:[["If you could master just one skill today that would guarantee you a job in your field, what would it be?"],["Why is this skill important? (2–3 sentences)"]]},
+ {t:"ph",p:"coach",h:"What It Means to Be Career-Ready"},
+ {t:"cd",h:"It’s a journey — not a one-time choice!",x:"You don’t have to plan your whole future now. You’re not picking a job right now — just collecting clues!",c:[["Career development = growing over time","Every subject, activity and challenge shapes your future. Discover your strengths, explore what motivates you, and try real-world experiences."],["Career guidance helps you explore","Talk to people. Reflect on your interests. Learn about different jobs and paths."],["Soft skills matter!","Teamwork and collaboration · communication · adaptability · problem-solving."]],n:"Your attitude, curiosity, and effort are already making you career-ready."},
+ {t:"pr",h:"DO (assignment): Interview a Professional",x:"Interview someone who has succeeded in the same course or field as you.",q:[["Who is this professional? (name, position, company)"],["What is the most important soft skill that helped you succeed?"],["Can you share a time when this skill helped you solve a problem?"],["What other soft skills helped you succeed? How did you get better at them over time?"]]},
+ {t:"pr",h:"CHECK: Reflect on Your Own Path",q:[["Which of these skills do you already have?"],["Which skill do you need to work on?"],["What’s one small thing you can do today to start getting better at it?"]]},
+ {t:"pr",h:"Reflection: Putting It All Together (20 min)",q:[["What surprised you the most from the interview?"],["How can you apply these soft skills to improve your school performance and relationships?"],["What specific goal will you set to improve one skill?","e.g., speak up more in class, or practice active listening with friends"],["How will you track your progress and know you’re getting better?"]],n:"For questions, reach out to your local Alumni and Corporate Engagement (ACE) person."}
+]},
+
+/* SAS 5 */
+{c:"005",g:"can",code:"SAS #5",title:"Embracing Experiences as Learning Tools",ds:"Mindset check, neurons making connections, and the 3-2-1 Reset.",s:[
+ {t:"obj",i:["Describe recent experiences and specify the exact learning that occurred as a result.","Illustrate the concept of “neurons making connections” during the struggle of learning new information.","Demonstrate a strategy for maintaining “peace of mind” when initial attempts at a task fail."],mat:"SAS",ref:"Dweck, C. S. (2016). Mindset (Updated ed.). Ballantine Books. Eagleman, D. (2020). Livewired. Pantheon."},
+ {t:"tx",h:"Before we begin",x:["There are moments when college feels manageable — and moments when it becomes frustrating, exhausting, or discouraging.","Sometimes we study hard and still perform poorly. Sometimes we compare ourselves to classmates. Sometimes we’re afraid of making mistakes because we don’t want to look “behind.”"]},
+ {t:"ph",p:"connect",h:"How are we doing?",m:10,x:"A quick “vibe check” on where your mindset is right now. Be honest — there are no wrong answers."},
+ {t:"wd",h:"Learning Mindset Check-In",x:"Everyone has thoughts like these sometimes. Tap any that feel true for you today.",w:["My mind gets stuck.","I worry about making mistakes.","I compare myself to others.","I need a new strategy.","I can ask for help.","I can learn from feedback.","I can keep going.","I’ve got this.","I’m making progress.","I’m enough as I am."],c:2},
+ {t:"pr",h:"Turn to the person next to you",q:[["Share one “small” mistake you made this week — the wrong room, a forgotten charger, a typo in the group chat."],["How did you react the second it happened? Did you laugh it off, or want to disappear?"]]},
+ {t:"ph",p:"coach",h:"Why mistakes are good for your GPA",m:20},
+ {t:"tx",h:"1. Your Brain is a Muscle",x:["When you struggle with a hard problem, your brain is physically sparking. Your neurons reach out and “handshake” other neurons.","Getting it right on the first try uses a path that’s already built. Struggling and making a mistake forces your brain to build a new path. That’s when your brain actually grows!"],big:"No struggle = no growth."},
+ {t:"cmp",h:"2. Mistakes are just “Data”",x:"In a video game, if your character falls into a pit, you don’t say “I’m a failure at life.”",a:["Fixed mindset","“I got this wrong. I’m bad at this.”"],b:["Data mindset","“This study method didn’t work for this topic. Let’s try a different one.”"]},
+ {t:"cd",h:"3. The “Peace of Mind” Reset: 3-2-1",x:"When the fixed-mindset voice starts screaming, try this:",c:[["3 Deep Breaths","This tells your brain you aren’t in danger."],["2 Facts","Remind yourself of reality: “I failed this quiz, but I still have 3 more quizzes this term.”"],["1 “Yet”","The most powerful word in SSP: “I don’t get this… yet.”"]]},
+ {t:"ph",p:"check",h:"Reflecting & Stepping Up",m:20,x:"Think about a recent mistake — a low grade, a missed deadline, or a misunderstanding in class."},
+ {t:"cd",h:"Activity: The Learning Map",c:[["The Mistake","What happened?"],["The Data","Why did it happen? Did I rush? Skip the reading? Misunderstand instructions?"],["The Exact Learning","What will I do differently next time?"]]},
+ {t:"qt",k:"Our shared promise",x:"“I belong to a community where it is safe to be a work in progress. I won’t hide my mistakes; I’ll use them to train my brain. My mistakes don’t define me, they develop me.”",s:"Your brain is like a road — the more you struggle to find the right path, the stronger that road becomes."}
+]},
+
+/* SAS 6 */
+{c:"005",g:"can",code:"SAS #6",title:"Navigating Challenges and Obstacles",ds:"Big Rocks vs. sand, learning goals, and the “Not Yet” mindset.",s:[
+ {t:"obj",i:["Differentiate between high-priority and low-priority challenges in managing academic tasks.","Identify one learning goal for a subject I currently find difficult.","Determine one “not yet” behavior that I will improve before the next session."],mat:"SAS",ref:"Covey, S. R. (2020). The 7 habits of highly effective people. Simon & Schuster. Duckworth, A. (2016). Grit. Scribner."},
+ {t:"ph",p:"connect",h:"The Movie Genre Challenge",m:10,x:"In college, obstacles are everywhere — but not all obstacles are created equal. Some are just “noise,” while others are the keys to your future."},
+ {t:"wd",h:"If your week was a movie, what genre would it be?",x:"Turn to your seatmate. Share one “scene” — a task or event — that made you choose that genre. (Tap to mark.)",w:["Action<br><small>fast-paced and intense</small>","Horror<br><small>scary deadlines</small>","Documentary<br><small>just trying to learn the facts</small>"],c:3,n:"Remember our “Neuron Map”? Challenges are the “jagged lines” where your brain builds strength. An action-movie week means your neurons are getting a high-intensity workout!"},
+ {t:"ph",p:"coach",h:"Sorting the Noise from the Rocks",m:20,x:"When tasks pile up, we sometimes spend so much time worrying about everything that we don’t know where to start. Identifying what matters most helps us make progress and reduce stress."},
+ {t:"cmp",h:"1. Finding Your “Big Rocks”",x:"Not every task needs the same amount of time and energy. Focus on your Big Rocks first.",a:["Small Rocks and Sand","Seem urgent but don’t contribute much to learning: constantly checking notifications, making notes look perfect."],b:["Big Rocks","Greatest impact on your learning and grades: preparing for a major exam, understanding a difficult lesson, completing an important project."]},
+ {t:"cmp",h:"2. Learning Goals vs. Performance Goals",x:"When you focus on learning, mistakes become opportunities to improve rather than reasons to give up.",a:["Performance goals","“I need to pass this test.”<br>“I need a high grade.”"],b:["Learning goals","“I want to understand how to solve stoichiometry problems.”<br>“I want to improve my ability to analyze Physics word problems.”"]},
+ {t:"cmp",h:"3. The “Not Yet” Mindset",x:"“Not yet” reminds us that our current struggles are not permanent.",a:["Instead of saying…","“I can’t do this.”<br>“I’m bad at Science.”"],b:["Try adding “not yet”","“I don’t manage my time well… yet.”<br>“I don’t participate in class discussions… yet.”<br>“I don’t study consistently… yet.”"]},
+ {t:"ph",p:"check",h:"Reflecting & Stepping Up",m:20,x:"Look at your schedule for the next 7 days and apply what you just learned."},
+ {t:"cd",h:"Activity: My Obstacle Map",c:[["Identify the Big Rock","What is one high-priority challenge you’re facing in your most difficult subject?"],["Set a Learning Goal","Instead of focusing only on grades, what is one specific thing you want to understand or master?"],["The ‘Not Yet’ Commitment","“I recognize that I don’t ______ yet, but I will practice this behavior starting today.”"]]},
+ {t:"qt",k:"The shared promise",x:"“I am the architect of my own progress. I will not be overwhelmed by the size of the mountain; I will focus on the next step. I choose to learn, I choose to grow, and I am not finished yet.”",s:"Every ‘Not Yet’ is just a ‘Soon’ in disguise."}
+]},
+
+/* SAS 7 */
+{c:"005",g:"can",code:"SAS #7 · Peer M&M I",title:"The “Not Yet” Audit",ds:"Rate what a mistake taught you, map your neural bridges, and swap peace tricks.",s:[
+ {t:"obj",i:OBJ_NY,mat:"SAS",ref:"Boman, J., & Wiberg, M. (2024). Reading self-concept and growth mindset as predictors of achievement. Large-scale Assessments in Education."},
+ {t:"tx",h:"Welcome to our first M&M session!",x:["Did you know your brain grows more when you get an answer wrong than when you get it right?","We aren’t here to judge your Period 1 grades. We’re here to look at them as “data” for your brain’s next level-up."]},
+ {t:"ph",p:"connect",h:"The “Not Yet” Audit",m:10,x:"Look back at your Period 1 results. Pair up with a seatmate. The Glitch: what is one specific topic from Period 1 that you haven’t mastered “yet”?"},
+ {t:"rt",h:"The Rating",sc:"1 = Didn’t learn anything · 4 = I now know exactly what to fix",i:["Understanding the key concepts of the lesson","Identifying the specific topics I still need to improve","Applying the lesson to problem-solving or activities","Understanding feedback and using it to improve my work","Knowing the next steps I should take to strengthen my learning"],n:"How much did that mistake actually teach you about your study habits?"},
+ {t:"ph",p:"coach",h:"Mapping Your Neural Bridges",m:20,x:"Form groups of 4–5."},
+ {t:"st",h:"Mapping Your Neural Bridges",s:[["Select ONE real academic struggle","From a quiz, activity, exam or assignment — not a general statement like “I’m bad at math.” e.g., “I got low scores in stoichiometry problems.”"],["Diagnose the cause with your group","What part did I fail at? Why — lack of practice, misunderstanding, rushing? What did I do during preparation that was ineffective?"],["Identify the missing skill (choose 1–2)","Concept understanding · problem-solving steps · memory/recall · time management · reading comprehension · application of formulas/concepts"]]},
+ {t:"ph",p:"check",h:"The Peace Protocol Swap",m:20,x:"Write your #1 “Peace of Mind” trick — 5-minute silence, a specific song, breathing — on a slip of paper and swap it with a classmate."},
+ {t:"qt",x:"“Growth happens when we reflect on our struggles, not avoid them. Each mistake strengthens the brain’s ability to think, adjust, and improve.”",s:"Failure is not a dead end — it is part of the learning process."}
+]},
+
+/* SAS 8 */
+{c:"005",g:"can",code:"SAS #8 · Peer M&M II",title:"Priority Detectors",ds:"The mental heatmap, the bucket sort, and your permission slip.",s:[
+ {t:"obj",i:OBJ_NY,mat:"SAS",ref:"Hafenbrack, LaPalme & Solal (2022). Mindfulness meditation as an on-the-spot workplace intervention. Journal of Business and Psychology, 37(6)."},
+ {t:"tx",h:"Being a 2nd-year student is a balancing act",x:["Between difficult majors, personal lives, and financial stress, it’s easy to feel like you’re drowning.","Today we’re “Priority Detectors”: deciding what deserves your energy and what you need to let go of so you can keep your peace of mind."]},
+ {t:"ph",p:"connect",h:"The Mental Heatmap",m:10,x:"How much does each area occupy your thoughts? Shade it darker for more mental energy, lighter for less."},
+ {t:"wd",h:"Shade your mental load",x:"Tap the area that takes up the most mental space right now.",w:["Academics","Personal / Social Life","Finances","Future Worries"],c:4},
+ {t:"pr",h:"Look at your heatmap",q:[["Which section is the most dominant? Which is the least present?"],["Is any area “crowding out” another?"]]},
+ {t:"ph",p:"coach",h:"The Bucket Sort",m:20,x:"In groups of 4–5, sort common student stressors — grades, allowance, social media, family concerns, exams — into two buckets."},
+ {t:"cmp",h:"Control or Release?",a:["Release Bucket","Stressors, or parts of a situation, you cannot control right now and need to let go of or accept."],b:["Control Bucket","Stressors, or parts of a situation, you can directly influence or act on this week."]},
+ {t:"pr",h:"Strategy Step: Take Action",x:"Choose one item from your Control Bucket and make a clear action plan (Priority Filter).",q:[["What exactly will I do? When? What is my first step?","“I will go to the scholarship office this Monday during lunch break to ask about available financial assistance.”"]]},
+ {t:"ph",p:"check",h:"The Permission Slip",m:20},
+ {t:"pr",h:"The Release",q:[["One “low-priority” stressor I am giving myself permission to ignore"]],n:"Stress often comes from giving “High Priority” energy to “Low Priority” problems. You have permission to be at peace."},
+ {t:"qt",k:"Mantra",x:"“I filter the noise to protect my peace.”"}
+]},
+
+/* SAS 9 */
+{c:"005",g:"can",code:"SAS #9 · Peer M&M III",title:"Subject Hacker Lab",ds:"The Hard Truth Circle, sharing study hacks, and the 24-Hour Rule.",s:[
+ {t:"obj",i:OBJ_NY,mat:"SAS",ref:"Covey, S. R. (2020). The 7 habits of highly effective people (30th Anniversary ed.). Simon & Schuster."},
+ {t:"ph",p:"connect",h:"The “Hard Truth” Circle",m:10,x:"Form 5 groups of 4–5. Choose one member to keep the sharing organized. Each member answers honestly."},
+ {t:"tx",h:"Which subject feels hardest for you right now, and why?",b:["Difficulty understanding lessons","Trouble remembering information","Lack of motivation","Time management problems","Anxiety during quizzes or recitations"],n:"This is not a competition. Many students experience similar struggles — challenges in learning are normal."},
+ {t:"ph",p:"coach",h:"The “Subject Hacker” Lab",m:20,x:"Each member shares one study habit or strategy that has worked best for them. Be specific so others can try it."},
+ {t:"cd",h:"Example study hacks",col:3,c:[["Flashcards","For difficult terms."],["Recorded notes","Listen while commuting."],["Short focused sessions","Shorter, but fully focused."],["Teach it","Explain the lesson to a classmate."],["Visual tools","Diagrams, mnemonics, or visual organizers."]]},
+ {t:"ph",p:"check",h:"The “24-Hour Rule”",m:20,x:"Think of one small action you can realistically do within the next 24 hours using a strategy from today."},
+ {t:"tx",h:"My 24-Hour Rule",big:"“Within the next 24 hours, I will ________ for ________ subject.”",n:"Example: “Within the next 24 hours, I will create flashcards for Anatomy terms.”"},
+ {t:"qt",x:"“Small improvements done consistently can lead to meaningful progress.”",s:"Sometimes, the first step toward improvement is simply being willing to try a different strategy."}
+]},
+
+/* SAS 10 */
+{c:"005",g:"belong",code:"SAS #10",title:"Shared Success",ds:"Respect, responsibility and reliability: the three pillars of a real team.",s:[
+ {t:"obj",i:["Identify peer support behaviors that contribute to a productive group environment.","Complete a structured group task by assigning and fulfilling a specific role.","Recognize at least one peer support strategy I can apply during academic group work."],mat:"SAS",ref:"“Three Pillars of Shared Success,” adapted from research on Psychological Safety (Edmondson) and Social Interdependence (Johnson & Johnson)."},
+ {t:"ph",p:"connect",h:"Check In",m:5,x:"Recall your group projects and discussions from P1 and P2. How were you as a member? How has your collaboration evolved? Check the number that best describes you."},
+ {t:"cd",h:"How do you work in groups?",c:[["How did you experience the distribution of tasks?","1: I did almost everything myself · 2: I did more than my share · 3: I handled my part and coordinated · 4: a well-oiled machine"],["When a peer was struggling, what was your move?","1: waited for the teacher · 2: noticed but didn’t know how to help · 3: offered help or notes · 4: stepped in before it became a crisis"],["How clearly defined is your contribution?","1: I wait to be told · 2: I take what’s left · 3: I fall into a familiar role · 4: I immediately take a specific role"]]},
+ {t:"tx",h:"From working in a group to operating as a team",x:["In first year, success was often about surviving a project on your own. As sophomores, the work is more complex — you can no longer afford to “carry” the weight alone.","<b>Shared Success</b> is turning a collection of individuals into a unified team. True belonging goes beyond being accepted — it’s about being <b>instrumental</b>."]},
+ {t:"ph",p:"coach",h:"The Three Pillars of Shared Success",m:45},
+ {t:"pr",h:"1. The Virtue of Respect",x:"In a tense group, everyone’s brain is busy worrying about being judged or ignored. Respect means listening to understand, validating ideas, and inviting others in.",q:[["Recall one idea you kept to yourself in a tense group because the vibe felt dismissive."],["If you led that group today, what would you do to make “Past You” feel safe enough to speak?"]]},
+ {t:"pr",h:"2. The Virtue of Responsibility",x:"Committing to and fulfilling specific roles so no one is left behind and no one is overwhelmed.",q:[["Your group has a 15-minute presentation due in two days, and no one has started. What is the first responsible step you’d take to mobilize the group without taking over?"]]},
+ {t:"pr",h:"3. The Virtue of Reliability",x:"Reliability is the team’s “safety net”: when one member struggles, the whole team steps in instead of letting the project fail.",q:[["How can you signal to your team that you are a reliable “support” pillar this week?"]],n:"Group activity (3–4 members): list your 3 most urgent tasks, then write each member’s specific commitment for each task. One team. One plan. Bigger growth!"},
+ {t:"ph",p:"check",h:"The Shared Success Commitment",m:10},
+ {t:"cd",h:"Formalize your role",col:2,c:[["Safe space","To ensure every voice is heard, I commit to…"],["My “brick”","A team is only as strong as its most reliable link. I commit to owning my brick by…"],["Safety net","When the pressure rises, I will…"],["I am instrumental","I am a/an ______ classmate who brings ______ to this circle."]]},
+ {t:"qt",x:"“I belong because my contribution is instrumental to our win. I am not just a member of a group, but a vital part of a team where my reliability builds our shared future.”"}
+]},
+
+/* SAS 11 */
+{c:"005",g:"belong",code:"SAS #11",title:"Connect & Contribute",ds:"Your safe anchor, uninterrupted listening, and the courage to share.",s:[
+ {t:"obj",i:["Share personal reflections during structured group activities.","Demonstrate respectful, uninterrupted listening toward peers.","Identify a trusted individual or safe space within the school community."],mat:"SAS",ref:"Burnett, W., & Evans, D. J. (2018). Designing your life. Vintage Books."},
+ {t:"ph",p:"connect",h:"My Safe Anchor",m:10,x:"Belonging is built through the Connect + Contribute cycle. We connect by finding our safe anchors and listening deeply; we contribute by bravely sharing our reflections."},
+ {t:"pr",h:"My Safe Anchor",q:[["Who is one trusted person (a teacher, a guard, a friend), or where is one safe space (a bench, a club room, an office), where you feel completely at ease?"]]},
+ {t:"st",h:"The circle share",s:["Form a circle. One by one, share your Safe Anchor and why it makes you feel safe (30 seconds).","Listeners keep “Active Stillness”: no interrupting, no “I have one too!”, no checking devices.","Our goal: prove that this group is a safe space where a voice can exist without being stepped on."]},
+ {t:"ph",p:"coach",h:"The Belonging Loop",m:45,x:"Contribution is the natural result of safety. When we feel anchored, we’re no longer in survival mode, so we can offer our best selves to the team."},
+ {t:"cd",h:"The Belonging Feedback Loop",c:[["1. Connect & find safety","Identify your Safe Anchor. Even one person you can be honest with significantly lowers academic stress."],["2. Courage to contribute","Sharing a reflection offers a “brick” to the community. Validation cements it in place."],["3. Uninterrupted listening","Most people listen to reply. Full presence says: “What you say matters more than what I want to say next.”"]],n:"Strengthened connection and trust bring the loop back to the start."},
+ {t:"pr",h:"Pair-Share",q:[["How does it feel when you share something important and someone checks their phone? How does that affect your belonging?"],["Why is it easier to contribute once you’ve identified your Safe Anchor?"],["How can we make our group chat or classroom feel more like a Safe Anchor for others?"]]},
+ {t:"ph",p:"check",h:"Reflect",m:5},
+ {t:"pr",h:"My Connect + Contribute commitment",q:[["I identify ______ as my trusted safe space or person. This connection gives me the stability to show up fully."],["I will practice the “60-Second Rule”: when a peer is speaking, I will give them my full, uninterrupted attention."],["I am a/an ______ co-creator of this community, and I bring ______ to help us all rise together."]]},
+ {t:"qt",x:"“I belong by anchoring myself in safety and extending it to others. Through my silence, I listen; through my voice, I contribute; and together, we succeed.”"}
+]},
+
+/* SAS 12 */
+{c:"005",g:"belong",code:"SAS #12 · Peer M&M I",title:"I Belong: Peer Validation",ds:"“I Belong” self-check, peer validation, and affirmations.",s:[
+ {t:"obj",i:["Identify personal moments of engagement that helped energize the classroom.","Communicate academic or school concerns respectfully and proactively.","Contribute to peer sharing by supporting and adding to others’ ideas."],mat:"SAS",ref:"Strayhorn, T. L. (2012). College Students’ Sense of Belonging. Routledge."},
+ {t:"ph",p:"connect",h:"“I Belong” Self Check",m:10,x:"We are nearing the finish line of your second-year journey! Rate how often or how strongly you have experienced these situations."},
+ {t:"rt",h:"“I Belong” Self Check",sc:SC4,i:["I share my energy to help my friends and classmates stay engaged.","I use my strengths to guide peers so we can all reach our goals.","I speak up in class to add value and clear up confusion for everyone.","I resolve conflicts quickly to keep our team moving forward together.","I ask for help early so that my personal hurdles don’t slow the group down.","I consult with teachers to ensure our team has the best information to succeed.","I keep showing up during tough times to keep our group’s momentum alive.","I invite every voice into the project so that no teammate is left behind.","I stand up for others to make sure our community stays safe and inclusive."]},
+ {t:"ph",p:"coach",h:"M&M and Peer Sharing",m:45},
+ {t:"st",h:"Peer Validation",s:[["Part I: Share (one at a time, others listen — no comments yet)","How was your self-check result and how did you feel? How did you achieve your 3s and 4s? What help do you need from peers for your 1s and 2s?"],["Part II: Advise","Once everyone has shared, take turns offering advice or suggestions."],["Part III: Affirm","Tell a groupmate: “I saw you [contributing your ideas / supporting the group / persisting through a hard day] and it reminded me that our class is better because you are in it.”"]]},
+ {t:"cd",h:"The Affirmation of Action: your 3s and 4s",x:"Look at your high scores. These are your “Proven Strengths.”",c:[["I am a Community Builder.","I rated myself highly on ______. When I make others feel welcome, our whole team becomes stronger."],["I am a Bridge-Builder.","I rated myself highly on ______. My communication keeps our group united and moving forward."],["I am a Classroom Catalyst.","I rated myself highly on ______. By asking questions, I clear the path for my peers."]]},
+ {t:"cd",h:"The Affirmation of Growth: your 1s and 2s",x:"Your lower scores are your “Unused Powers.”",c:[["My vulnerability strengthens the group.","Even if I’m still learning to ______, being honest lets my team support me."],["I am a stakeholder in our progress.","Even if I haven’t started ______ yet, I belong here enough to use every resource."],["We grow as one.","My 1s are opportunities for my community to show up for me, as I show up for them."]]},
+ {t:"tx",h:"The “I See It” Moment",x:"Recall a specific time this semester when you felt like a real part of the team.",big:"“On the day that ________, I realized that my success is tied to the success of my peers.”",n:"e.g., I helped a teammate understand a lesson / I spoke up when the class was silent / we finished a hard project together"},
+ {t:"ph",p:"check",h:"Our Success Pledge",m:5},
+ {t:"qt",k:"Read this aloud",x:"“I am not a solo traveler. I am a teammate, a supporter, and a partner in learning. Because I have the courage to share my voice and the heart to lift my peers — WE ALL BELONG, AND WE ALL SUCCEED.”"}
+]},
+
+/* SAS 13 */
+{c:"005",g:"belong",code:"SAS #13 · Peer M&M II",title:"Am I Showing Up for Myself and My Peers?",ds:"Commitment radar check, group huddle, and your collective support quote.",s:[
+ RADAR6[0],
+ {t:"ph",p:"connect",h:"Commitment Radar Check",m:5,x:"Look back at the commitments you made last week. Rate your execution: 1 = Completely missed · 2 = Stalled/attempted · 3 = Consistently done · 4 = Fully integrated."},
+ {t:"rt",h:"Self-Check (1/2)",sc:"1 = Completely Missed · 2 = Stalled/Attempted · 3 = Consistently Done · 4 = Fully Integrated",i:["I actively anchor myself by connecting with my trusted safe person or space on campus, using that stability to overcome academic stress and show up fully for my peers.","When a classmate is speaking, I give them my complete, uninterrupted attention — no phone, no cutting them off, no forming a reply before they finish.","I actively voice my unique reflections and ideas during group tasks, rather than staying silent or letting others do all the thinking."]},
+ {t:"rt",h:"Self-Check (2/2)",sc:"1 = Completely Missed · 2 = Stalled/Attempted · 3 = Consistently Done · 4 = Fully Integrated",i:["I take full ownership of my role and assigned micro-tasks in group projects, delivering quality work on time.","When pressure spikes and a teammate is drowning in work, I step in to share the load instead of watching them struggle alone.","I bring my distinct strengths (organization, empathy, critical thinking) to help the team thrive, not just “survive a group assignment.”"],n:"Total Score: ______ / 24"},
+ {t:"ph",p:"coach",h:"A commitment made is a commitment kept",m:50,x:"You defined what belonging and a safe space look like for your team. This is an honest audit of how well those words became real actions over the last 7 days. It isn’t graded."},
+ RADAR6[5],
+ {t:"ph",p:"check",h:"My Commitment to Collective Support",m:5},
+ {t:"pr",h:"Write your personal commitment quote",x:"Focus on <b>Shared Success</b> and the <b>Connect + Contribute</b> cycle. Show how connecting with your safe anchors gives you the stability to contribute your voice, and how owning your “brick” turns isolated individuals into a team where everyone wins.",q:[["My quote:","You may look back at quotes from previous modules for inspiration."]]},
+ RADAR6[8]
+]},
+
+/* SAS 14 */
+{c:"005",g:"close",code:"SAS #14 · Closing",title:"Gratitude and Guidance",ds:"Feelings check, the Growth Tree, and the Lessons Jar.",s:[
+ {t:"obj",i:["Reflect on my personal and academic evolution since entering college.","Express gratitude for lessons learned through increasingly challenging major subjects.","Align daily decisions with core personal goals and career aspirations."],mat:"SAS"},
+ {t:"ph",p:"connect",h:"Feelings Check",m:10},
+ FEEL,
+ {t:"ph",p:"coach",h:"The Growth Tree",x:"Think about your journey within your specific major. Fill out each part based on how your purpose is taking shape. Write as freely as you can."},
+ {t:"cd",h:"The Growth Tree",c:[["Branches (Aspirations)","The goals, career subfields, and opportunities you want to reach for in the near future.","connect"],["Trunk (Stamina)","The academic struggles, technical concepts, or major subjects challenging you now but building your professional endurance.","coach"],["Roots (Foundations)","The core values, personal motivations, and family support that keep you grounded and focused.","check"]]},
+ {t:"ph",p:"check",h:"The Lessons Jar"},
+ {t:"cd",h:"Fill your three jars",x:"Write your answers in bullet points inside each jar.",c:[["Jar 1: The Hardest Lesson","The single most complex personal or academic lesson you learned this semester."],["Jar 2: The Productive Setback","A mistake or failure this term, and what it taught you about your limits or strengths."],["Jar 3: The Core Inspiration","The things, values, or people that sustained your passion for your field when the workload got intense."]]},
+ {t:"tx",h:"You are now midway through your college journey!",x:["Second year means diving into your chosen major. The demands have increased — but so has your capacity to handle them.","Challenges are not roadblocks, but building blocks for your expertise. Trust your evolving purpose, honor your hard work, and carry this momentum forward."]},
+ {t:"qt",x:"“Gratitude isn’t just about looking back with a smile; it’s about using the good we’ve experienced to guide the choices we make tomorrow.”"}
+]}
+);
+}
+
+/* ---------- SSP 007 (3rd year), Version 2627 ---------- */
+{
+const O8=M.find(m=>m.c==="008"&&m.g==="orient").s;
+const FEEL=M.find(m=>m.c==="006"&&m.g==="close").s.find(s=>s.t==="wd");
+const RADAR6=M.find(m=>m.c==="006"&&m.title.includes("Commitment Radar")).s;
+const SC4="1 = Not true at all · 2 = Slightly true · 3 = Mostly true · 4 = Very true";
+const OBJ_EDGE=["Validate the technical and professional requirements of a chosen “Edge” to ensure alignment with industry standards.","Apply behavioral strategies (M.A.P. Model) to overcome learning barriers and maintain “Productive Persistence.”","Communicate a professional “Value Proposition” that clearly links my specialized skill to solving a real-world problem."];
+const OBJ_WF=["Find my main study mistakes by swapping notes and quiz scores with a classmate for honest feedback.","Rearrange my desk, phone habits, and daily schedule to protect my best energy hours from distractions.","Break an overwhelming academic, personal, or financial stressor into an automatic routine and a quick 10-minute task."];
+const SCORE=(h,x,rows)=>({t:"tb",h,x,hd:["Area","1","2","3","4","5"],r:rows.map(r=>[r,"☐","☐","☐","☐","☐"])});
+
+M.push(
+{c:"007",g:"orient",code:"Orientation",title:"Student Success Program Orientation",ds:"Your baseline strengths, what SSP is, the 3Cs and the SSP components.",s:O8},
+
+/* SAS 1 */
+{c:"007",g:"want",code:"SAS #1",title:"Mission Takeoff: Mastering My Edge",ds:"Name the problem you want to solve and the skill that will let you solve it.",s:[
+ {t:"obj",i:["Connect my current classroom learning to a real-world problem I am passionate about solving.","Identify a specific professional skill or certification that will give me the power to solve that problem."],mat:"SAS",ref:"World Economic Forum. (2023). The future of jobs report 2023."},
+ {t:"ph",p:"connect",h:"The Passion Check",m:10,x:"In your earlier years, you talked about your dreams. Now it’s time to define the specific impact you intend to make. Intent becomes reality when it has a target."},
+ {t:"pr",h:"The Target & The Mingle",q:[["The Target: what is one real-world problem in your field that frustrates you or that you’re excited to fix?","Inefficient hospital systems, slow software, unfair accounting practices, structural safety risks…"],["The Mingle: discuss with a partner — how would solving this problem change your definition of success?"]]},
+ {t:"ph",p:"coach",h:"The Specialist’s Toolkit",m:20,x:"In the professional world, intent only matters when it’s backed by expertise. Shift from a student who “takes subjects” to a specialist who “assembles a toolkit.”"},
+ {t:"cd",h:"Activity: Linking Learning to Action",col:2,c:[["1. The Class Link","Look at your hardest major subject this semester. How does its knowledge help you understand or solve your Target Problem?<br><b>My hardest major subject + 💡 = solving my target problem</b>"],["2. The Certification","One certification or specialized skill that would make you an expert at solving that problem — e.g., NCII, Adobe, Google Career Certificates, CPA-ready skills.<br><b>Stronger skills = real impact</b>"]]},
+ {t:"ph",p:"check",h:"Reflect",m:20},
+ {t:"pr",h:"Reflect",q:[["Why does having a specific skill or certification make you feel more in control of your future career?"],["How does focusing on a real problem make your hardest subjects feel more like tools and less like burdens?"]]},
+ {t:"pr",h:"The Professional Manifesto",q:[["I want to (solve this problem / reach this career goal)…"],["I know I can achieve my goals because I can (use this specific skill or certification)…"],["I belong to a/an ______ community that will ______ to help me achieve my goals."]]},
+ {t:"qt",x:"“The future belongs to those who learn more skills and combine them in creative ways.”"}
+]},
+
+/* SAS 2 */
+{c:"007",g:"want",code:"SAS #2 · Peer M&M I",title:"The Reality Audit",ds:"Gather curiosity questions, research your Edge, and present it to your group.",s:[
+ {t:"obj",i:OBJ_EDGE,mat:"SAS",ref:"The Economic Times (2026). Seneca: “Luck is what happens when preparation meets opportunity.”"},
+ {t:"ph",p:"connect",h:"The Edge Check",m:10,x:"Last session, you identified a skill or certification that could help you stand out. Before researching it, let’s find out what information is still missing — cost, training time, where it can lead you."},
+ {t:"st",h:"Exploring My Edge",s:["Write your chosen skill, certification, or area of expertise in the center of a sheet of paper.","Pass your paper around your group. Each person writes one question the owner should be able to answer — about cost, training, time, or career opportunities.","When your paper returns, read the questions. They are your guide for the next activity."]},
+ {t:"ph",p:"coach",h:"Professional Skills Research",m:20,x:"Now find real answers. Using your phone or other resources, complete your Fact Sheet."},
+ {t:"cd",h:"My Fact Sheet",c:[["Who offers it?","Who offers or issues the skill or certification?"],["Cost & duration","How much does it cost? How long does it take?"],["Who values it?","One company or organization that values or hires people with this skill."],["Where to start","One useful website, video, or learning resource to get started."]],col:2,n:"Help a classmate by sharing one useful resource for their chosen skill. Make sure every section is complete before time is up."},
+ {t:"ph",p:"check",h:"The Sticker Vote",m:15,x:"You now have real information instead of assumptions. Share what you discovered."},
+ {t:"st",h:"The Marketplace of Ideas",s:["Take turns presenting: your skill, who offers it, cost and duration, one company that values it, and one resource to start.","Listeners give supportive feedback. Write <b>“Ready”</b> on the paper if the information is complete, or <b>“Needs More Research”</b> with a suggestion.","A Reporter tracks who is “Ready” and tells the Adviser who may need more support."]},
+ {t:"pr",h:"Monitoring & Mentoring with your Adviser",q:[["My Progress Check: one concrete accomplishment since our last mentoring session"],["My Career Check: how will my chosen skill help me stand out?"],["My Challenge Check: what obstacle is slowing me down, and how can I overcome it?"],["My Next-Step Check: one goal I’ll accomplish before our next session"]]},
+ {t:"qt",x:"“The more you understand your path, the more confident you become in taking the next step.”"}
+]},
+
+/* SAS 3 */
+{c:"007",g:"want",code:"SAS #3 · Peer M&M II",title:"Making Time for My Edge",ds:"Track your motivation, swap solutions, and fill in a commitment log.",s:[
+ {t:"obj",i:OBJ_EDGE,mat:"SAS",ref:"Clear, J. (2018). Atomic habits. Avery."},
+ {t:"ph",p:"connect",h:"Check-In: The Motivation",m:15,x:"Having a plan is only the beginning. Reaching a goal also depends on daily habits and choices. Form a group of 3–5."},
+ {t:"tb",h:"My week in motivation",x:"Reflect honestly on the past seven days.",hd:["Day","Motivation level (1–10)","Task / trigger"],r:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].map(d=>[d,"",""])},
+ {t:"pr",h:"Find your “nadir”",x:"Your nadir is the point in the week when you felt least motivated, most overwhelmed, or most likely to procrastinate. Share it with your group — this isn’t about judging habits, but understanding obstacles.",q:[["My nadir was triggered by… What task was it? Was it difficult, overwhelming, unclear, or uninteresting?"]]},
+ {t:"ph",p:"coach",h:"Sharing Solutions",m:25,x:"What feels impossible to us may seem easier from someone else’s perspective."},
+ {t:"st",h:"Pass the paper",s:["On a small paper, write one task, habit, or challenge you’ve been struggling with.","Pass it to a groupmate. They write one practical suggestion: smaller steps, a schedule, removing distractions, asking for help, reminders…","Return the paper so the owner can read the suggestions.","As a group, decide which suggestions are most realistic and easiest to apply right away.","Choose one strategy you’ll try this week and write it on your SAS."]},
+ {t:"ph",p:"check",h:"Making Time for My Edge",m:15,x:"Many goals are left unfinished not because people lack ability, but because they never set aside time to work on them."},
+ {t:"cd",h:"Commitment Log",col:2,c:[["1. Skill I Want to Develop","Name it clearly."],["2. My Practice Schedule","When will I practice? Be specific."],["3. What Will Remind Me to Start?","My trigger or reminder."],["4. Accountability Partner","My partner’s name."]],n:"Small steps today, big success tomorrow!"}
+]},
+
+/* SAS 4 */
+{c:"007",g:"want",code:"SAS #4 · Peer M&M III",title:"My Execution Contract",ds:"Look back, sign your Execution Contract, and hold each other accountable.",s:[
+ {t:"obj",i:OBJ_EDGE,mat:"SAS",ref:"Clear (2018) on systems and habits; Locke & Latham (2019) on commitment-setting and action plans."},
+ {t:"ph",p:"connect",h:"Bringing It All Together",m:10,x:"Over two weeks, you explored a skill, researched it, and reflected on the habits that keep you consistent. Today is about recognizing your progress and committing to the next steps. You don’t need everything figured out."},
+ {t:"pr",h:"Looking Back (discuss with a partner)",q:[["What skill or certification did I choose to develop? What did I learn about it?"],["What challenges have I experienced while working toward this goal?"],["What strategy has helped me stay productive?"]]},
+ {t:"ph",p:"coach",h:"My Execution Contract",m:20,x:"The choices we make today shape the opportunities available tomorrow. Complete your contract using your reflections, research, and action plans."},
+ {t:"tx",h:"The Execution Contract",big:"“I am ________ and I have chosen to develop my skills in ________.”",x:["Through my research, I learned about the opportunities, requirements, and career paths connected to this area. I understand how this skill can help me contribute to my future profession.","I recognize that reaching my goals requires consistent effort. I have identified what affects my motivation and chosen strategies to stay focused. By taking small but consistent steps, I am investing in my future."],n:"Student signature · Accountability partner"},
+ {t:"ph",p:"check",h:"Commitment and Accountability",m:20},
+ {t:"st",h:"Partner check",s:["Take turns reading your Execution Contract aloud. Encourage each other.","Show your partner the schedule, calendar entry, planner, or reminder you created for practicing your skill.","Check that the plan is realistic and specific.","Sign each other’s SAS to acknowledge and support the commitment."]},
+ {t:"pr",h:"Reflection",q:[["One action I will do this week to keep developing my chosen skill"],["How will this action move me closer to my career goals?"]]}
+]},
+
+/* Industry Positioning Part 1 */
+{c:"007",g:"want",code:"Industry Positioning Part 1",title:"Owning My Brand & Acing Interviews",ds:"Your job snapshot, your network, dream companies, and interview practice.",s:[
+ {t:"obj",i:["Identify and articulate my personal brand.","Expand my professional network strategically.","Prepare effectively for job interviews.","Respond confidently to common and challenging interview questions."],mat:"SAS, Career Plan Booklet",ref:"Networking tips: bit.ly/44IjPEc · Basic job interview: bit.ly/4j9f35T · Self intro: bit.ly/3FhH2T5"},
+ {t:"ph",p:"connect",h:"Snapshot Me: How I Want to Be Seen",m:10,x:"You explored jobs in your field and started a career action plan. Now: how do you position yourself to get there? Get your Career Plan Booklet and imagine talking to someone from your dream company."},
+ {t:"pr",h:"My Job Snapshot (answer in full sentences)",q:[["What industry or field do I want to work in?","“I want to work in the hospitality industry, especially in hotel and event management.”"],["What is one job I really want to get?","“One of my dream jobs is to be a front office supervisor in a well-known hotel.”"],["What is one skill or strength I want people to know about me?","“I stay calm and professional even when handling guests’ complaints.”"],["How would I introduce myself in one sentence?","“I’m a 3rd-year Hospitality Management student who enjoys making people feel welcome and solving problems with a smile.”"]]},
+ {t:"ph",p:"coach",h:"What is Networking?",m:10,x:"Networking is making connections with people who can share information, opportunities, and support for your career."},
+ {t:"cmp",h:"You don’t need to know a CEO to start",a:["Who can be in your network?","Teachers or professors · schoolmates or alumni · professionals from webinars or seminars · family or friends in your dream field · LinkedIn, Facebook Groups, YouTube creators"],b:["Why it matters","Discover internships, job openings, or referrals · learn what employers want · feel more confident and supported"],n:"Mark, a 3rd-year BSBA student, messaged a webinar speaker on LinkedIn to thank her. Weeks later, she invited him to an internship at her startup. That’s networking in action!"},
+ {t:"tb",h:"Activity 1: My Network List (20 min)",x:"List real people who could help you learn about your career goals. You’re not asking for a job — just advice and experience.",hd:["Category","Name","Job or role","Connection","How they can help"],r:[["<i>Relative or family friend</i>","<i>Tito Mark Santos</i>","<i>Restaurant Manager</i>","<i>Uncle</i>","<i>Shares what managing a restaurant is like</i>"],["Relative or family friend","","","",""],["School teacher or adviser","","","",""],["Classmate or schoolmate","","","",""],["Alumni / professional in the field","","","",""]]},
+ {t:"tb",h:"Activity 2: My Dream Companies (20 min)",x:"List your top 3 dream companies or employers you want to learn more about.",hd:["Company","Why I want to learn from them","Do I know someone there?"],r:[["<i>Jollibee Foods Corp.</i>","<i>I want to work in food and operations management.</i>","<i>My cousin is a team leader there.</i>"],["","",""],["","",""],["","",""]]},
+ {t:"tx",h:"Day 2: Job Interview Preparation",x:"An interview is your chance to show who you are, not just what’s on your resume. Before the interview:",b:["<b>Research the company:</b> what do they do, and what values do they promote?","<b>Dress appropriately:</b> clean, neat, and suited to the company’s culture.","<b>Prepare answers</b> to common interview questions.","<b>Practice your 1-minute introduction.</b>"]},
+ {t:"tb",h:"Common Interview Questions & Tips",hd:["Question","How to answer"],r:[["“Tell me about yourself.”","Share your course, skills, and one key strength or story from your school groups."],["“Why should we hire you?”","Show how your strengths, attitude, and experience match the job."],["“What are your strengths/weaknesses?”","Be honest, and frame a weakness as something you’re working to improve."],["“Why do you want to work for this company?”","Research it and connect your answer to their mission, values, and culture."],["“Tell me about a challenge…”","Use STAR: Situation – Task – Action – Result."]]},
+ {t:"pr",h:"Activity 3: Practice My Interview Responses (30 min)",x:"Write your answers, practice aloud in front of a mirror, then record a short video and share it with your teacher or a classmate for feedback.",q:[["Tell me about yourself."],["What are your strengths? What are your weaknesses?"],["Why do you want to work here? Where do you see yourself in 5 years?"],["Why should we choose you?"]],cols:2},
+ {t:"tx",h:"Activity 4: My 1-Minute Introduction (30 min)",x:"Write a 4–5 sentence script with your name, what you’re studying, your top skill, and what you’re passionate about. Record it and save it to your Google Drive.",big:"“Hi, I’m Lea, a second-year IT student. I enjoy solving tech problems and recently led a group project on mobile app design. I’m passionate about innovation, and I hope to grow in the tech industry.”"},
+ {t:"st",h:"Final Activity: SSP Industry Connect Event",x:"“Ready to Work: Industry Talks and Mock Interviews” — all 3rd-year SSP classes, 1.5 to 2 hours.",s:["Choose a professional to invite: alumni, a relative, or someone from a company you admire. The Alumni and Corporate Engagement Office can help.","As a class, pick 1–2 guests. Your teacher approves the final list.","Write a short, polite invitation. Have your teacher check it before sending.","Take a role: host, interviewer, interviewee, note-taker, remarks, or tech/AV support.","Build the program: opening, guest intro, industry talk, open forum, mock interview, feedback, closing.","Dress neatly and prepare 3–5 questions for the speaker."]},
+ {t:"pr",h:"Reflection After the Event",q:[["What are 3 insights you learned from the speaker?"],["What common interview questions were asked?"],["How would you answer one of those questions?"],["What skills or preparations do you need to improve before your job interview?"]]}
+]},
+
+/* SAS 5 */
+{c:"007",g:"can",code:"SAS #5",title:"Assessing Current Study Strengths",ds:"Your energy audit, note- and test-taking red flags, and a resilience roadmap.",s:[
+ {t:"obj",i:["Identify and explain the criteria for effective note-taking and test-taking, and their relationship to mental energy cycles.","Correlate self-assessment scores with peer feedback to pinpoint specific gaps in study work.","Commit to a targeted improvement plan for the weakest area to ensure resilience."],mat:"SAS",ref:"Roch, A. (2025). Energy management over time: Strategic scheduling, environment optimization, and chronobiology in academic productivity. Academic Press."},
+ {t:"tx",h:"Congratulations on wrapping up your prelims!",x:["Until now it’s been about the <b>“I want”</b> mindset — wishing for good results and figuring out expectations.","Now it’s time to shift to <b>“I can”</b> by matching your study habits with your natural energy levels."]},
+ {t:"ph",p:"connect",h:"The Energy Audit",m:10,x:"Before we look at <i>what</i> you study, we look at <i>when</i>. Your “circadian rhythm” — your body’s natural clock — decides when your brain is at its peak."},
+ {t:"tb",h:"Energy Gauge",x:"Rate your mental alertness for each time block: 1 = Dead Battery · 5 = Full Charge.",hd:["Time block","Energy (1–5)","Typical activity"],r:["6:00 – 9:00 AM","9:00 AM – 12:00 PM","12:00 – 3:00 PM","3:00 – 6:00 PM","6:00 – 9:00 PM","9:00 PM – 12:00 AM"].map(t=>[t,"",""])},
+ {t:"pr",h:"Reflect and compare",q:[["Look at your lowest score. Is that time usually wasted on doom-scrolling, or are you forcing yourself to study your hardest subject then?"],["Partner share: “I usually study at ______, but my energy scorecard shows I am actually at my peak at ______.”"]]},
+ {t:"ph",p:"coach",h:"Am I out of gas, or using the wrong map?",m:35,x:"Resilience isn’t just trying again; it’s analyzing the mechanics of your struggle. To say “I Can,” first understand “How I Do.”"},
+ {t:"cmp",h:"The Brain Logic",a:["⚡ Energy-In: Active Note-Taking","Needs high mental voltage. You’re synthesizing and building new neural “handshakes.” With a dead battery, you only get a wall of text with no meaning."],b:["🔥 Energy-Out: Strategic Test-Taking","A performance. Resilience means using a system — like a pilot’s checklist — so “silly mistakes” don’t happen even when you’re tired."]},
+ {t:"tb",h:"The Quality Benchmarks (your audit tool)",hd:["Skill","The goal","Red flags (the gaps)"],r:[["Note-taking","<b>Organization:</b> logic-driven. A stranger could study from it.","No dates, no headings, or a messy layout."],["Note-taking","<b>Condensation:</b> high signal. Main ideas stand out.","Wall of Text: it looks like a novel transcript."],["Test-taking","<b>Error analysis:</b> you can explain why you missed every point.","The Shrug: “I don’t know why I got this wrong.”"]],n:"Good notes use bullets, keywords and short summaries. For tests, ask: did I misunderstand the lesson, under-prepare, or rely too much on memorization?"},
+ {t:"tb",h:"The Resilience Shift (choose your level-up)",hd:["Gap","Why it happens","The level-up action"],r:[["Wall of Text","Fear of missing info.","Stop transcribing. Use arrows (→) and bullets."],["Messy Layout","No pre-set structure.","Use Cornell notes: Cues, Notes, and Summary."],["Silly Mistakes","Low “brain heat” or panic.","Warm up first. Do easy questions to build momentum."]]},
+ {t:"st",h:"Activity: The Reality Check (pair-share)",x:"Become a “Study Detective.”",s:[["Swap","Exchange your notes or a recent quiz with a partner."],["Audit","Circle the messiest part and label it: Wall of Text, Messy Layout, or Silly Mistakes."],["Diagnose","<b>Timing Gap</b> if the battery was low (1–2): move the task to your peak time. <b>System Gap</b> if the battery was high (4–5): your method failed, so apply the fix from the table."]]},
+ {t:"ph",p:"check",h:"The Resilience Roadmap",m:15,x:"Use your audit to fix your weakest link. Work with your brain power, not against it."},
+ {t:"pr",h:"My Resilience Roadmap",q:[["The Diagnosis: the main Red Flag I need to fix is… Is it TIMING (low-power mode) or SYSTEM (outdated method)?"],["The Targeted Fix (14 days): I will move my hardest subject to ______ (peak time), and use Cornell Notes, Mapping, Second-Pass Testing, or a Checklist."],["Exit Ticket: how will matching your hardest task to your highest energy help you stay resilient when things get stressful?"]]},
+ {t:"qt",x:"“Self-awareness is the first step to academic resilience — when you understand how you learn best, improvement becomes intentional.”",s:"“I Can” isn’t just a feeling — it’s a plan."}
+]},
+
+/* SAS 6 */
+{c:"007",g:"can",code:"SAS #6",title:"Time Management and Goal Setting",ds:"Anchor habits, habit stacking, friction, and micro-goals.",s:[
+ {t:"obj",i:["Distinguish between effective and ineffective time-management strategies based on “habit stacking.”","Formulate specific goals for a single study session to ensure focused, productive work.","Establish a study routine that mimics daily habits to make learning a regular part of life."],mat:"SAS",ref:"Clear, J. (2018). Atomic habits. Imhof, Schmied & Huber (2024). Self-regulated learning and academic burnout. Journal of Educational Psychology."},
+ {t:"ph",p:"connect",h:"The Anchor Check",m:15,x:"Even with a full battery, you need a system. Today we move from managing energy to mastering habits — making study as automatic as checking your phone."},
+ {t:"pr",h:"My Anchor Habits",x:"Anchor habits are things you do every day without thinking: putting on your watch, charging your phone, grabbing your keys.",q:[["List 3 anchor habits you do every single day."]]},
+ {t:"tx",h:"Habit Stacking",x:"Waiting until you “feel” like studying is like waiting for lightning to jumpstart a car. Instead, stack a new study habit directly onto an old anchor.",big:"“If you already drink coffee every morning, that coffee becomes the trigger for your first 15 minutes of work.”",n:"No decision-making required."},
+ {t:"ph",p:"coach",h:"Why We Stall: Procrastination & Friction",m:30,x:"Procrastination isn’t laziness; it’s your brain avoiding a “scary” task. When you think “I need to study all of Chemistry,” your brain gets stressed and distracts you with social media."},
+ {t:"cmp",h:"Reduce Friction",x:"Friction is anything that makes it hard to start — a messy desk, a dead laptop.",a:["High friction","Your Math book is still in your bag after dinner. You have to “get ready” to study."],b:["Zero friction","Before dinner, open the textbook to the exact problem set and put your calculator on top. When you come back, the work has already started."]},
+ {t:"cd",h:"The Secret Sauce: Micro-Goals",x:"Micro-goals are the Lego bricks of success. Each finished one gives your brain a hit of dopamine.",col:2,c:[["Defeats overwhelm","A 20-page paper → “Write only the first paragraph of the introduction today.”"],["Instant motivation","A boring 40-page reading → “Read just the subheadings and bold text on page 1.”"],["Clear direction","Scattered in the library → “Define just three specific terms from Chapter 2.”"],["Compound success","A messy room → “Throw one piece of trash away every time you walk out.”"]]},
+ {t:"pr",h:"Activity: The “Brick-by-Brick” Challenge",x:"Stop looking at the boulder; start moving the pebbles.",q:[["Deconstruct the Boulder: one task you’ve been avoiding, broken into three bricks of under 10 minutes each"],["The 60-Second Friction Fix: one physical thing making it hard to start — and the 60-second fix you’ll do the moment you get home","A dead laptop, a cluttered desk, or 20 open browser tabs"]],n:"Partner Check: share your Boulder and Friction Fix and ask, “Does this brick feel small enough to actually start today?”"},
+ {t:"ph",p:"check",h:"The Habit Audit",m:15},
+ {t:"pr",h:"Strategy Autopsy (group)",x:"<b>The Scenario:</b> Sam has a 2,000-word essay due Friday. On Tuesday night, Sam cleans the entire house, makes a 3-hour study playlist, and says, “I’m going to write at least half of this tonight.” By midnight, Sam has only written the title and spent 2 hours on TikTok.",q:[["Why did Sam’s plan fail? (Think: boulders vs. bricks, and friction.)"],["If Sam used habit stacking, what should the new 10-minute brick be?"]]},
+ {t:"pr",h:"The Anchor Commitment",q:[["My Anchor: “After I ______, I will do 10 minutes of ______.”"],["Why is a frictionless environment more reliable than strong willpower?"],["One word to describe my new strategy for tackling scary tasks"]]},
+ {t:"qt",x:"“Resilience isn’t about the strength of your willpower; it’s about the strength of your systems.”",s:"Graduation is the ultimate milestone, but it is built one brick at a time. “I CAN” starts now."}
+]},
+
+/* SAS 7 */
+{c:"007",g:"can",code:"SAS #7 · Peer M&M I",title:"Optimizing Performance Workflow",ds:"Skill dashboard, a partner’s workflow audit, and a habit-stack contract.",s:[
+ {t:"obj",i:OBJ_WF,mat:"SAS",ref:"Duckor & Holmberg (2023). Feedback for learning. Corwin."},
+ {t:"tx",h:"Welcome to your first M&M Tracker",x:"Today we turn the theory of habits and energy into a real-life diagnostic: how your academic habits, personal schedules, and financial tracking match your actual daily energy — moving from willpower toward an automated system."},
+ {t:"ph",p:"connect",h:"The Skill Dashboard",m:15,x:"Look at your class schedule for this semester and reflect on how well you manage your routines."},
+ {t:"pr",h:"Individual task",q:[["Operational Rating (1 = Total Chaos, 5 = Frictionless Execution): how well do you control your daily routines?"],["My Primary Friction Point: “My workflow drops to zero when I try to study at ______ during ______ because of ______.”"],["Why does this distraction affect your productivity? How often does it happen each week?"],["What is one change you can make to improve your workflow?"]]},
+ {t:"ph",p:"coach",h:"The Strategic Workflow Audit",m:30,x:"Pair up within your M&M group and exchange weekly class schedules. Act as an external productivity coach for your partner."},
+ {t:"cmp",h:"Part 1. The Energy Mapping Interview",a:["Low Power Mode (10–20% energy)","When does your partner feel mentally drained, distracted, or unfocused?"],b:["Peak Power Mode (80–100% energy)","When does your partner feel most mentally alert, focused, and productive?"]},
+ {t:"cd",h:"Part 2. The Alignment Review",x:"Check the statement that best matches your partner’s workflow.",col:2,c:[["Structural Real Estate Error","The student places difficult cognitive tasks during a natural low-energy period."],["Willpower Overload","The student relies only on motivation and lacks physical study habits or preparation systems."]]},
+ {t:"pr",h:"Part 3. The Workflow Fix",x:"Work together to improve one study block.",q:[["Hardest subject · original study time · new peak-power study time"],["One physical friction point removed","Leaving notebooks ready on the desk the night before"],["What improvement do you expect from this adjustment?"]]},
+ {t:"ph",p:"check",h:"The Habit-Stack Contract",m:15,x:"Choose one important task to protect over the next 14 days, and connect it to an automatic daily routine."},
+ {t:"tx",h:"My Habit-Stack Formula",big:"“After I ________, I will immediately ________ to protect my peak power hour.”",x:"Example: “After I close my laptop at the end of my final class, I will immediately open my notebook on my desk before turning on my phone.”",b:["Write your prioritized target task.","Read your formula aloud. Your partner checks that the trigger is specific, automatic, and realistic, then signs.","Reflect: why will this habit stack improve your workflow?"]}
+]},
+
+/* SAS 8 */
+{c:"007",g:"can",code:"SAS #8 · Peer M&M II",title:"Reconciling Systematic Performance",ds:"Circle a red flag, inspect a partner’s work, and prototype a better system.",s:[
+ {t:"obj",i:OBJ_WF,mat:"SAS",ref:"Hattie & Timperley (2023). The power of feedback in the classroom. Routledge."},
+ {t:"tx",h:"From paper strategies to physical evidence",x:"Today you put your actual notebooks, student portals, and spending records on the operating table. By swapping them with a classmate, you skip the excuses and diagnose exactly where messy layouts, rushed test choices, or blank spending logs are draining your system."},
+ {t:"ph",p:"connect",h:"The Red Flag Isolation",m:15,x:"Take out an actual notebook page, graded quiz, or spending ledger. Look at it like a forensic scientist and draw a giant circle around the ugliest flaw."},
+ {t:"cd",h:"Label the error pattern you circled",c:[["The Wall of Text","No margins, cramped writing, little whitespace, or information that’s hard to scan."],["The Rushed Miss","Careless mistakes, skipped steps, scratched-out answers, or errors from rushing."],["The Void Layout","Missing notes, blank sections, undocumented information, or incomplete entries."]],n:"Then briefly label or sketch the exact flaw in the “Red Flag Identified” box on your SAS."},
+ {t:"ph",p:"coach",h:"The Quality Assurance Ledger",m:30,x:"Exchange your material with your partner. Your partner is an objective Quality Assurance (QA) Inspector."},
+ {t:"cmp",h:"Part 1. The nature of the error",a:["Timing Gap","The system breaks down midway because of fatigue, rushing, or loss of consistency."],b:["System Gap","The structure itself doesn’t work, even when the writing stays consistent."]},
+ {t:"pr",h:"Parts 2–3. Root cause and defect report",q:[["Primary defect pattern: Wall of Text, Rushed Miss, or Void Gap?"],["“Your data-capture layout failed on ______ because a ______ system error occurred.”"],["Corrective Action (by the QA Inspector): one concrete formatting protocol or habit adjustment to fix it"]]},
+ {t:"ph",p:"check",h:"Countermeasure Blueprint Challenge",m:15,x:"Identify the area that needs an immediate engineering overhaul."},
+ {t:"cd",h:"Parts 1–2. Choose your mission and target",col:2,c:[["Mission focus (choose ONE)","Academic Organization (notes, study guides) · Sleep / Time Management (routines, calendars, alarms) · Financial Tracking (spending logs, budgets)"],["Failure card (choose ONE)","Wall of Text [threat: high] · Rushed Miss [threat: critical] · Void Gap [threat: max]"]]},
+ {t:"pr",h:"Parts 3–5. Build, test, reflect",x:"<b>Prototype System Canvas:</b> invent a better system — sketch an experimental Cornell format, a time-block framework, a layout tracker, or calendar alert triggers.",q:[["Field test: during a fast quiz, homework overload, budgeting money, or exam crunch week — how will your design protect you?"],["What habit weakness did you isolate today? How will this prototype improve performance?"],["Which part of your sketch is most critical?"]]}
+]},
+
+/* SAS 9 */
+{c:"007",g:"can",code:"SAS #9 · Peer M&M III",title:"Conquering the Overwhelm",ds:"Stress radar, the Demolition Squad, and a 10-minute momentum contract.",s:[
+ {t:"obj",i:OBJ_WF,mat:"SAS",ref:"Flook, Goldberg, Pinger & Davidson (2022). Conquering the overwhelm. Academic Press."},
+ {t:"tx",h:"The ultimate “I Can” killer: paralysis",x:"When projects, personal spaces, or tuition balances look too massive, our instinct is to avoid them. We call these “Academic Boulders.” Today your peer team will help you break your biggest anxiety into tiny 10-minute “Lego bricks.”"},
+ {t:"ph",p:"connect",h:"The Stress Radar",m:10,x:"Map your responsibilities, deadlines, and obligations into the zones based on stress intensity."},
+ {t:"cd",h:"The Stress Radar zones",c:[["Zone 3: Safe / Controlled","Tasks that feel manageable, routine, or fully under control. (Up to 5 items)","connect"],["Zone 2: Active Pressure","Tasks that need active effort but aren’t freezing you yet. (Up to 4 items)","coach"],["Zone 1: Critical Load","The Boulder Zone: tasks causing mental looping, intense avoidance, or fear. (Up to 3 items)","check"]],n:"Critical Extraction — MY BOULDER: “The single most stressful task I am currently facing is…”"},
+ {t:"ph",p:"coach",h:"Demolition Squad Brick Builder",m:35,x:"In groups of 3–4, each student presents their Zone 1 Boulder. The group acts as “structural demolition engineers” breaking it into small, actionable steps."},
+ {t:"rv",h:"Part 2. The Willpower Trap Alert",x:"If a strategy is vague, overly broad, or depends on motivation, the group rejects it as a TRAP. Tap to check these examples.",th:"Pass or trap?",lab:{R:"✔ PASS — specific and actionable",I:"✘ TRAP — too vague or unrealistic"},r:[["“I’ll just study all weekend.”","I"],["“I’ll figure it out somehow.”","I"],["“Tonight, I’ll outline the first section in 10 minutes after dinner.”","R"]]},
+ {t:"cd",h:"Part 3. The 10-Minute Splitter",x:"Break the crisis into exactly three low-friction 10-minute actions — so small that starting feels easy.",c:[["Brick 1","Academic — 10 minutes"],["Brick 2","Personal — 10 minutes"],["Brick 3","Financial — 10 minutes"]],n:"Group reflection: how did breaking it into small steps change how it felt? Which brick is easiest to start right now?"},
+ {t:"ph",p:"check",h:"The Triage Tracker Ledger",m:15,x:"Reflect honestly on how you respond under high-stakes pressure."},
+ {t:"tb",h:"Part 1. The Triage Scoreboard",x:"1 = Paralyzed Avoidance · 5 = Calm Control",hd:["Crisis management domain","1","2","3","4","5"],r:[["Academic (projects/exam preparation)","☐","☐","☐","☐","☐"],["Personal (interpersonal/living stress)","☐","☐","☐","☐","☐"],["Financial (tuition/expenses)","☐","☐","☐","☐","☐"]]},
+ {t:"tx",h:"Part 2. The Momentum Contract",x:"Write your squad-approved Brick 1 and connect it to a fixed daily habit.",big:"“Tonight, the exact moment I ________, I will immediately execute my 10-minute brick before doing anything else.”",b:["Why is this micro-action realistic to complete daily?","What might stop you from following through, and how will you handle it?"]}
+]},
+
+/* SAS 10 */
+{c:"007",g:"belong",code:"SAS #10",title:"Strengthening Your Circle",ds:"Support encounters, three kinds of support, and your Emergency Response Team.",s:[
+ {t:"obj",i:["Identify gaps in my current support network.","List possible solutions or resources.","Seek appropriate support from peers, teachers, or coaches when needed."],mat:"SAS",ref:"Akmad, M. (2025). Normalizing help-seeking. Academic Press."},
+ {t:"ph",p:"connect",h:"Support Encounters",m:10,x:"Look back at your previous semesters. Mark each item: 1 = Frequent · 2 = Once · 3 = Never."},
+ {t:"rt",h:"Support Encounters",sc:"1 = Frequent (multiple times) · 2 = Once · 3 = Never",i:["<b>Guidance Office:</b> talked to a counselor about personal or emotional concerns.","<b>School Clinic:</b> visited when unwell or needing medical help.","<b>General Services:</b> reported classroom, air-conditioning, or maintenance concerns.","<b>Academic Adviser:</b> consulted about progress, study plans, or shifting.","<b>Subject Teachers:</b> asked to clarify lessons or for feedback.","<b>Peers/Classmates:</b> collaborated in group tasks or study sessions.","<b>Family/Relatives:</b> talked openly about challenges or asked for help."]},
+ {t:"pr",h:"Ask yourself",q:[["Why haven’t you reached out to a specific service yet — no need, or hesitation?"],["For services you did use, how did that change your situation?"],["As the workload grows, which of your “3s” might you need to turn into a “1”?"]]},
+ {t:"ph",p:"coach",h:"From random to strategic",m:45,x:"No one succeeds in isolation. A Support Network is made of people with “standing orders” to step in when things go wrong."},
+ {t:"cd",h:"Three dimensions of support",c:[["A. Horizontal Support","<b>The Safety Net.</b> People who share your battlefield: note-sharing, study sessions, and “I’m stressed too, but we can do this.”","connect"],["B. Vertical Support","<b>The Compass.</b> Expert perspective: a 10-minute consult with a subject teacher can save 10 hours of confused studying.","coach"],["C. Structural Support","<b>The Foundation.</b> Professionals who keep your environment stable — Guidance for mental health, the Clinic for physical health.","check"]]},
+ {t:"tb",h:"Activity: My Emergency Response Team",x:"Know exactly who to call before the crisis happens.",hd:["Scenario","Primary contact (name)","Secondary / professional resource"],r:[["<i>“I’m failing a major subject”</i>","<i>Juan Dela Cruz</i>","<i>Subject Professor</i>"],["","",""],["","",""],["","",""]]},
+ {t:"ph",p:"check",h:"My commitment",m:5},
+ {t:"pr",h:"Complete the statements",q:[["I currently need more support in the area of ______."],["I commit to reaching out to ______ (name/office) this week. Seeking help is a strategy for success."],["I will be a “Safe Anchor” — the person my friends can call when they feel ______."]]},
+ {t:"qt",x:"“I belong here because I am part of a strengthened circle. I have the courage to ask for help and the strength to be an anchor.”"}
+]},
+
+/* SAS 11 */
+{c:"007",g:"belong",code:"SAS #11",title:"The Power of Presence",ds:"The 80% Rule, the hidden curriculum, and the “Call Me When…” class directory.",s:[
+ {t:"obj",i:["Volunteer for at least one role in group or SSP activities.","Assist at least one peer during academic or group tasks.","Maintain at least 80% participation in SSP or class activities."],mat:"SAS",ref:"Li, Wang & Zhang (2024). The active contributor. Academic Press."},
+ {t:"ph",p:"connect",h:"The Participation Audit",m:5,x:"Last session you built your safety net. Now we shift from receiving support to providing it. True presence is measured by consistency."},
+ {t:"tx",h:"Reflect on your “Presence Level”",b:["Do I contribute to discussions even when I’m not called on?","Am I present and focused during group breakouts?","If a peer looks lost, do I step in, or wait for the teacher?"],big:"The 80% Rule: be a “reliable constant” in the room."},
+ {t:"ph",p:"coach",h:"The Power of Presence",m:50,x:"It’s the difference between simply “surviving” a degree and actively “mastering” a profession."},
+ {t:"cd",h:"Why presence matters",col:2,c:[["Building social capital","Consistent engagement makes you a reliable resource. Peers and professors will later vouch for your work ethic."],["Combatting junior-year burnout","Isolation makes burnout worse. Helping others gives a psychological boost that reduces your own stress."],["The hidden curriculum","Reading a room, refocusing a group, supporting a teammate under pressure — skills employers rarely find in a GPA."],["Emotional resonance","Saying “Call me when…” tells others they’re not alone — and reminds you that you belong too."]]},
+ {t:"tx",h:"Activity: The “Call Me When…” Class Directory",x:"Build a “Human Service Menu” for the section. Write your name and a specific specialty or help trigger — academic, technical, or emotional.",b:["“Call me when… you’re confused by the Statistics formulas.”","“Call me when… you need someone to proofread your essay.”","“Call me when… you feel like you’re about to have a meltdown over the deadline.”","“Call me when… you can’t get the formatting right on your PowerPoint.”"]},
+ {t:"ph",p:"check",h:"My pledge",m:5},
+ {t:"pr",h:"From possibilities to a promise",q:[["My chosen role/s this semester (Reporter, Moderator, Scribe, Timekeeper)"],["A way I can help a struggling peer this week — without being asked"],["One habit I will start to stay engaged (80% participation)"],["“Call me when… ________”"]]},
+ {t:"qt",x:"“I belong as an active contributor, not a spectator. I have the presence to build community, the courage to step up, and the heart to say, ‘Call me when you need help.’”"}
+]},
+
+/* SAS 12 */
+{c:"007",g:"belong",code:"SAS #12 · Peer M&M I",title:"The Circle Is Unbroken",ds:"Self-check, peer validation, and affirmations as an essential link.",s:[
+ {t:"obj",i:["Identify how my presence (active engagement) provides the energy that sustains the classroom circle.","Communicate concerns as a way of protecting the circle’s progress and well-being.","Strengthen the circle by adding my voice to others’ ideas, ensuring no link is left out."],mat:"SAS",ref:"Strayhorn, T. L. (2012). College Students’ Sense of Belonging. Routledge."},
+ {t:"ph",p:"connect",h:"Look back at your journey",m:10,x:"Rate how often or how strongly you have experienced these situations."},
+ {t:"rt",h:"Self-check",sc:SC4,i:["I share my energy to keep the “vibe” of the circle positive and engaged.","I use my strengths to make sure no one in the circle falls behind.","I speak up in class because a quiet circle is a weak circle; my voice adds strength.","I resolve conflicts immediately to keep the circle from breaking.","I ask for help early because if one link struggles, the whole circle feels it.","I consult with teachers to bring back the knowledge that helps our circle grow.","I keep showing up during tough times because my presence motivates others to stay.","I invite quiet voices into the conversation to ensure our circle is complete.","I stand up for others to ensure the circle remains a safe space for everyone.","I admit when I’m stuck so the circle can close the gap and support me."]},
+ {t:"ph",p:"coach",h:"Peer Validation",m:45},
+ {t:"st",h:"Group Sharing",s:[["Part I: Share (one at a time, others listen — no comments yet)","How was your result and how did you feel? How did you achieve your 3s and 4s? What help do you need for your 1s and 2s?"],["Part II: Advise","Take turns offering advice or suggestions."],["Part III: Affirm","“I noticed that your presence in this class [makes the group more fun / helps me stay focused / makes me feel heard], and it reminds me that we are both essential links in this circle.”"]]},
+ {t:"cd",h:"The Affirmation of Action: your 3s and 4s",c:[["I am an Energy Source.","I rated myself highly on ______. My presence alone makes it easier for others to keep going."],["I am a Protector of the Circle.","I rated myself highly on ______. I keep our circle inclusive and unbroken."],["I am a Bridge for Information.","I rated myself highly on ______. I bring value back to the group so we all succeed."]]},
+ {t:"cd",h:"The Affirmation of Growth: your 1s and 2s",col:2,c:[["My voice is a gift.","When I stay silent, the circle loses a unique perspective. My presence is needed."],["I am worthy of support.","Letting the circle help me is what makes our bond real."]]},
+ {t:"tx",h:"The “I See It” Moment",x:"Recall a time when just being there and being active helped someone else.",big:"“On the day that ________, I realized that my presence has power. When I am fully ‘there,’ the circle is stronger.”"},
+ {t:"ph",p:"check",h:"Seal the mindset",m:5},
+ {t:"qt",k:"Read this aloud",x:"“I am an essential link in this community. I do not just occupy space; I provide energy. Because I am here, because I speak, and because I care — THE CIRCLE IS UNBROKEN, AND WE ALL SUCCEED.”"}
+]},
+
+/* SAS 13 */
+{c:"007",g:"belong",code:"SAS #13 · Peer M&M II",title:"Commitment Radar: Circle and Presence",ds:"Audit your commitments as a group and write your collective support quote.",s:[
+ RADAR6[0],
+ {t:"ph",p:"connect",h:"Commitment Radar Check",m:5,x:"Look back at the commitments you made last week. Rate your execution: 1 = Completely missed · 2 = Stalled/attempted · 3 = Consistently done · 4 = Fully integrated."},
+ {t:"rt",h:"Commitment Radar Check (1/2)",sc:"1 = Completely Missed · 2 = Stalled/Attempted · 3 = Consistently Done · 4 = Fully Integrated",i:["I identify my areas of academic or personal vulnerability and reach out to specific classmates or offices for support, as a strategy for success.","I have clearly defined my specialty for our class directory, so peers know exactly when to call on me.","I make myself available as a safe, non-judgmental anchor for peers who feel panicked, lost, or overwhelmed."]},
+ {t:"rt",h:"Commitment Radar Check (2/2)",sc:"1 = Completely Missed · 2 = Stalled/Attempted · 3 = Consistently Done · 4 = Fully Integrated",i:["I watch for classmates struggling silently and offer practical help before they have to ask.","I volunteer for structured roles (Reporter, Moderator, Scribe, Timekeeper) so I’m driving our team’s progress, not just riding along.","I keep at least 80% active participation and practice daily engagement habits like active listening."],n:"Total Score: ______ / 24"},
+ {t:"ph",p:"coach",h:"A commitment made is a commitment kept",m:45,x:"You defined what belonging and a safe space look like for your team. This is an honest audit of how well those words became real actions over the last 7 days. It isn’t graded."},
+ RADAR6[5],
+ {t:"ph",p:"check",h:"My Commitment to Collective Support",m:10},
+ {t:"pr",h:"Write your personal commitment quote",x:"Focus on <b>Strengthening Your Circle</b> and <b>The Power of Presence</b>: how using your support network lets you show up, participate consistently (80% Rule), and activate your “Call Me When…” trigger to turn this class into a high-performing professional network.",q:[["My quote:","You may look back at quotes from previous modules for inspiration."]]},
+ RADAR6[8]
+]},
+
+/* SAS 14 */
+{c:"007",g:"close",code:"SAS #14 · Closing",title:"Gratitude and Guidance",ds:"Feelings check, Mirror Reflections, and the Gratitude Jar.",s:[
+ {t:"obj",i:["Identify emerging leadership traits and technical skills within myself.","Practice gratitude for constructive criticism, mentorship, and peer collaboration.","Guide upcoming career-oriented actions with strong professional and ethical values."],mat:"SAS"},
+ {t:"ph",p:"connect",h:"Feelings Check",m:10},
+ FEEL,
+ {t:"ph",p:"coach",h:"Mirror Reflections",m:35},
+ {t:"cd",h:"Mirror Reflections",c:[["Reflections","<b>Lessons from the past:</b> what feedback, advice, or guidance this term helped you become a better student?","connect"],["Still Growing","<b>Present challenges:</b> what habit, skill, or mindset are you still working on?","coach"],["Affirmations","<b>Future strengths:</b> what strengths, habits, or attitudes do you want to keep developing?","check"]],n:"Remember: every reflection today shapes a better you tomorrow."},
+ {t:"ph",p:"check",h:"Gratitude Jar",m:15},
+ {t:"cd",h:"Fill your Gratitude Jar",x:"Write your answers in bullet points inside each section.",c:[["Section 1: Skill Acquisition","Soft or technical skills you gained this semester that you’re proud of and grateful for."],["Section 2: Inspirational Models","Upperclassmen, professionals, or professors whose work ethic or guidance you appreciate."],["Section 3: Project Ownership","A team project you contributed to — and what you appreciated about the process."]]},
+ {t:"tx",h:"Building your professional identity",x:["As a third-year student, you are moving from absorbing concepts to building a professional identity that calls for leadership, accountability, and maturity.","Be grateful for the mentors who challenge you and the peers who match your effort. Refine your vision, lead your choices with integrity, and finish strong."]},
+ {t:"qt",x:"“Gratitude isn’t just about looking back with a smile; it’s about using the good we’ve experienced to guide the choices we make tomorrow.”"}
+]}
+);
+}
+
 /* ---------- Helpers ---------- */
 const PH={connect:"CONNECT",coach:"COACH",check:"CHECK"};
 const $=id=>document.getElementById(id);
@@ -1249,7 +1693,7 @@ const paras=v=>arr(v).map(p=>`<p class="x">${p}</p>`).join("");
 const note=n=>n?`<div class="note">${n}</div>`:"";
 
 /* ---------- Home ---------- */
-const COURSES=[{id:"2",n:"SSP 2",y:"1st year"},{id:"006",n:"SSP 006",y:"2nd year"},{id:"008",n:"SSP 008",y:"3rd year"},{id:"009",n:"SSP 009",y:"4th year"}];
+const COURSES=[{id:"2",n:"SSP 2",y:"1st year"},{id:"005",n:"SSP 005",y:"2nd year · 1st sem"},{id:"006",n:"SSP 006",y:"2nd year · 2nd sem"},{id:"007",n:"SSP 007",y:"3rd year · 1st sem"},{id:"008",n:"SSP 008",y:"3rd year · 2nd sem"},{id:"009",n:"SSP 009",y:"4th year"}];
 const YR=Object.fromEntries(COURSES.map(c=>[c.id,c.y]));
 let course="2";
 function home(){
@@ -1429,7 +1873,7 @@ document.fonts?.ready.then(()=>{if($("deck").classList.contains("on"))fit()});
 function route(){
   const r=/^m(\d+)(?:-(\d+))?$/.exec(location.hash.slice(1));
   if(r&&M[r[1]-1]){const mi=r[1]-1,si=(r[2]||1)-1;if(!$("deck").classList.contains("on")||mi!==cur||si!==idx)openM(mi,si);return}
-  const c=/^ssp(2|00[689])$/.exec(location.hash.slice(1));
+  const c=/^ssp(2|00[56789])$/.exec(location.hash.slice(1));
   if(c&&c[1]!==course){course=c[1];home()}
 }
 addEventListener("hashchange",route);route();
