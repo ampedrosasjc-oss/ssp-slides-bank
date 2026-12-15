@@ -16,7 +16,7 @@ Teachers open the site, pick a course and module, and present it in class.
 Students still write their answers on their printed Student Activity Sheets.
 
 ## Tour video
-See [`tour.mp4`](tour.mp4) for an 81-second walkthrough.
+See [`tour.mp4`](tour.mp4) for an 88-second narrated walkthrough.
 
 ## Files
 - `index.html` — the whole site (one file, no build step).
