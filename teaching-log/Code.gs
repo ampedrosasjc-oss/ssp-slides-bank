@@ -13,17 +13,25 @@ function doGet(e) { return handle_(e); }
 function doPost(e) { return handle_(e); }
 
 function handle_(e) {
-  let status = 'error', id = '';
+  let status = 'error', id = '', count = 0;
   try {
-    const raw = (e && e.parameter && e.parameter.payload) || (e && e.postData && e.postData.contents) || '';
-    if (!raw) return reply_('ready', '');
+    const raw = (e && e.parameter && e.parameter.payload) || (e && e.postData && e.postData.type !== 'application/x-www-form-urlencoded' && e.postData.contents) || '';
+    if (!raw) return reply_('ready', '', 0);
     const d = JSON.parse(raw);
-    id = String(d.id || '');
-    status = save_(d);
+    if (Array.isArray(d)) {
+      // Several saved records sent at once with the "Send my teaching log" button.
+      let bad = 0;
+      d.forEach(function (r) { try { const st = save_(r); if (st === 'ok' || st === 'duplicate') count++; else bad++; } catch (err) { bad++; } });
+      status = bad ? 'partial' : 'ok';
+    } else {
+      id = String(d.id || '');
+      status = save_(d);
+      count = 1;
+    }
   } catch (err) {
     status = 'error';
   }
-  return reply_(status, id);
+  return reply_(status, id, count);
 }
 
 function save_(d) {
@@ -58,10 +66,18 @@ function save_(d) {
   }
 }
 
-// Tells the app whether the row was saved.
-function reply_(status, id) {
+// Tells the app whether the row was saved, and shows a short message when opened as a page.
+function reply_(status, id, count) {
   const msg = JSON.stringify({ ssp: 'teaching-log', status: status, id: id });
-  return HtmlService.createHtmlOutput('<script>window.top.postMessage(' + msg + ', "*");</script>' + status)
+  const good = status === 'ok' || status === 'duplicate';
+  const text = status === 'ready' ? 'SSP teaching log is ready.'
+    : good ? '✅ Saved ' + count + ' teaching log record' + (count === 1 ? '' : 's') + '. You can close this page and go back to the app.'
+    : '⚠️ Some records could not be saved. Please go back to the app and tap Send again.';
+  const page = '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<script>try{window.top.postMessage(' + msg + ', "*")}catch(e){}</script>' +
+    '<div style="font:18px/1.5 system-ui,sans-serif;padding:32px;max-width:520px;margin:auto;color:#202c61">' +
+    '<h2 style="margin:0 0 12px">SSP Slides Bank</h2><p>' + text + '</p></div>';
+  return HtmlService.createHtmlOutput(page)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 

@@ -114,6 +114,11 @@ if(/github\.io$/.test(location.hostname)){const sc=document.createElement("scrip
 #tchr .tcb{display:flex;gap:10px;flex-wrap:wrap}
 #tchr .tcb button{border:0;border-radius:999px;font-weight:700;min-height:46px;padding:0 22px;background:#ffd400;color:#111a2b}
 #tchr .tcb .ghost{background:#eef1f7;color:#202c61}
+
+.tlsend{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
+.tlsend button{background:#fff!important;color:#202c61!important;text-decoration:none!important;font-weight:700!important;border-radius:999px!important;min-height:44px;padding:0 20px!important}
+.tlsend button.ghost{background:transparent!important;color:#ffd400!important;border:1px solid rgba(255,212,0,.6)!important}
+.tlsend small{max-width:520px;font-size:13px;color:#c9d3e3}
 /* centered home layout */
 #home header{position:relative}
 .hero{grid-template-columns:1fr!important;justify-items:center;text-align:center}
@@ -2099,7 +2104,11 @@ function tlQ(){try{return JSON.parse(localStorage.getItem("ssp-log-q")||"[]")}ca
 function tlSaveQ(q){try{localStorage.setItem("ssp-log-q",JSON.stringify(q.slice(-300)))}catch(e){}}
 function tlShow(){const e=$("tlog");if(!LOG_URL){e.hidden=true;return}const p=tlProf();e.hidden=false;
   e.innerHTML=p&&!p.skip?`Teaching log: <b>${esc(p.email)}</b> · ${esc(p.campus)} <button id="tlC">Change</button>`:p&&p.skip?`Teaching log is off on this device. <button id="tlC">Turn on</button>`:`Teaching log: not set up on this device yet. <button id="tlC">Set up</button>`;
-  $("tlC").onclick=()=>tlAsk(true)}
+  $("tlC").onclick=()=>tlAsk(true);
+  let man="0";try{man=localStorage.getItem("ssp-log-manual")||"0"}catch(x){}
+  const pend=tlQ().filter(r=>!r.manualAt).length,sent=tlQ().filter(r=>r.manualAt).length;
+  if(p&&!p.skip&&pend&&man==="1"){e.insertAdjacentHTML("beforeend",`<div class="tlsend"><button id="tlS">📤 Send my teaching log (${pend} saved)</button><small>Opens a Google page that saves your records. If Google asks, sign in with your PHINMA account, then tap Send again.</small></div>`);$("tlS").onclick=tlManualSend}
+  else if(arguments[0]===true&&sent){e.insertAdjacentHTML("beforeend",`<div class="tlsend"><small>Opened Google to save ${sent} record${sent===1?"":"s"}. If it shows “Saved”, you’re done. If it asked you to sign in, sign in and tap Send again.</small><button id="tlS2" class="ghost">Send again</button></div>`);$("tlS2").onclick=()=>{tlSaveQ(tlQ().map(r=>Object.assign(r,{manualAt:0})));tlManualSend()}}}
 function esc(t){return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function tlAsk(force){
   if(!LOG_URL)return;const p=tlProf();if(p&&!force)return;
@@ -2136,9 +2145,18 @@ function tlSendOne(r){return new Promise(res=>{
   addEventListener("message",on);const t=setTimeout(()=>fin(false),25000);
   f.src=LOG_URL+"?payload="+encodeURIComponent(JSON.stringify(r));document.body.appendChild(f)})}
 async function tlFlush(){if(!LOG_URL||tlBusy||!navigator.onLine)return;tlBusy=true;let q=tlQ();
-  while(q.length){const r=q[0];const rec={id:r.id,teacher:r.teacher,campus:r.campus,course:r.course,code:r.code,title:r.title,start:r.start,minutes:r.minutes,reached:r.reached,total:r.total,finished:r.finished,vt:r.vt,device:r.device};
-    if(!(await tlSendOne(rec)))break;q.shift();tlSaveQ(q);q=tlQ()}
-  tlBusy=false}
+  const now=Date.now();q=q.filter(r=>!(r.manualAt&&now-r.manualAt>3*864e5));tlSaveQ(q);
+  let failed=false;
+  for(;;){q=tlQ();const r=q.find(x=>!x.manualAt);if(!r)break;const rec={id:r.id,teacher:r.teacher,campus:r.campus,course:r.course,code:r.code,title:r.title,start:r.start,minutes:r.minutes,reached:r.reached,total:r.total,finished:r.finished,vt:r.vt,device:r.device};
+    if(!(await tlSendOne(rec))){failed=true;break}tlSaveQ(tlQ().filter(x=>x.id!==r.id))}
+  try{localStorage.setItem("ssp-log-manual",failed?"1":"0")}catch(e){}
+  tlBusy=false;tlShow()}
+/* Fallback for iPhone/Safari: send all saved records in one Google page, using the teacher's sign-in. */
+function tlManualSend(){const q=tlQ().filter(r=>!r.manualAt||true);if(!q.length)return;
+  const recs=q.map(r=>({id:r.id,teacher:r.teacher,campus:r.campus,course:r.course,code:r.code,title:r.title,start:r.start,minutes:r.minutes,reached:r.reached,total:r.total,finished:r.finished,vt:r.vt,device:r.device}));
+  const f=document.createElement("form");f.method="POST";f.action=LOG_URL;f.target="_blank";f.style.display="none";
+  const i=document.createElement("input");i.type="hidden";i.name="payload";i.value=JSON.stringify(recs);f.appendChild(i);document.body.appendChild(f);f.submit();setTimeout(()=>f.remove(),1000);
+  const now=Date.now();tlSaveQ(tlQ().map(r=>Object.assign(r,{manualAt:r.manualAt||now})));tlShow(true)}
 window.__tlTest=()=>tlSendOne({id:"test-"+Date.now(),teacher:"TEST - delete this row",campus:"Test",course:"SSP 005",code:"Test",title:"Connection test",start:new Date().toISOString(),minutes:1,reached:1,total:1,finished:false,vt:false,device:"Setup test"});
 addEventListener("online",tlFlush);
 addEventListener("pagehide",()=>{if(TL.sess){const s=TL.sess;s.tEnd=Date.now();TL.sess=null;try{localStorage.removeItem("ssp-log-cur")}catch(e){}const p=tlProf();if(!s.teacher&&p&&p.email)Object.assign(s,{teacher:p.email,campus:p.campus});s.minutes=Math.round((s.tEnd-s.t0)/600)/100;if(s.teacher&&s.minutes>=1){s.finished=s.total>0&&s.reached>=s.total-1;const q=tlQ();q.push(s);tlSaveQ(q);if(navigator.sendBeacon&&LOG_URL){/* best effort; the queue retries next time */}}}});
