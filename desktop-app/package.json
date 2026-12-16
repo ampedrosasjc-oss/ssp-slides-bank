@@ -1,0 +1,70 @@
+{
+  "name": "ssp-slides-bank",
+  "version": "1.0.0",
+  "description": "SSP class slides for teachers, with Teacher Joy for M&M sessions",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "SSP",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "resedit": "^2.0.3"
+  },
+  "productName": "SSP Slides Bank",
+  "build": {
+    "appId": "ph.ssp.slidesbank",
+    "productName": "SSP Slides Bank",
+    "copyright": "SSP",
+    "files": [
+      "main.js",
+      "web/**/*",
+      "build/icon.png"
+    ],
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SSP Slides Bank",
+      "artifactName": "SSP-Slides-Bank-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.education",
+      "identity": null,
+      "artifactName": "SSP-Slides-Bank-mac-${arch}.${ext}"
+    },
+    "afterPack": "./afterPack.js"
+  }
+}
