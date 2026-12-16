@@ -23,6 +23,12 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #ffd400;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* Visitor counts (GoatCounter: no cookies, no personal data). Only on the public GitHub site. */
+window.GC_CODE="sspslidesbank";
+window.track=function(path,title,ev){try{if(!/github\.io$/.test(location.hostname))return;const go=()=>window.goatcounter&&goatcounter.count&&goatcounter.count({path:path,title:title||path,event:!!ev});if(window.goatcounter&&goatcounter.count)go();else(window.__gcq=window.__gcq||[]).push(go)}catch(e){}};
+if(/github\.io$/.test(location.hostname)){const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter="https://"+GC_CODE+".goatcounter.com/count";sc.dataset.goatcounterSettings='{"no_onload":true}';sc.onload=()=>{(window.__gcq||[]).forEach(f=>{try{f()}catch(e){}});window.__gcq=[]};document.head.appendChild(sc)}
+</script>
 </head>
 <body>
 
@@ -1890,6 +1896,7 @@ function show(){
 }
 function rev(td){td.classList.add("on");td.textContent=td.classList.contains("R")?td.dataset.y:td.dataset.n}
 function openM(mi,si){
+  if(!$("deck").classList.contains("on")||mi!==cur){const m=M[mi];track(`/module/ssp${m.c==="2"?"002":m.c}/${m.code.replace(/[^A-Za-z0-9#&]+/g,"-")}`,`SSP ${m.c==="2"?"002":m.c} · ${m.code} · ${m.title}`)}
   cur=mi;slides=build(mi);idx=Math.max(0,Math.min(si,slides.length-1));
   $("dName").textContent=`SSP ${M[mi].c==="2"?"002":M[mi].c} · ${M[mi].code} · ${M[mi].title}`;course=M[mi].c;
   $("deck").classList.add("on");document.body.style.overflow="hidden";
@@ -2034,7 +2041,7 @@ function afterTalk(tok){
 }
 function afterWait(tok){VT.int=setInterval(()=>{if(VT.paused||tok!==VT.tok)return;if(--VT.left<=0){clearInterval(VT.int);VT.int=null;vtNext(tok)}},1000)}
 function vtNext(tok){if(tok===VT.tok&&VT.on&&idx<slides.length-1)go(1)}
-function vtStart(){VT.on=true;VT.greeted=false;VT.planFor=-1;$("vt").hidden=false;$("bVT").classList.add("on");$("bVT").setAttribute("aria-pressed","true");scale();vtSlide()}
+function vtStart(){track("teacher-joy","Teacher Joy started",true);VT.on=true;VT.greeted=false;VT.planFor=-1;$("vt").hidden=false;$("bVT").classList.add("on");$("bVT").setAttribute("aria-pressed","true");scale();vtSlide()}
 function vtStop(){VT.on=false;VT.tok++;clearInterval(VT.int);VT.int=null;vtHush();vtTalk(false);$("vt").hidden=true;$("bVT").classList.remove("on");$("bVT").setAttribute("aria-pressed","false");if($("deck").classList.contains("on"))scale()}
 function vtPause(){
   if(!VT.on||VT.stage==="done")return;
@@ -2073,8 +2080,8 @@ document.querySelectorAll("[data-ic]").forEach(e=>{e.innerHTML=I(e.dataset.ic)})
     const d=$("instHelp");try{d.showModal()}catch(e){d.setAttribute("open","")}
   }
   $("ihX").onclick=()=>{const d=$("instHelp");try{d.close()}catch(e){d.removeAttribute("open")}};
-  $("bInstall").onclick=async()=>{if(!deferred){help();return}deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==="accepted"){$("bInstall").hidden=true;msg("Installed! Saving everything for offline use…")}};
-  window.addEventListener("appinstalled",()=>{$("bInstall").hidden=true;saveAll()});
+  $("bInstall").onclick=async()=>{track("install-click","Install app clicked",true);if(!deferred){help();return}deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==="accepted"){$("bInstall").hidden=true;msg("Installed! Saving everything for offline use…")}};
+  window.addEventListener("appinstalled",()=>{track("installed","App installed",true);$("bInstall").hidden=true;saveAll()});
   function saveAll(){
     if(!canSW)return;
     navigator.serviceWorker.ready.then(r=>{const w=r.active;if(!w)return;
@@ -2083,6 +2090,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>{e.innerHTML=I(e.dataset.ic)})
         if(d.type==="done")msg(d.failed?`Saved for offline, except ${d.failed} voice files. Open the app online again to finish.`:"✓ Ready to use offline, including Teacher Joy’s voice.")};
       w.postMessage({type:"cache-voice",files:(window.__VTF||[]).map(f=>"vt/"+f+".mp4")},[ch.port2])});
   }
+  track(isApp?"/app":"/",isApp?"Opened as installed app":"Home page");
   if(canSW){
     navigator.serviceWorker.register("sw.js").then(()=>{if(isApp)saveAll()}).catch(()=>{});
   }
