@@ -70,6 +70,25 @@ button{font:inherit;cursor:pointer}
 .orgbar{background:#fff;display:flex;justify-content:center;align-items:center;padding:12px 20px;border-bottom:1px solid #e3e7ef}
 .orgbar img{height:76px;width:auto;display:block}
 @media (max-width:640px){.orgbar img{height:58px}}
+
+#bInstall{display:inline-flex!important;align-items:center;gap:14px;font-size:20px!important;min-height:64px!important;padding:8px 30px 8px 10px!important;border-radius:999px;box-shadow:0 0 0 6px rgba(255,212,0,.22),0 12px 30px rgba(0,0,0,.3);animation:ipulse 2.4s ease-in-out infinite}
+#bInstall[hidden]{display:none!important}
+#bInstall .ii{width:46px;height:46px;border-radius:50%;background:#202c61;color:#ffd400;display:grid;place-items:center}
+#bInstall .it{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+#bInstall .it b{font-size:21px}#bInstall .it small{font-size:13px;font-weight:600;opacity:.75}
+@keyframes ipulse{50%{box-shadow:0 0 0 14px rgba(255,212,0,.08),0 12px 30px rgba(0,0,0,.3)}}
+#home .appbar{margin-top:24px}
+.why{background:#fff;padding:34px 20px 10px}
+.whyin{max-width:860px;margin:0 auto;text-align:center}
+.why h2{margin:0 0 10px;font-size:28px;color:#202c61}
+.why h2:after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:#ffd400;margin:10px auto 0}
+.why p{margin:0;font-size:18px;line-height:1.65;color:#3d4757}
+.why p b{color:#196f38}
+#instHelp{border:0;border-radius:18px;padding:28px 30px;max-width:460px;width:calc(100% - 40px);box-shadow:0 20px 60px rgba(0,0,0,.35);font:16px/1.55 Lexend,system-ui,sans-serif;color:#111a2b}
+#instHelp::backdrop{background:rgba(20,28,64,.6)}
+#instHelp h2{margin:0 0 12px;font-size:24px;color:#202c61}
+#instHelp ol{margin:0 0 18px;padding-left:22px}#instHelp li{margin:6px 0}
+#ihX{background:#ffd400;color:#111a2b;border:0;border-radius:999px;font-weight:700;min-height:46px;padding:0 26px}
 /* centered home layout */
 #home header{position:relative}
 .hero{grid-template-columns:1fr!important;justify-items:center;text-align:center}
@@ -110,7 +129,7 @@ button{font:inherit;cursor:pointer}
     </div>
     <p class="fmt">Every module follows our <b>Connect</b><i style="background:#428b33"></i><b>Coach</b><i style="background:#ffd400"></i><b>Check</b> learning format, with a timer for each part.</p>
     <div class="stats"><span><b id="stC">6</b> courses</span><span><b id="stM">94</b> modules</span><span><b>Teacher Joy</b> for M&amp;M</span><span><b>Works</b> offline</span></div>
-    <div class="appbar"><button id="bInstall" hidden>⬇ Install app</button><span id="offMsg" role="status"></span></div>
+    <div class="appbar"><button id="bInstall" hidden><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="it"><b>Install app</b><small>Free · works offline</small></span></button><span id="offMsg" role="status"></span></div>
     <div class="howto"><span><b>← →</b> move</span><span><b>F</b> full screen</span><span><b>G</b> all slides</span><span><b>T</b> timer</span><span><b>N</b> pick a student</span><span><b>V</b> virtual teacher (M&amp;M)</span><span><b>Esc</b> back</span></div>
   </div>
   <svg class="heroart" viewBox="0 0 420 260" aria-hidden="true">
@@ -127,6 +146,11 @@ button{font:inherit;cursor:pointer}
    </g>
   </svg>
   </div><div class="stripe" aria-hidden="true"><i style="background:#196f38"></i><i style="background:#2e67a7"></i><i style="background:#428b33"></i><i style="background:#ffd400"></i></div></header>
+  <dialog id="instHelp" aria-labelledby="ihT"><h2 id="ihT">Install SSP Slides Bank</h2><div id="ihB"></div><button id="ihX">Got it</button></dialog>
+  <section class="why" aria-labelledby="whyH"><div class="whyin">
+    <h2 id="whyH">Why SSP matters</h2>
+    <p>College is a big change, and many students carry it alone. The Student Success Program gives every student a safe space to set clear goals, build strong study habits, and find people who support them. When students know what they <b>want</b>, believe they <b>can</b>, and feel they <b>belong</b>, they don’t just survive college. They grow, stay, and finish strong.</p>
+  </div></section>
   <div class="wrap tabsw"><div id="tabs" role="group" aria-label="Course"></div></div>
   <div id="groups"></div>
   <footer class="home">Content from the SSP 002, SSP 005, SSP 006, SSP 007, SSP 008 and SSP 009 Student Activity Sheets, Version 2627. This document is the property of PHINMA Education.</footer>
@@ -2029,8 +2053,23 @@ document.querySelectorAll("[data-ic]").forEach(e=>{e.innerHTML=I(e.dataset.ic)})
   const isApp=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
   const msg=t=>{const e=$("offMsg");if(e)e.textContent=t};
   let deferred=null;
-  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("bInstall").hidden=false});
-  $("bInstall").onclick=async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;deferred=null;$("bInstall").hidden=true;if(r.outcome==="accepted")msg("Installed! Saving everything for offline use…")};
+  const SITE="https://ampedrosasjc-oss.github.io/ssp-slides-bank/";
+  if(!isApp)$("bInstall").hidden=false;
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
+  const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&"ontouchend" in document),
+        safari=/Safari/.test(ua)&&!/Chrome|CriOS|Edg|Android/.test(ua),android=/Android/.test(ua);
+  function help(){
+    let st;
+    if(window.top!==window) st=`<p>Open the app’s own page to install it:</p><ol><li>Go to <a href="${SITE}" target="_blank" rel="noopener"><b>${SITE.replace("https://","")}</b></a></li><li>Click <b>Install app</b> there.</li></ol>`;
+    else if(iOS) st='<ol><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b> (the square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>';
+    else if(safari) st='<ol><li>In Safari’s menu bar, click <b>File</b>.</li><li>Click <b>Add to Dock</b>.</li></ol><p>Or open this page in Chrome or Edge and click Install app.</p>';
+    else if(android) st='<ol><li>Tap Chrome’s <b>⋮</b> menu (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol>';
+    else st='<ol><li>Look for the <b>install icon</b> at the right end of the address bar, or open the browser menu <b>⋮</b>.</li><li>Choose <b>Install SSP Slides Bank</b> (Chrome) or <b>Apps → Install this site as an app</b> (Edge).</li></ol>';
+    $("ihB").innerHTML=st+'<p style="margin:0 0 16px;color:#3d4757">After installing, open the app once while online so it can save everything for offline use.</p>';
+    const d=$("instHelp");try{d.showModal()}catch(e){d.setAttribute("open","")}
+  }
+  $("ihX").onclick=()=>{const d=$("instHelp");try{d.close()}catch(e){d.removeAttribute("open")}};
+  $("bInstall").onclick=async()=>{if(!deferred){help();return}deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==="accepted"){$("bInstall").hidden=true;msg("Installed! Saving everything for offline use…")}};
   window.addEventListener("appinstalled",()=>{$("bInstall").hidden=true;saveAll()});
   function saveAll(){
     if(!canSW)return;
