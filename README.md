@@ -38,7 +38,7 @@ it holds Teacher Joy's voice. Everything works without internet.
 - `index.html`: the whole site (one file, no build step; fonts are built in).
 - `vt/`: Teacher Joy's voice clips.
 - `manifest.webmanifest`, `sw.js`, `icons/`: make the site installable and offline-ready.
-- `tour.mp4`: narrated tour video for teachers (recorded before SSP 005, SSP 007 and Teacher Joy were added).
+- `tour.mp4`: narrated tour of each part of the site, plus how to install the app.
 - `desktop-app/`: source for the Windows desktop app (Electron + NSIS installer).
 
 Module content is from the SSP Student Activity Sheets and is the property of PHINMA Education.
