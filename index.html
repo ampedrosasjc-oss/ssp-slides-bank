@@ -106,6 +106,8 @@ if(/github\.io$/.test(location.hostname)){const sc=document.createElement("scrip
 #tchr h2{margin:0 0 8px;font-size:24px;color:#202c61}
 #tchr .tcp{margin:0 0 16px;color:#3d4757}
 #tchr label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;margin-bottom:14px}
+#tchr .tce{margin:0 0 12px;font-size:14px;font-weight:600;color:#b3261e;min-height:0}#tchr .tce:empty{display:none}
+#tchr select{font:inherit;font-weight:400;border:2px solid #c9d3e3;border-radius:10px;padding:10px 12px;min-height:46px;background:#fff}#tchr select:focus{border-color:#2e67a7;outline:none}
 #tchr input{font:inherit;font-weight:400;border:2px solid #c9d3e3;border-radius:10px;padding:10px 12px;min-height:46px}
 #tchr input:focus{border-color:#2e67a7;outline:none}
 #tchr .tcs{font-size:13px;color:#5a6475;margin:0 0 18px}
@@ -171,10 +173,16 @@ if(/github\.io$/.test(location.hostname)){const sc=document.createElement("scrip
   </svg>
   </div><div class="stripe" aria-hidden="true"><i style="background:#196f38"></i><i style="background:#2e67a7"></i><i style="background:#428b33"></i><i style="background:#ffd400"></i></div></header>
   <dialog id="tchr" aria-labelledby="tcT"><h2 id="tcT">Before you present</h2>
-<p class="tcp">SSP keeps a simple teaching log so coordinators can see which modules are taught. Please enter your name and campus once. This laptop will remember them.</p>
-<label>Your name<input id="tcN" autocomplete="name" maxlength="80"></label>
-<label>Campus<input id="tcC" maxlength="80" list="tcL"></label><datalist id="tcL"></datalist>
-<p class="tcs">Recorded: your name, campus, the module, date and time, and how long it was presented. Student names are never recorded.</p>
+<p class="tcp">SSP keeps a simple teaching log so coordinators can see which modules are taught. Please enter your PHINMA Ed email and campus once. This device will remember them.</p>
+<label>PHINMA Ed email<input id="tcN" type="email" autocomplete="email" inputmode="email" maxlength="100" placeholder="yourname@phinmaed.com"></label>
+<label>Campus<select id="tcC"><option value="">Choose your campus</option>
+<optgroup label="North and Central Luzon"><option>PHINMA Araullo University – Main (Cabanatuan)</option><option>PHINMA Araullo University – South</option><option>PHINMA Araullo University – San Jose</option><option>PHINMA University of Pangasinan – Dagupan</option><option>PHINMA University of Pangasinan – Urdaneta</option></optgroup>
+<optgroup label="Metro Manila"><option>PHINMA Saint Jude College – Manila</option><option>PHINMA Saint Jude College – Quezon City</option><option>PHINMA Saint Jude College – Pasay</option><option>PHINMA Republican College – Quezon City</option></optgroup>
+<optgroup label="South Luzon"><option>PHINMA Saint Jude College – Dasmariñas, Cavite</option><option>PHINMA Rizal College of Laguna</option><option>PHINMA Union College of Laguna</option></optgroup>
+<optgroup label="Visayas and Mindanao"><option>PHINMA University of Iloilo</option><option>PHINMA Southwestern University (Cebu)</option><option>PHINMA Cagayan de Oro College</option></optgroup>
+<option>Other / Central office</option></select></label>
+<p class="tcs">Recorded: your PHINMA Ed email, campus, the module, date and time, and how long it was presented. Student names are never recorded.</p>
+<p id="tcE" class="tce" role="alert"></p>
 <div class="tcb"><button id="tcSave">Save and continue</button><button id="tcSkip" class="ghost">I'm only previewing</button></div></dialog>
 <dialog id="instHelp" aria-labelledby="ihT"><h2 id="ihT">Install SSP Slides Bank</h2><div id="ihB"></div><button id="ihX">Got it</button></dialog>
   <section class="why" aria-labelledby="whyH"><div class="whyin">
@@ -2084,32 +2092,38 @@ document.querySelectorAll("[data-ic]").forEach(e=>{e.innerHTML=I(e.dataset.ic)})
 /* ---------- Teaching log (sends to the coordinator's Google Sheet) ---------- */
 const LOG_URL="https://script.google.com/a/macros/phinmaed.com/s/AKfycbxwpv2Mzgs9Jb8MMtIBMkAPrWCfpFek7Ix1wAA1LM8EdPY1vlZFN-7KIAgLr6uvWHk9rA/exec";
 const TL={sess:null};
-function tlProf(){try{return JSON.parse(localStorage.getItem("ssp-teacher")||"null")}catch(e){return null}}
+function tlProf(){try{const p=JSON.parse(localStorage.getItem("ssp-teacher")||"null");return p&&(p.skip||p.email)?p:null}catch(e){return null}}
+const EMAIL_RE=/^[a-z0-9._%+-]+@phinmaed\.com$/;
 function tlSetProf(p){try{localStorage.setItem("ssp-teacher",JSON.stringify(p))}catch(e){}tlShow()}
 function tlQ(){try{return JSON.parse(localStorage.getItem("ssp-log-q")||"[]")}catch(e){return[]}}
 function tlSaveQ(q){try{localStorage.setItem("ssp-log-q",JSON.stringify(q.slice(-300)))}catch(e){}}
 function tlShow(){const e=$("tlog");if(!LOG_URL){e.hidden=true;return}const p=tlProf();e.hidden=false;
-  e.innerHTML=p&&!p.skip?`Teaching log: <b>${esc(p.name)}</b> · ${esc(p.campus)} <button id="tlC">Change</button>`:p&&p.skip?`Teaching log is off on this device. <button id="tlC">Turn on</button>`:`Teaching log: not set up on this device yet. <button id="tlC">Set up</button>`;
+  e.innerHTML=p&&!p.skip?`Teaching log: <b>${esc(p.email)}</b> · ${esc(p.campus)} <button id="tlC">Change</button>`:p&&p.skip?`Teaching log is off on this device. <button id="tlC">Turn on</button>`:`Teaching log: not set up on this device yet. <button id="tlC">Set up</button>`;
   $("tlC").onclick=()=>tlAsk(true)}
 function esc(t){return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function tlAsk(force){
   if(!LOG_URL)return;const p=tlProf();if(p&&!force)return;
-  const d=$("tchr");$("tcN").value=p&&p.name||"";$("tcC").value=p&&p.campus||"";
+  const d=$("tchr");$("tcN").value=p&&p.email||"";$("tcC").value=p&&p.campus||"";$("tcE").textContent="";
   try{d.showModal()}catch(e){d.setAttribute("open","")}setTimeout(()=>$("tcN").focus(),50);
 }
 function tlClose(){const d=$("tchr");try{d.close()}catch(e){d.removeAttribute("open")}}
-$("tcSave").onclick=()=>{const n=$("tcN").value.trim(),c=$("tcC").value.trim();if(!n){$("tcN").focus();return}if(!c){$("tcC").focus();return}tlSetProf({name:n,campus:c});tlClose();if(TL.sess){TL.sess.teacher=n;TL.sess.campus=c}};
+$("tcSave").onclick=()=>{const n=$("tcN").value.trim().toLowerCase(),c=$("tcC").value,err=$("tcE");
+  if(!n){err.textContent="Please enter your PHINMA Ed email.";$("tcN").focus();return}
+  if(!EMAIL_RE.test(n)){err.textContent=/@/.test(n)&&!/@phinmaed\.com$/.test(n)?"Please use your PHINMA Ed email (it ends with @phinmaed.com).":"Please check your email. It should look like juan.delacruz@phinmaed.com.";$("tcN").focus();return}
+  if(!c){err.textContent="Please choose your campus.";$("tcC").focus();return}
+  err.textContent="";tlSetProf({email:n,campus:c});tlClose();if(TL.sess){TL.sess.teacher=n;TL.sess.campus=c}};
+$("tcN").addEventListener("input",()=>{$("tcE").textContent=""});
 $("tcSkip").onclick=()=>{tlSetProf({skip:true});tlClose();TL.sess=null};
 $("tchr").addEventListener("cancel",e=>{e.preventDefault()});
 function tlDevice(){const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;const ph=/Android|iPhone|iPad|iPod/.test(navigator.userAgent);return (ph?"Phone/tablet":"Laptop")+(app?" (app)":location.protocol==="file:"?" (offline copy)":" (browser)")}
 function tlStart(mi){
   if(!LOG_URL)return;tlEnd();const p=tlProf();if(p&&p.skip)return;
-  const m=M[mi];TL.sess={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),teacher:p&&p.name||"",campus:p&&p.campus||"",course:"SSP "+(m.c==="2"?"002":m.c),code:m.code,title:m.title,start:new Date().toISOString(),t0:Date.now(),reached:1,total:0,vt:false,device:tlDevice()};
+  const m=M[mi];TL.sess={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),teacher:p&&p.email||"",campus:p&&p.campus||"",course:"SSP "+(m.c==="2"?"002":m.c),code:m.code,title:m.title,start:new Date().toISOString(),t0:Date.now(),reached:1,total:0,vt:false,device:tlDevice()};
   if(!p)tlAsk(false);
 }
 function tlTick(){if(TL.sess){TL.sess.reached=Math.max(TL.sess.reached,idx+1);TL.sess.total=slides.length;try{localStorage.setItem("ssp-log-cur",JSON.stringify(TL.sess))}catch(e){}}}
 function tlEnd(){const s=TL.sess;TL.sess=null;try{localStorage.removeItem("ssp-log-cur")}catch(e){}if(!s)return;tlFinish(s)}
-function tlFinish(s){const p=tlProf();if(p&&p.skip)return;if(!s.teacher&&p&&p.name){s.teacher=p.name;s.campus=p.campus}if(!s.teacher)return;
+function tlFinish(s){const p=tlProf();if(p&&p.skip)return;if(!s.teacher&&p&&p.email){s.teacher=p.email;s.campus=p.campus}if(!s.teacher)return;
   const end=s.tEnd||Date.now();s.minutes=Math.round((end-s.t0)/600)/100;if(s.minutes<1)return;
   s.finished=s.total>0&&s.reached>=s.total-1;const q=tlQ();q.push(s);tlSaveQ(q);tlFlush()}
 let tlBusy=false;
@@ -2118,7 +2132,7 @@ async function tlFlush(){if(!LOG_URL||tlBusy||!navigator.onLine)return;tlBusy=tr
     try{await fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});q.shift();tlSaveQ(q)}catch(e){break}}
   tlBusy=false}
 addEventListener("online",tlFlush);
-addEventListener("pagehide",()=>{if(TL.sess){const s=TL.sess;s.tEnd=Date.now();TL.sess=null;try{localStorage.removeItem("ssp-log-cur")}catch(e){}const p=tlProf();if(!s.teacher&&p)Object.assign(s,{teacher:p.name,campus:p.campus});s.minutes=Math.round((s.tEnd-s.t0)/600)/100;if(s.teacher&&s.minutes>=1){s.finished=s.total>0&&s.reached>=s.total-1;const q=tlQ();q.push(s);tlSaveQ(q);if(navigator.sendBeacon&&LOG_URL){/* best effort; the queue retries next time */}}}});
+addEventListener("pagehide",()=>{if(TL.sess){const s=TL.sess;s.tEnd=Date.now();TL.sess=null;try{localStorage.removeItem("ssp-log-cur")}catch(e){}const p=tlProf();if(!s.teacher&&p&&p.email)Object.assign(s,{teacher:p.email,campus:p.campus});s.minutes=Math.round((s.tEnd-s.t0)/600)/100;if(s.teacher&&s.minutes>=1){s.finished=s.total>0&&s.reached>=s.total-1;const q=tlQ();q.push(s);tlSaveQ(q);if(navigator.sendBeacon&&LOG_URL){/* best effort; the queue retries next time */}}}});
 (function(){try{const c=JSON.parse(localStorage.getItem("ssp-log-cur")||"null");if(c){localStorage.removeItem("ssp-log-cur");c.tEnd=c.t0+Math.min(90,Math.max(1,(c.reached||1)*2))*60000;tlFinish(c)}}catch(e){}tlShow();setTimeout(tlFlush,3000)})();
 /* ---------- Install as app + offline (GitHub Pages) ---------- */
 (function(){
