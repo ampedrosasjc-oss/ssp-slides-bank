@@ -1,0 +1,17 @@
+{
+  "name": "SSP Slides Bank",
+  "short_name": "SSP Slides",
+  "description": "SSP class slides for teachers: all modules, class tools and Teacher Joy for M&M sessions.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#16325c",
+  "theme_color": "#16325c",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
