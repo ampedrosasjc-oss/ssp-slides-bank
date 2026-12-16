@@ -3,7 +3,7 @@
 Classroom slides for the PHINMA Student Success Program (Version 2627).
 Teachers open the site, pick a course and module, and present. No need to make your own PPT.
 
-**Courses:** SSP 2 (1st year) · SSP 005 and SSP 006 (2nd year) · SSP 007 and SSP 008 (3rd year) · SSP 009 (4th year): 94 modules in all.
+**Courses:** SSP 002 (1st year) · SSP 005 and SSP 006 (2nd year) · SSP 007 and SSP 008 (3rd year) · SSP 009 (4th year): 94 modules in all.
 
 **Live site:** https://ampedrosasjc-oss.github.io/ssp-slides-bank/
 (Also at https://claude.ai/artifact/QaHj9suRU14VWuaE8wdPVp)
