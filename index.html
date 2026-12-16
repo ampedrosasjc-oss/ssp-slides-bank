@@ -89,6 +89,10 @@ button{font:inherit;cursor:pointer}
 #instHelp h2{margin:0 0 12px;font-size:24px;color:#202c61}
 #instHelp ol{margin:0 0 18px;padding-left:22px}#instHelp li{margin:6px 0}
 #ihX{background:#ffd400;color:#111a2b;border:0;border-radius:999px;font-weight:700;min-height:46px;padding:0 26px}
+
+.role{max-width:760px;margin:-4px auto 20px;background:#f5f7fb;border:1px solid #e3e7ef;border-left:6px solid var(--gc);border-radius:12px;padding:12px 18px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.role b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#202c61}
+.role span{font-size:16px;line-height:1.55;color:#3d4757}
 /* centered home layout */
 #home header{position:relative}
 .hero{grid-template-columns:1fr!important;justify-items:center;text-align:center}
@@ -393,9 +397,9 @@ button{font:inherit;cursor:pointer}
 /* ---------- Content (from SSP 006 SAS, Version 2627) ---------- */
 const GROUPS=[
  {id:"orient",name:"Getting started",sub:"Program orientation"},
- {id:"want",name:"I Want",sub:"Owning my goals and career path"},
- {id:"can",name:"I Can",sub:"Effort, learning strategies and asking for help"},
- {id:"belong",name:"I Belong",sub:"Participation, collaboration and support"},
+ {id:"want",name:"I Want",sub:"Owning my goals and career path",role:"Help students name what they want for their future, connect it to the course they are taking, and turn it into clear goals they can act on."},
+ {id:"can",name:"I Can",sub:"Effort, learning strategies and asking for help",role:"Help students believe that effort and the right strategies grow their abilities. Guide them to try better ways of studying, learn from mistakes, and ask for help early."},
+ {id:"belong",name:"I Belong",sub:"Participation, collaboration and support",role:"Help students feel safe, seen and connected. Create chances for them to share, work together and support one another, so they feel part of the school community."},
  {id:"close",name:"Closing",sub:"End-of-semester reflection"}];
 
 const OBJ_CLIMB=["Articulate the specific career path I want and why it matters to me.","Identify the skills I already have that align with my professional goals.","Recognize the external and internal factors that influence my career choices."];
@@ -1816,7 +1820,7 @@ $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{course=b.dataset.c;
 let k=0;
 $("groups").innerHTML=GROUPS.map(g=>{
   const ms=M.map((m,i)=>[m,i]).filter(([m])=>m.g===g.id&&m.c===course);if(!ms.length)return "";
-  return `<section class="grp"><div class="wrap"><h2><span class="gi" style="--gc:${GC[g.id]};--gt:${g.id==="can"?"#111a2b":"#fff"}">${I(GI[g.id])}</span>${g.name}</h2><p class="gs">${g.sub}</p><div class="cards">${ms.map(([m,i])=>
+  return `<section class="grp"><div class="wrap"><h2><span class="gi" style="--gc:${GC[g.id]};--gt:${g.id==="can"?"#111a2b":"#fff"}">${I(GI[g.id])}</span>${g.name}</h2><p class="gs">${g.sub}</p>${g.role?`<div class="role" style="--gc:${GC[g.id]}"><b>How you help as the teacher</b><span>${g.role}</span></div>`:""}<div class="cards">${ms.map(([m,i])=>
    `<button class="mod" data-m="${i}" style="--gc:${GC[m.g]};--gt:${m.g==="can"?"#111a2b":"#fff"}"><span class="mi">${I(GI[m.g])}</span><span class="tag">${m.code}</span><span class="tt">${m.title}</span><span class="ds">${m.ds}</span><span class="ft"><span>Module ${++k}</span><span>${m.s.length+1} slides ▶</span></span></button>`).join("")}</div></div></section>`}).join("");
 document.querySelectorAll(".mod").forEach(b=>b.onclick=()=>openM(+b.dataset.m,0));
 }
