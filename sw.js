@@ -1,7 +1,7 @@
 /* SSP Slides Bank service worker: makes the installed app work offline. */
-const VERSION = "ssp-v1";
+const VERSION = "ssp-v2";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
-const VOICE = VERSION + "-voice";
+const VOICE = "ssp-v1-voice";
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
