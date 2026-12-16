@@ -2082,7 +2082,7 @@ document.querySelectorAll("[data-ic]").forEach(e=>{e.innerHTML=I(e.dataset.ic)})
 (function(){const c=document.getElementById("stC"),m=document.getElementById("stM");if(c)c.textContent=COURSES.length;if(m)m.textContent=M.length})();
 
 /* ---------- Teaching log (sends to the coordinator's Google Sheet) ---------- */
-const LOG_URL="";
+const LOG_URL="https://script.google.com/a/macros/phinmaed.com/s/AKfycbxwpv2Mzgs9Jb8MMtIBMkAPrWCfpFek7Ix1wAA1LM8EdPY1vlZFN-7KIAgLr6uvWHk9rA/exec";
 const TL={sess:null};
 function tlProf(){try{return JSON.parse(localStorage.getItem("ssp-teacher")||"null")}catch(e){return null}}
 function tlSetProf(p){try{localStorage.setItem("ssp-teacher",JSON.stringify(p))}catch(e){}tlShow()}
