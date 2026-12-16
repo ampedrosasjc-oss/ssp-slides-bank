@@ -99,6 +99,19 @@ if(/github\.io$/.test(location.hostname)){const sc=document.createElement("scrip
 .role{max-width:760px;margin:-4px auto 20px;background:#f5f7fb;border:1px solid #e3e7ef;border-left:6px solid var(--gc);border-radius:12px;padding:12px 18px;text-align:left;display:flex;flex-direction:column;gap:2px}
 .role b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#202c61}
 .role span{font-size:16px;line-height:1.55;color:#3d4757}
+
+#tlog{margin-top:14px;font-size:14px;color:#c9d3e3}#tlog b{color:#fff}#tlog button{background:none;border:0;color:#ffd400;text-decoration:underline;font:inherit;padding:4px;cursor:pointer}
+#tchr{border:0;border-radius:18px;padding:28px 30px;max-width:480px;width:calc(100% - 40px);box-shadow:0 20px 60px rgba(0,0,0,.35);font:16px/1.55 Lexend,system-ui,sans-serif;color:#111a2b}
+#tchr::backdrop{background:rgba(20,28,64,.6)}
+#tchr h2{margin:0 0 8px;font-size:24px;color:#202c61}
+#tchr .tcp{margin:0 0 16px;color:#3d4757}
+#tchr label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;margin-bottom:14px}
+#tchr input{font:inherit;font-weight:400;border:2px solid #c9d3e3;border-radius:10px;padding:10px 12px;min-height:46px}
+#tchr input:focus{border-color:#2e67a7;outline:none}
+#tchr .tcs{font-size:13px;color:#5a6475;margin:0 0 18px}
+#tchr .tcb{display:flex;gap:10px;flex-wrap:wrap}
+#tchr .tcb button{border:0;border-radius:999px;font-weight:700;min-height:46px;padding:0 22px;background:#ffd400;color:#111a2b}
+#tchr .tcb .ghost{background:#eef1f7;color:#202c61}
 /* centered home layout */
 #home header{position:relative}
 .hero{grid-template-columns:1fr!important;justify-items:center;text-align:center}
@@ -140,6 +153,7 @@ if(/github\.io$/.test(location.hostname)){const sc=document.createElement("scrip
     <p class="fmt">Every module follows our <b>Connect</b><i style="background:#428b33"></i><b>Coach</b><i style="background:#ffd400"></i><b>Check</b> learning format, with a timer for each part.</p>
     <div class="stats"><span><b id="stC">6</b> courses</span><span><b id="stM">94</b> modules</span><span><b>Teacher Joy</b> for M&amp;M</span><span><b>Works</b> offline</span></div>
     <div class="appbar"><button id="bInstall" hidden><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="it"><b>Install app</b><small>Free · works offline</small></span></button><span id="offMsg" role="status"></span></div>
+    <div id="tlog" hidden></div>
     <div class="howto"><span><b>← →</b> move</span><span><b>F</b> full screen</span><span><b>G</b> all slides</span><span><b>T</b> timer</span><span><b>N</b> pick a student</span><span><b>V</b> virtual teacher (M&amp;M)</span><span><b>Esc</b> back</span></div>
   </div>
   <svg class="heroart" viewBox="0 0 420 260" aria-hidden="true">
@@ -156,7 +170,13 @@ if(/github\.io$/.test(location.hostname)){const sc=document.createElement("scrip
    </g>
   </svg>
   </div><div class="stripe" aria-hidden="true"><i style="background:#196f38"></i><i style="background:#2e67a7"></i><i style="background:#428b33"></i><i style="background:#ffd400"></i></div></header>
-  <dialog id="instHelp" aria-labelledby="ihT"><h2 id="ihT">Install SSP Slides Bank</h2><div id="ihB"></div><button id="ihX">Got it</button></dialog>
+  <dialog id="tchr" aria-labelledby="tcT"><h2 id="tcT">Before you present</h2>
+<p class="tcp">SSP keeps a simple teaching log so coordinators can see which modules are taught. Please enter your name and campus once. This laptop will remember them.</p>
+<label>Your name<input id="tcN" autocomplete="name" maxlength="80"></label>
+<label>Campus<input id="tcC" maxlength="80" list="tcL"></label><datalist id="tcL"></datalist>
+<p class="tcs">Recorded: your name, campus, the module, date and time, and how long it was presented. Student names are never recorded.</p>
+<div class="tcb"><button id="tcSave">Save and continue</button><button id="tcSkip" class="ghost">I'm only previewing</button></div></dialog>
+<dialog id="instHelp" aria-labelledby="ihT"><h2 id="ihT">Install SSP Slides Bank</h2><div id="ihB"></div><button id="ihX">Got it</button></dialog>
   <section class="why" aria-labelledby="whyH"><div class="whyin">
     <h2 id="whyH">Why SSP matters</h2>
     <p>College is a big change, and many students carry it alone. The Student Success Program gives every student a safe space to set clear goals, build strong study habits, and find people who support them. When students know what they <b>want</b>, believe they <b>can</b>, and feel they <b>belong</b>, they don’t just survive college. They grow, stay, and finish strong.</p>
@@ -1893,10 +1913,11 @@ function show(){
   st.querySelectorAll(".ehome").forEach(b=>b.onclick=e=>{e.stopPropagation();closeM()});
   const h=`m${cur+1}-${idx+1}`;if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h);
   if(VT.on)vtSlide();
+  if(typeof tlTick==="function")tlTick();
 }
 function rev(td){td.classList.add("on");td.textContent=td.classList.contains("R")?td.dataset.y:td.dataset.n}
 function openM(mi,si){
-  if(!$("deck").classList.contains("on")||mi!==cur){const m=M[mi];track(`/module/ssp${m.c==="2"?"002":m.c}/${m.code.replace(/[^A-Za-z0-9#&]+/g,"-")}`,`SSP ${m.c==="2"?"002":m.c} · ${m.code} · ${m.title}`)}
+  if(!$("deck").classList.contains("on")||mi!==cur){if(typeof tlStart==="function")tlStart(mi);const m=M[mi];track(`/module/ssp${m.c==="2"?"002":m.c}/${m.code.replace(/[^A-Za-z0-9#&]+/g,"-")}`,`SSP ${m.c==="2"?"002":m.c} · ${m.code} · ${m.title}`)}
   cur=mi;slides=build(mi);idx=Math.max(0,Math.min(si,slides.length-1));
   $("dName").textContent=`SSP ${M[mi].c==="2"?"002":M[mi].c} · ${M[mi].code} · ${M[mi].title}`;course=M[mi].c;
   $("deck").classList.add("on");document.body.style.overflow="hidden";
@@ -1904,6 +1925,7 @@ function openM(mi,si){
   scale();show();
 }
 function closeM(){
+  if(typeof tlEnd==="function")tlEnd();
   vtStop();
   $("deck").classList.remove("on");$("ov").hidden=true;document.body.style.overflow="";
   history.replaceState(null,"","#ssp"+course);home();
@@ -2041,7 +2063,7 @@ function afterTalk(tok){
 }
 function afterWait(tok){VT.int=setInterval(()=>{if(VT.paused||tok!==VT.tok)return;if(--VT.left<=0){clearInterval(VT.int);VT.int=null;vtNext(tok)}},1000)}
 function vtNext(tok){if(tok===VT.tok&&VT.on&&idx<slides.length-1)go(1)}
-function vtStart(){track("teacher-joy","Teacher Joy started",true);VT.on=true;VT.greeted=false;VT.planFor=-1;$("vt").hidden=false;$("bVT").classList.add("on");$("bVT").setAttribute("aria-pressed","true");scale();vtSlide()}
+function vtStart(){if(TL.sess)TL.sess.vt=true;track("teacher-joy","Teacher Joy started",true);VT.on=true;VT.greeted=false;VT.planFor=-1;$("vt").hidden=false;$("bVT").classList.add("on");$("bVT").setAttribute("aria-pressed","true");scale();vtSlide()}
 function vtStop(){VT.on=false;VT.tok++;clearInterval(VT.int);VT.int=null;vtHush();vtTalk(false);$("vt").hidden=true;$("bVT").classList.remove("on");$("bVT").setAttribute("aria-pressed","false");if($("deck").classList.contains("on"))scale()}
 function vtPause(){
   if(!VT.on||VT.stage==="done")return;
@@ -2058,6 +2080,46 @@ $("vtA").onclick=()=>{if(VT.stage==="work"||VT.stage==="wait"){VT.stage="work";V
 
 document.querySelectorAll("[data-ic]").forEach(e=>{e.innerHTML=I(e.dataset.ic)});
 (function(){const c=document.getElementById("stC"),m=document.getElementById("stM");if(c)c.textContent=COURSES.length;if(m)m.textContent=M.length})();
+
+/* ---------- Teaching log (sends to the coordinator's Google Sheet) ---------- */
+const LOG_URL="";
+const TL={sess:null};
+function tlProf(){try{return JSON.parse(localStorage.getItem("ssp-teacher")||"null")}catch(e){return null}}
+function tlSetProf(p){try{localStorage.setItem("ssp-teacher",JSON.stringify(p))}catch(e){}tlShow()}
+function tlQ(){try{return JSON.parse(localStorage.getItem("ssp-log-q")||"[]")}catch(e){return[]}}
+function tlSaveQ(q){try{localStorage.setItem("ssp-log-q",JSON.stringify(q.slice(-300)))}catch(e){}}
+function tlShow(){const e=$("tlog");if(!LOG_URL){e.hidden=true;return}const p=tlProf();e.hidden=false;
+  e.innerHTML=p&&!p.skip?`Teaching log: <b>${esc(p.name)}</b> · ${esc(p.campus)} <button id="tlC">Change</button>`:p&&p.skip?`Teaching log is off on this device. <button id="tlC">Turn on</button>`:`Teaching log: not set up on this device yet. <button id="tlC">Set up</button>`;
+  $("tlC").onclick=()=>tlAsk(true)}
+function esc(t){return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function tlAsk(force){
+  if(!LOG_URL)return;const p=tlProf();if(p&&!force)return;
+  const d=$("tchr");$("tcN").value=p&&p.name||"";$("tcC").value=p&&p.campus||"";
+  try{d.showModal()}catch(e){d.setAttribute("open","")}setTimeout(()=>$("tcN").focus(),50);
+}
+function tlClose(){const d=$("tchr");try{d.close()}catch(e){d.removeAttribute("open")}}
+$("tcSave").onclick=()=>{const n=$("tcN").value.trim(),c=$("tcC").value.trim();if(!n){$("tcN").focus();return}if(!c){$("tcC").focus();return}tlSetProf({name:n,campus:c});tlClose();if(TL.sess){TL.sess.teacher=n;TL.sess.campus=c}};
+$("tcSkip").onclick=()=>{tlSetProf({skip:true});tlClose();TL.sess=null};
+$("tchr").addEventListener("cancel",e=>{e.preventDefault()});
+function tlDevice(){const app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;const ph=/Android|iPhone|iPad|iPod/.test(navigator.userAgent);return (ph?"Phone/tablet":"Laptop")+(app?" (app)":location.protocol==="file:"?" (offline copy)":" (browser)")}
+function tlStart(mi){
+  if(!LOG_URL)return;tlEnd();const p=tlProf();if(p&&p.skip)return;
+  const m=M[mi];TL.sess={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),teacher:p&&p.name||"",campus:p&&p.campus||"",course:"SSP "+(m.c==="2"?"002":m.c),code:m.code,title:m.title,start:new Date().toISOString(),t0:Date.now(),reached:1,total:0,vt:false,device:tlDevice()};
+  if(!p)tlAsk(false);
+}
+function tlTick(){if(TL.sess){TL.sess.reached=Math.max(TL.sess.reached,idx+1);TL.sess.total=slides.length;try{localStorage.setItem("ssp-log-cur",JSON.stringify(TL.sess))}catch(e){}}}
+function tlEnd(){const s=TL.sess;TL.sess=null;try{localStorage.removeItem("ssp-log-cur")}catch(e){}if(!s)return;tlFinish(s)}
+function tlFinish(s){const p=tlProf();if(p&&p.skip)return;if(!s.teacher&&p&&p.name){s.teacher=p.name;s.campus=p.campus}if(!s.teacher)return;
+  const end=s.tEnd||Date.now();s.minutes=Math.round((end-s.t0)/600)/100;if(s.minutes<1)return;
+  s.finished=s.total>0&&s.reached>=s.total-1;const q=tlQ();q.push(s);tlSaveQ(q);tlFlush()}
+let tlBusy=false;
+async function tlFlush(){if(!LOG_URL||tlBusy||!navigator.onLine)return;tlBusy=true;let q=tlQ();
+  while(q.length){const r=q[0];const body=JSON.stringify({id:r.id,teacher:r.teacher,campus:r.campus,course:r.course,code:r.code,title:r.title,start:r.start,minutes:r.minutes,reached:r.reached,total:r.total,finished:r.finished,vt:r.vt,device:r.device});
+    try{await fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});q.shift();tlSaveQ(q)}catch(e){break}}
+  tlBusy=false}
+addEventListener("online",tlFlush);
+addEventListener("pagehide",()=>{if(TL.sess){const s=TL.sess;s.tEnd=Date.now();TL.sess=null;try{localStorage.removeItem("ssp-log-cur")}catch(e){}const p=tlProf();if(!s.teacher&&p)Object.assign(s,{teacher:p.name,campus:p.campus});s.minutes=Math.round((s.tEnd-s.t0)/600)/100;if(s.teacher&&s.minutes>=1){s.finished=s.total>0&&s.reached>=s.total-1;const q=tlQ();q.push(s);tlSaveQ(q);if(navigator.sendBeacon&&LOG_URL){/* best effort; the queue retries next time */}}}});
+(function(){try{const c=JSON.parse(localStorage.getItem("ssp-log-cur")||"null");if(c){localStorage.removeItem("ssp-log-cur");c.tEnd=c.t0+Math.min(90,Math.max(1,(c.reached||1)*2))*60000;tlFinish(c)}}catch(e){}tlShow();setTimeout(tlFlush,3000)})();
 /* ---------- Install as app + offline (GitHub Pages) ---------- */
 (function(){
   const canSW="serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&window.top===window;
