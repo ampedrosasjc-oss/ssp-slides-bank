@@ -2127,10 +2127,19 @@ function tlFinish(s){const p=tlProf();if(p&&p.skip)return;if(!s.teacher&&p&&p.em
   const end=s.tEnd||Date.now();s.minutes=Math.round((end-s.t0)/600)/100;if(s.minutes<1)return;
   s.finished=s.total>0&&s.reached>=s.total-1;const q=tlQ();q.push(s);tlSaveQ(q);tlFlush()}
 let tlBusy=false;
+/* Sends one record through a hidden frame, so the teacher's own PHINMA Google sign-in is used.
+   The script answers with a message; the record leaves the queue only when the Sheet confirms it. */
+function tlSendOne(r){return new Promise(res=>{
+  const f=document.createElement("iframe");f.style.cssText="position:absolute;width:1px;height:1px;left:-9999px;border:0";f.setAttribute("aria-hidden","true");f.tabIndex=-1;
+  let done=false;const fin=ok=>{if(done)return;done=true;removeEventListener("message",on);clearTimeout(t);setTimeout(()=>f.remove(),500);res(ok)};
+  const on=e=>{const d=e.data;if(d&&d.ssp==="teaching-log"&&d.id===r.id)fin(d.status==="ok"||d.status==="duplicate")};
+  addEventListener("message",on);const t=setTimeout(()=>fin(false),25000);
+  f.src=LOG_URL+"?payload="+encodeURIComponent(JSON.stringify(r));document.body.appendChild(f)})}
 async function tlFlush(){if(!LOG_URL||tlBusy||!navigator.onLine)return;tlBusy=true;let q=tlQ();
-  while(q.length){const r=q[0];const body=JSON.stringify({id:r.id,teacher:r.teacher,campus:r.campus,course:r.course,code:r.code,title:r.title,start:r.start,minutes:r.minutes,reached:r.reached,total:r.total,finished:r.finished,vt:r.vt,device:r.device});
-    try{const r=await fetch(LOG_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});const t=(await r.text()).trim();if(!r.ok||!/^(ok|duplicate)$/.test(t))break;q.shift();tlSaveQ(q)}catch(e){break}}
+  while(q.length){const r=q[0];const rec={id:r.id,teacher:r.teacher,campus:r.campus,course:r.course,code:r.code,title:r.title,start:r.start,minutes:r.minutes,reached:r.reached,total:r.total,finished:r.finished,vt:r.vt,device:r.device};
+    if(!(await tlSendOne(rec)))break;q.shift();tlSaveQ(q);q=tlQ()}
   tlBusy=false}
+window.__tlTest=()=>tlSendOne({id:"test-"+Date.now(),teacher:"TEST - delete this row",campus:"Test",course:"SSP 005",code:"Test",title:"Connection test",start:new Date().toISOString(),minutes:1,reached:1,total:1,finished:false,vt:false,device:"Setup test"});
 addEventListener("online",tlFlush);
 addEventListener("pagehide",()=>{if(TL.sess){const s=TL.sess;s.tEnd=Date.now();TL.sess=null;try{localStorage.removeItem("ssp-log-cur")}catch(e){}const p=tlProf();if(!s.teacher&&p&&p.email)Object.assign(s,{teacher:p.email,campus:p.campus});s.minutes=Math.round((s.tEnd-s.t0)/600)/100;if(s.teacher&&s.minutes>=1){s.finished=s.total>0&&s.reached>=s.total-1;const q=tlQ();q.push(s);tlSaveQ(q);if(navigator.sendBeacon&&LOG_URL){/* best effort; the queue retries next time */}}}});
 (function(){try{const c=JSON.parse(localStorage.getItem("ssp-log-cur")||"null");if(c){localStorage.removeItem("ssp-log-cur");c.tEnd=c.t0+Math.min(90,Math.max(1,(c.reached||1)*2))*60000;tlFinish(c)}}catch(e){}tlShow();setTimeout(tlFlush,3000)})();
