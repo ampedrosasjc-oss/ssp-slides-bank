@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maligayang Pasko, SSP Coordinators</title>
+<meta name="claude:search" content="A Christmas greeting page for SSP coordinators across the Philippines and their leader, wishing them a merry Christmas and a restful break. It has a thank-you counter for the team leader, a coordinator bingo card, a joke year-in-review, a work-to-rest mode switch, a Noche Buena plate builder, a Kris Kringle theme generator, joke resolutions, swaying parol lanterns to tap for holiday wishes, a countdown to Christmas and New Year, a break checklist and an out-of-office reply generator. It opens with a tap-to-open cover that rings Christmas bells. It looks like a dark green, dark blue and gold Filipino Christmas card with star lanterns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#0f4d34;--deep:#0d1f45;--gold:#e3b23c;--cream:#fbf8ef;--ink:#0b1a2e;--soft:#4a5a6a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4.6vw,38px);margin-bottom:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.lead{color:var(--soft);margin:0 0 22px;max-width:40em}
+button{font:800 16px Nunito,sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:3px solid var(--ink);cursor:pointer;background:var(--gold);color:var(--ink)}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#1a3a78,#0d1f45 60%,#081530);color:#fbf8ef;display:grid;place-items:center;text-align:center;padding:20px;transition:opacity .8s,visibility .8s;cursor:pointer;border:0;width:100%;height:100%;border-radius:0;font:inherit}
+#gate.gone{opacity:0;visibility:hidden}
+#gate .bells{width:min(260px,64vw);margin:0 auto 14px;display:block}
+#gate .bl{transform-origin:50% 8%;animation:ring 1.6s ease-in-out infinite}
+#gate .bl.r{animation-delay:-.8s}
+@keyframes ring{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+#gate h2{color:#e3b23c;font-size:clamp(30px,6vw,46px);margin:0 0 8px}
+#gate p{margin:0 0 22px;color:#dbe4f3}
+#gate span.btn{display:inline-block;background:#e3b23c;color:#0b1a2e;border:3px solid #0b1a2e;border-radius:999px;padding:12px 26px;font-weight:800}
+#snd{position:fixed;right:14px;bottom:14px;z-index:40;min-height:48px;width:48px;padding:0;border-radius:50%;font-size:20px;background:#e3b23c;display:none}
+.ringing .hero .parols svg{animation-duration:.9s}
+</style>
+<button id="gate" aria-label="Open the Christmas card and play bells">
+  <div>
+    <svg class="bells" viewBox="0 0 260 180" aria-hidden="true">
+      <path d="M40 18Q130 -6 220 18" stroke="#e3b23c" stroke-width="4" fill="none"/>
+      <path d="M118 30q12-16 24 0q-12 8-24 0z" fill="#b3122e" stroke="#0b1a2e" stroke-width="3"/>
+      <path d="M130 30l-30 16M130 30l30 16" stroke="#b3122e" stroke-width="8" stroke-linecap="round"/>
+      <g class="bl"><path d="M92 40c-26 0-34 34-38 60-3 16-12 22-16 28h108c-4-6-13-12-16-28-4-26-12-60-38-60z" fill="#e3b23c" stroke="#0b1a2e" stroke-width="4" transform="translate(-6 0)"/><circle cx="86" cy="134" r="10" fill="#e3b23c" stroke="#0b1a2e" stroke-width="4"/><path d="M60 110h52" stroke="#fff4d1" stroke-width="4" opacity=".7"/></g>
+      <g class="bl r"><path d="M168 40c-26 0-34 34-38 60-3 16-12 22-16 28h108c-4-6-13-12-16-28-4-26-12-60-38-60z" fill="#e3b23c" stroke="#0b1a2e" stroke-width="4" transform="translate(6 0)"/><circle cx="174" cy="134" r="10" fill="#e3b23c" stroke="#0b1a2e" stroke-width="4"/><path d="M148 110h52" stroke="#fff4d1" stroke-width="4" opacity=".7"/></g>
+    </svg>
+    <h2>Maligayang Pasko!</h2>
+    <p>A Christmas card for SSP coordinators and Miss Kimmy. Sound on 🔔</p>
+    <span class="btn">Tap to open</span>
+  </div>
+</button>
+<button id="snd" aria-label="Play the bells again">🔔</button>
+
+<style>
+.hero{background:radial-gradient(circle at 50% 30%,#1a3a78,var(--deep) 55%,#081530);color:var(--cream);text-align:center;padding:28px 0 60px;position:relative;overflow:hidden}
+.string{position:absolute;top:0;left:0;right:0;height:60px}
+.parols{display:flex;justify-content:center;gap:clamp(10px,4vw,40px);margin-bottom:6px}
+.parols svg{width:clamp(70px,16vw,120px);transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite}
+.parols svg:nth-child(2){width:clamp(110px,26vw,190px);animation-delay:-1.2s}
+.parols svg:nth-child(3){animation-delay:-2.1s}
+@keyframes sway{50%{transform:rotate(5deg)}}
+.glow{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.hero h1{font-size:clamp(40px,8vw,72px);color:var(--gold);margin-top:6px}
+.hero h1 span{display:block;color:var(--cream);font-size:.5em;margin-top:6px}
+.hero p{font-size:clamp(18px,2.4vw,21px);max-width:34em;margin:18px auto 0;opacity:.95}
+.lights{position:absolute;left:0;right:0;bottom:0;height:16px;background:radial-gradient(circle,#e3b23c 4px,transparent 5px) 0 0/34px 16px,radial-gradient(circle,#4fbf8a 4px,transparent 5px) 17px 0/34px 16px;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{filter:brightness(.6)}}
+</style>
+<header class="hero">
+  <div class="parols" aria-hidden="true">
+    <svg viewBox="0 0 120 200"><line x1="60" y1="0" x2="60" y2="40" stroke="#e3b23c" stroke-width="3"/><g transform="translate(60 100)"><polygon class="glow" points="0,-58 14,-19 55,-18 22,6 34,46 0,22 -34,46 -22,6 -55,-18 -14,-19" fill="#e3b23c" stroke="#0b1a2e" stroke-width="4"/><circle r="16" fill="#fff4d1" stroke="#0b1a2e" stroke-width="3"/><path d="M-20 46q-6 40-14 52M0 30q0 40 0 64M20 46q6 40 14 52" stroke="#e3b23c" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>
+    <svg viewBox="0 0 120 200"><line x1="60" y1="0" x2="60" y2="40" stroke="#e3b23c" stroke-width="3"/><g transform="translate(60 100)"><polygon class="glow" points="0,-58 14,-19 55,-18 22,6 34,46 0,22 -34,46 -22,6 -55,-18 -14,-19" fill="#fff7e8" stroke="#0b1a2e" stroke-width="4"/><polygon points="0,-34 8,-11 32,-10 13,4 20,27 0,13 -20,27 -13,4 -32,-10 -8,-11" fill="#1f6b4a"/><circle r="10" fill="#e3b23c" stroke="#0b1a2e" stroke-width="3"/><path d="M-20 46q-6 40-14 52M0 30q0 40 0 64M20 46q6 40 14 52" stroke="#fff7e8" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>
+    <svg viewBox="0 0 120 200"><line x1="60" y1="0" x2="60" y2="40" stroke="#e3b23c" stroke-width="3"/><g transform="translate(60 100)"><polygon class="glow" points="0,-58 14,-19 55,-18 22,6 34,46 0,22 -34,46 -22,6 -55,-18 -14,-19" fill="#e3b23c" stroke="#0b1a2e" stroke-width="4"/><circle r="16" fill="#fff4d1" stroke="#0b1a2e" stroke-width="3"/><path d="M-20 46q-6 40-14 52M0 30q0 40 0 64M20 46q6 40 14 52" stroke="#e3b23c" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>
+  </div>
+  <div class="wrap">
+    <h1>Maligayang Pasko!<span>To my fellow SSP coordinators across the Philippines, and to Miss Kimmy, our leader</span></h1>
+    <p>From Luzon to Visayas to Mindanao: thank you for everything you carried this year. The reports, the meetings, the "pa-submit po by later." You did it. Now rest.</p>
+  </div>
+  <div class="lights"></div>
+</header>
+
+<style>
+.cd{padding:56px 0}
+.cdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
+.cdg div{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:20px;box-shadow:6px 6px 0 var(--deep);border-top:10px solid var(--gold)}
+.cdg b{display:block;font:800 clamp(48px,8vw,64px)/1 "Baloo 2",sans-serif;color:var(--red)}
+.cdg span{font-weight:800}
+.cdg small{display:block;color:var(--soft);margin-top:4px;font-size:15px}
+</style>
+<section class="cd">
+  <div class="wrap">
+    <h2>How long until…</h2>
+    <p class="lead">Counting down with you. (Not counting the days until classes resume. We don't talk about that.)</p>
+    <div class="cdg" id="cdg"></div>
+  </div>
+</section>
+
+<style>
+.kim{background:var(--deep);color:var(--cream);padding:56px 0}
+.kimg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:center}
+@media(max-width:760px){.kimg{grid-template-columns:minmax(0,1fr)}}
+.kim h2{color:var(--gold)}
+.kim p{color:#dbe4f3;max-width:34em}
+.tybox{background:#fff;color:var(--ink);border:3px solid var(--gold);border-radius:24px;padding:22px;text-align:center}
+.tybox b{display:block;font:800 56px/1 "Baloo 2",sans-serif;color:var(--red)}
+#tymsg{font-weight:800;color:var(--red);min-height:48px;margin:12px 0 0}
+.spark{position:fixed;pointer-events:none;color:var(--gold);font-size:22px;animation:up 1.4s ease-out forwards;z-index:9}
+@keyframes up{to{transform:translate(var(--dx),-160px) rotate(200deg);opacity:0}}
+</style>
+<section class="kim">
+  <div class="wrap kimg">
+    <div>
+      <h2>Para kay Miss Kimmy</h2>
+      <p>Thank you for leading us this year: for the guidance, the patience, the reminders, and for answering our questions even when we asked the same one three times. We're grateful to have you as our leader. Merry Christmas, Miss Kimmy, and please rest too. That's an order. (From all of us. Respectfully po.)</p>
+    </div>
+    <div class="tybox">
+      <h3 style="font-size:24px">Send Miss Kimmy a thank you</h3>
+      <p style="color:var(--soft);font-size:15px;margin:4px 0 12px">Tap as many times as you're thankful.</p>
+      <b id="tyn">0</b>
+      <div style="font-weight:800;margin-bottom:14px">thank-yous from this phone</div>
+      <button id="tyb">Salamat po, Miss Kimmy!</button>
+      <p id="tymsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.bingo{padding:56px 0}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:620px}
+.bgrid button{aspect-ratio:1/1;min-height:0;border-radius:16px;border:3px solid var(--ink);background:#fff;font:800 clamp(13px,2.6vw,16px)/1.25 Nunito,sans-serif;padding:8px;position:relative;color:var(--ink)}
+.bgrid button.on{background:var(--red);color:var(--cream)}
+.bgrid button.on{box-shadow:inset 0 0 0 4px var(--gold)}
+.bgrid button.on::after{content:"\2605";position:absolute;top:4px;right:8px;color:var(--gold);font-size:18px}
+.bgrid button.free,.bgrid button.free.on{background:var(--gold);color:var(--ink)}
+.bgrid button.free.on::after{color:var(--ink)}
+.bwrap{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.bwrap{grid-template-columns:minmax(0,1fr)}}
+#bres{font:700 clamp(24px,3.6vw,30px)/1.2 "Baloo 2",sans-serif;color:var(--red);min-height:40px;margin:0 0 12px}
+</style>
+<section class="bingo">
+  <div class="wrap">
+    <h2>Coordinator Bingo 2026</h2>
+    <p class="lead">Same job, same struggles. Tap everything that happened to you this year. Get three in a row.</p>
+    <div class="bwrap">
+      <div class="bgrid" id="bgrid"></div>
+      <div>
+        <p id="bres" aria-live="polite"></p>
+        <p style="color:var(--soft);margin:0 0 14px" id="bcount">0 squares marked</p>
+        <button id="bnew" style="background:#fff">New card</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wrapd{background:var(--red);color:var(--cream);padding:56px 0}
+.wrapd h2{color:var(--gold)}
+.wrapd .lead{color:#d6eadf}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-bottom:20px}
+.wgrid div{background:rgba(0,0,0,.18);border:2px solid rgba(227,178,60,.6);border-radius:18px;padding:16px}
+.wgrid span{font-size:14px;opacity:.85}
+.wgrid b{display:block;font:800 clamp(28px,5vw,40px)/1.1 "Baloo 2",sans-serif;color:var(--gold);margin:4px 0}
+.wgrid small{font-size:14px;opacity:.85}
+</style>
+<section class="wrapd">
+  <div class="wrap">
+    <h2>Your 2026 Coordinator Wrapped</h2>
+    <p class="lead">Your year in numbers. Scientifically estimated. Tap to regenerate if you disagree.</p>
+    <div class="wgrid" id="wgrid"></div>
+    <button id="wbtn">Generate my Wrapped</button>
+  </div>
+</section>
+
+<style>
+.wish{background:var(--red);color:var(--cream);padding:56px 0;text-align:center}
+.wish h2{color:var(--gold)}
+.wish .lead{color:#d6eadf;margin:0 auto 26px}
+.prow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,45%),1fr));gap:14px;max-width:900px;margin:0 auto}
+.prow button{background:none;border:0;padding:6px;min-height:0;color:var(--cream);font-weight:800;font-size:15px;border-radius:16px}
+.prow svg{width:90px;height:110px;display:block;margin:0 auto 4px;transition:transform .3s}
+.prow button:hover svg{transform:rotate(-6deg) scale(1.05)}
+.prow .on polygon{fill:#e3b23c}
+.prow .on{background:rgba(227,178,60,.16)}
+#wmsg{font:600 clamp(22px,3.4vw,28px)/1.3 "Baloo 2",sans-serif;max-width:28em;margin:26px auto 0;min-height:76px;color:var(--gold)}
+</style>
+<section class="wish">
+  <div class="wrap">
+    <h2>Light a parol, get a wish</h2>
+    <p class="lead">Tap each parol. Each one has a Christmas wish for you.</p>
+    <div class="prow" id="prow"></div>
+    <p id="wmsg" aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+.hol{padding:56px 0 0}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px}
+.hcard{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:22px;box-shadow:6px 6px 0 var(--deep)}
+.hcard h3{font-size:26px}
+.hcard .hint{color:var(--soft);font-size:15px;margin:4px 0 14px}
+.sw{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tog{width:120px;height:56px;border-radius:99px;border:3px solid var(--ink);background:#c9d2de;position:relative;padding:0;min-height:0}
+.tog::after{content:"";position:absolute;top:5px;left:6px;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid var(--ink);transition:left .3s}
+.tog.on{background:var(--red)}
+.tog.on::after{left:68px;background:var(--gold)}
+#swl{font:800 22px "Baloo 2",sans-serif}
+#swm{font-weight:800;color:var(--red);min-height:48px;margin:12px 0 0}
+.rest-on .hero .lights{animation-duration:.6s}
+.foods{display:flex;flex-wrap:wrap;gap:8px}
+.foods button{background:var(--cream);border-width:2px;font-size:15px;padding:0 14px;min-height:42px}
+.foods button.on{background:var(--red);color:var(--cream);border-color:var(--red)}
+.plate{margin-top:14px;min-height:30px;font-weight:800}
+.plate span{color:var(--red)}
+#kkt{font:700 clamp(24px,3.6vw,30px)/1.2 "Baloo 2",sans-serif;color:var(--red);min-height:72px;margin:0 0 12px}
+#res{font:600 21px/1.35 "Baloo 2",sans-serif;min-height:84px;margin:0 0 12px}
+</style>
+<section class="hol">
+  <div class="wrap">
+    <h2>Holiday corner</h2>
+    <p class="lead">A few more things to do instead of checking the GC.</p>
+    <div class="hg">
+      <div class="hcard">
+        <h3>Official mode switch</h3>
+        <p class="hint">You are currently in work mode. Please switch.</p>
+        <div class="sw"><button class="tog" id="tog" aria-pressed="false" aria-label="Rest mode"></button><span id="swl">Work mode</span></div>
+        <p id="swm" aria-live="polite"></p>
+      </div>
+      <div class="hcard">
+        <h3>Build your Noche Buena plate</h3>
+        <p class="hint">Tap everything you're putting on your plate. No judgment. Some judgment.</p>
+        <div class="foods" id="foods"></div>
+        <p class="plate" id="plate" aria-live="polite"></p>
+      </div>
+      <div class="hcard">
+        <h3>Kris Kringle theme generator</h3>
+        <p class="hint">For the office exchange gift, or just for fun. Tap for this week's theme.</p>
+        <p id="kkt">Something…</p>
+        <button id="kkb">Give me a theme</button>
+      </div>
+      <div class="hcard">
+        <h3>2027 resolutions (coordinator edition)</h3>
+        <p class="hint">Pick one. You probably won't keep it. That's tradition.</p>
+        <p id="res">Tap below.</p>
+        <div class="row"><button id="resb">New resolution</button><button class="ghost" id="resc">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{padding:56px 0}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:22px;box-shadow:6px 6px 0 var(--deep)}
+.card h3{font-size:26px}
+.card .hint{color:var(--soft);font-size:15px;margin:4px 0 14px}
+.todo label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}
+.todo input{width:24px;height:24px;accent-color:var(--red);flex:none}
+.todo input:checked+span{text-decoration:line-through;opacity:.55}
+.out{font-weight:800;color:var(--red);min-height:26px;margin:12px 0 0}
+.oo{background:var(--cream);border:2px dashed var(--ink);border-radius:14px;padding:14px 16px;min-height:120px;white-space:pre-line;font-size:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{background:#fff}
+</style>
+<section class="two">
+  <div class="wrap">
+    <div class="tg">
+      <div class="card todo">
+        <h3>Official break checklist</h3>
+        <p class="hint">Required compliance. Submit by never.</p>
+        <div id="todo"></div>
+        <p class="out" id="todoout" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <h3>Out-of-office reply generator</h3>
+        <p class="hint">For your email and the group chat. Copy, paste, disappear.</p>
+        <div class="oo" id="oo"></div>
+        <div class="row"><button id="oob">Another one</button><button class="ghost" id="ooc">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);border-top:8px solid var(--gold);color:var(--cream);text-align:center;padding:44px 20px}
+footer p{font:600 clamp(22px,3.4vw,28px)/1.3 "Baloo 2",sans-serif;margin:0 0 8px;color:var(--gold)}
+footer small{font-size:15px;opacity:.9}
+</style>
+<footer>
+  <p>Merry Christmas and a restful break. See you all in the new year.</p>
+  <small>With gratitude, Audrey</small>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const pick = l => l[Math.floor(Math.random()*l.length)];
+
+// Countdown (local dates)
+const now = new Date(); const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const next = (m, d) => { let y = now.getFullYear(), x = new Date(y, m, d); if (x < t0) x = new Date(y+1, m, d); return x; };
+const days = d => Math.round((d - t0) / 864e5);
+const items = [
+  ['Christmas Eve', next(11,24), 'Noche Buena. Ham, queso de bola, and no lesson plans.'],
+  ['Christmas Day', next(11,25), 'Maligayang Pasko!'],
+  ['New Year', next(0,1), 'Media Noche. Wear polka dots, just in case.']
+];
+$('cdg').innerHTML = items.map(([n,d,s]) => { const k = days(d); return `<div><b>${k === 0 ? 'Today!' : k}</b><span>${k === 0 ? n : (k === 1 ? 'day until ' : 'days until ') + n}</span><small>${s}</small></div>`; }).join('');
+
+// Parols
+const wishes = [
+  'May your break be long and your inbox be quiet.',
+  'May you sleep past 6am at least once. Ideally every day.',
+  'May no one message you "Ma’am/Sir, quick question lang po" until January.',
+  'May your Noche Buena be complete and your diet start next year.',
+  'May your family appreciate you as much as your school relies on you.',
+  'May next year bring fewer deadlines and more merienda.',
+  'May you rest without guilt. You earned it.',
+  'May your Simbang Gabi be complete, or at least seven out of nine.'
+];
+const colors = ['#fbf8ef','#8fb8e8','#7fcfa5','#fbf8ef','#8fb8e8','#7fcfa5','#fbf8ef','#8fb8e8'];
+const star = (c) => `<svg viewBox="0 0 120 150"><line x1="60" y1="0" x2="60" y2="20" stroke="#e3b23c" stroke-width="3"/><g transform="translate(60 72)"><polygon points="0,-50 12,-16 48,-15 19,5 29,40 0,19 -29,40 -19,5 -48,-15 -12,-16" fill="${c}" stroke="#0b1a2e" stroke-width="4"/><circle r="10" fill="#fff4d1" stroke="#0b1a2e" stroke-width="3"/><path d="M-16 40q-4 24-10 34M0 26q0 30 0 48M16 40q4 24 10 34" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>`;
+$('prow').innerHTML = wishes.map((w,i) => `<button data-i="${i}" aria-label="Parol ${i+1}">${star(colors[i])}Parol ${i+1}</button>`).join('');
+let lit = new Set();
+$('prow').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.i; lit.add(i); b.classList.add('on');
+  $('wmsg').textContent = wishes[i] + (lit.size === wishes.length ? ' — All parols lit. Merry Christmas!' : '');
+};
+
+// Checklist
+const todos = ['Mute the GC (just for a while)','Do not open the spreadsheet','Sleep in, guilt-free','Complete Noche Buena','Say no to "quick lang po" requests','Spend time with family','Watch something that is not a webinar','Rest. Actually rest.'];
+$('todo').innerHTML = todos.map(t => `<label><input type="checkbox"><span>${t}</span></label>`).join('');
+$('todo').onchange = () => {
+  const n = $('todo').querySelectorAll('input:checked').length;
+  $('todoout').textContent = n === todos.length ? 'Fully compliant. No documentation needed. Merry Christmas!' : n ? `${n} of ${todos.length} done. Keep resting.` : '';
+};
+
+// Out of office
+const oo = [
+  "Good day! I am currently on Christmas break and will respond to your message in January.\n\nIf urgent, please consider whether it is really urgent.\n\nMaligayang Pasko!",
+  "Hello po! I'm out of office enjoying the holidays with my family.\n\nFor concerns, I'll reply after New Year. For Noche Buena invitations, I'll reply immediately.",
+  "Thank you for your message. I am currently resting, as recommended by everyone, including myself.\n\nBack in January. Merry Christmas and Happy New Year!",
+  "Auto-reply: I am on break. My laptop is also on break. We are both very happy.\n\nI'll get back to you in the new year. Ingat po!",
+  "Hi! I'm offline for the holidays: no reports, no forms, no \"pa-check po.\"\n\nI'll be back in January, rested and (hopefully) ready. Merry Christmas!"
+];
+let oi = Math.floor(Math.random()*oo.length);
+const showO = () => $('oo').textContent = oo[oi];
+showO();
+$('oob').onclick = () => { oi = (oi+1) % oo.length; showO(); };
+$('ooc').onclick = async () => {
+  try { await navigator.clipboard.writeText(oo[oi]); $('ooc').textContent = 'Copied'; } catch (e) { $('ooc').textContent = 'Select and copy it'; }
+  setTimeout(() => $('ooc').textContent = 'Copy', 1800);
+};
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const pick = l => l[Math.floor(Math.random()*l.length)];
+const spark = (x, y, n) => { for (let k=0;k<n;k++){ const s=document.createElement('div'); s.className='spark'; s.textContent='\u2605'; s.style.left=x+'px'; s.style.top=y+'px'; s.style.setProperty('--dx',(Math.random()*160-80)+'px'); document.body.appendChild(s); setTimeout(()=>s.remove(),1500);} };
+
+// Thank you, Miss Kimmy
+let ty = 0;
+try { ty = +localStorage.getItem('ssp-ty') || 0; } catch (e) {}
+$('tyn').textContent = ty;
+const tyMsgs = {1:'Received with gratitude.',5:'5 salamats! Miss Kimmy is smiling (probably).',10:'10! Okay, this is very wholesome.',25:'25 thank-yous. That\u2019s one for every report you helped us survive.',50:'50! Please give this person a certificate of appreciation.',100:'100. Miss Kimmy, you are very loved.'};
+$('tyb').onclick = e => {
+  ty++; $('tyn').textContent = ty;
+  try { localStorage.setItem('ssp-ty', ty); } catch (er) {}
+  const r = e.currentTarget.getBoundingClientRect(); spark(r.left + r.width/2, r.top, 6);
+  $('tymsg').textContent = tyMsgs[ty] || pick(['Salamat po!','Thank you, Miss Kimmy!','Merry Christmas po!','Grateful po!']);
+};
+
+// Bingo
+const pool = ['Deadline moved earlier','"Pa-resend po"','A meeting that could have been an email','Template changed after you submitted','"Kindly disregard"','GC message at 11pm','Google Form with 40 questions','Report due yesterday','Printer jammed at the worst time','Submitted, then "pa-revise po"','Same data, asked for again','"Noted po" x 1,000','Webinar on a Saturday','Forgot to mute on Zoom','Signal died mid-upload','Asked a question already answered in the GC','Typed "Good day!" 500 times','Ate lunch at 3pm'];
+let card = [], marks = new Set([4]), won = false;
+const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const deal = () => {
+  const p = [...pool].sort(() => Math.random() - .5).slice(0,8);
+  card = [...p.slice(0,4), 'FREE: Survived 2026', ...p.slice(4)];
+  marks = new Set([4]); won = false; $('bres').textContent = ''; draw();
+};
+const draw = () => {
+  $('bgrid').innerHTML = card.map((c,i) => `<button data-i="${i}" class="${i===4?'free ':''}${marks.has(i)?'on':''}">${c}</button>`).join('');
+  $('bcount').textContent = `${marks.size} of 9 squares marked`;
+};
+$('bgrid').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.i; if (i === 4) return;
+  marks.has(i) ? marks.delete(i) : marks.add(i); draw();
+  const hit = lines.some(l => l.every(x => marks.has(x)));
+  if (marks.size === 9) { $('bres').textContent = 'BLACKOUT! You experienced everything. You deserve the longest break.'; const r = $('bgrid').getBoundingClientRect(); spark(r.left + r.width/2, r.top + r.height/2, 20); }
+  else if (hit && !won) { won = true; $('bres').textContent = 'BINGO! Prize: one (1) restful Christmas break.'; const r = $('bgrid').getBoundingClientRect(); spark(r.left + r.width/2, r.top + r.height/2, 12); }
+  else if (!hit) { won = false; $('bres').textContent = ''; }
+};
+$('bnew').onclick = deal;
+deal();
+
+// Wrapped
+const W = [
+  ['Times you said "Noted po"', () => (800 + Math.floor(Math.random()*900)).toLocaleString(), 'Top 1% of all coordinators'],
+  ['Google Forms filled out', () => 50 + Math.floor(Math.random()*150), 'And 3 of them were the same form'],
+  ['Top genre', () => pick(['Deadline Thriller','Revision Drama','Template Horror','GC Comedy']), 'Played on repeat all year'],
+  ['Most-used phrase', () => pick(['"Good day po!"','"Kindly see attached."','"Pa-check po."','"Thank you po!"']), 'Said with sincerity, every time'],
+  ['Cups of coffee', () => pick(['Yes','Too many','Unmeasurable','Not enough']), 'Fuel source: confirmed'],
+  ['Hours of sleep lost', () => 100 + Math.floor(Math.random()*300), 'To be recovered this break'],
+  ['Your coordinator personality', () => pick(['The Early Submitter','The Last-Minute Hero','The Template Master','The GC Lurker','The Calm in the Chaos']), 'A rare and valuable type'],
+  ['Days until you rest', () => 'Zero', 'Starting now. Merry Christmas!']
+];
+const gen = () => { $('wgrid').innerHTML = W.map(([a,f,c]) => `<div><span>${a}</span><b>${f()}</b><small>${c}</small></div>`).join(''); $('wbtn').textContent = 'Regenerate'; };
+$('wbtn').onclick = gen;
+gen();
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const pick = l => l[Math.floor(Math.random()*l.length)];
+
+// Mode switch
+let rest = false, backs = 0;
+const backMsgs = ['Request denied. Work mode is unavailable until January.','Error 403: You are not allowed to work right now.','Nice try. Back to resting.','Miss Kimmy said rest. Respectfully po.'];
+$('tog').onclick = () => {
+  if (rest) { $('swm').textContent = backMsgs[backs++ % backMsgs.length]; $('tog').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300}); return; }
+  rest = true; $('tog').classList.add('on'); $('tog').setAttribute('aria-pressed','true');
+  $('swl').textContent = 'Rest mode'; document.body.classList.add('rest-on');
+  $('swm').textContent = 'Rest mode activated. Notifications: off. Guilt: off. Merienda: on.';
+};
+
+// Noche Buena plate
+const foods = ['Hamon','Queso de bola','Spaghetti','Fruit salad','Lumpiang shanghai','Bibingka','Puto bumbong','Leche flan','Lechon','Embutido','Pancit','Buko pandan'];
+let plate = new Set();
+$('foods').innerHTML = foods.map(f => `<button data-f="${f}">${f}</button>`).join('');
+$('foods').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const f = b.dataset.f; plate.has(f) ? plate.delete(f) : plate.add(f); b.classList.toggle('on');
+  const n = plate.size;
+  const verdict = n === 0 ? '' : n <= 2 ? 'Light plate. Are you okay?' : n <= 5 ? 'A balanced Filipino plate. Respect.' : n <= 8 ? 'Now we\u2019re talking. Diet starts January 2.' : n < foods.length ? 'Second plate incoming, we can tell.' : 'EVERYTHING. Legendary. Tita-approved.';
+  $('plate').innerHTML = n ? `<span>${n} item${n>1?'s':''}:</span> ${verdict}` : '';
+};
+
+// Kris Kringle
+const themes = ['Something soft','Something you can\u2019t submit as a requirement','Something that sparks joy (not a template)','Something red, green or gold','Something to help you sleep','Something you can eat in one sitting','Something for your desk that isn\u2019t paperwork','Something that costs less than one ream of bond paper','Something with a pun on it','Something that smells nice','Something you\u2019d gift yourself','Something that is NOT a mug (we have enough mugs)'];
+let kt = '';
+$('kkb').onclick = () => { let t; do { t = pick(themes); } while (t === kt); kt = t; $('kkt').textContent = t; };
+
+// Resolutions
+const res = ['Submit reports before the deadline (at least once).','Reply "Noted po" in under 5 seconds. Personal best.','Stop opening the GC at midnight.','Organize my Google Drive folders. All 300 of them.','Drink water, not just coffee.','Eat lunch before 3pm.','Read every memo the first time.','Keep my laptop battery above 10%.','Say no to one (1) extra task. Respectfully.','Rest without feeling guilty. Practice starts now.','Name files properly. No more "final_final_v3."'];
+let ri = -1;
+$('resb').onclick = () => { let n; do { n = Math.floor(Math.random()*res.length); } while (n === ri); ri = n; $('res').textContent = res[n]; };
+$('resc').onclick = async () => {
+  if (ri < 0) return;
+  try { await navigator.clipboard.writeText(res[ri]); $('resc').textContent = 'Copied'; } catch (e) { $('resc').textContent = 'Select and copy it'; }
+  setTimeout(() => $('resc').textContent = 'Copy', 1800);
+};
+}
+</script>
+<script>
+{
+let ac, master, playing = false, stopT;
+const bell = (f, t, dur, vol) => {
+  [[1,1],[2.76,.45],[5.4,.25],[8.93,.12]].forEach(([m,a]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f*m;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol*a, t+0.01); g.gain.exponentialRampToValueAtTime(0.0001, t+dur/m**0.4);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.1);
+  });
+};
+let nbuf;
+const jingle = (t, v) => {
+  if (!nbuf) { const len = Math.floor(ac.sampleRate*0.08); nbuf = ac.createBuffer(1, len, ac.sampleRate); const d = nbuf.getChannelData(0); for (let i=0;i<len;i++) d[i] = (Math.random()*2-1)*(1-i/len); }
+  const src = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = nbuf; hp.type = 'highpass'; hp.frequency.value = 6000; g.gain.value = v;
+  src.connect(hp); hp.connect(g); g.connect(master); src.start(t);
+};
+const C=523.3,D=587.3,E=659.3,F=698.5,G=784,A=880,Bb=932.3,C2=1046.5,G3=392,C3=261.6,F3=349.2;
+// Jingle Bells (public domain, 1857): chorus, verse, chorus
+const chorus1 = [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+const chorus2 = [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[G,1],[G,1],[F,1],[D,1],[C,4]];
+const verse = [[G3,1],[E,1],[D,1],[C,1],[G3,3],[G3,.5],[G3,.5],[G3,1],[E,1],[D,1],[C,1],[A/2,4],[A/2,1],[F,1],[E,1],[D,1],[G3*1.0,4],[G,1],[G,1],[F,1],[D,1],[E,4]];
+const song = [...chorus1, ...chorus2, ...verse, ...chorus1, ...chorus2];
+const stop = () => {
+  if (!master) return;
+  const m = master; m.gain.cancelScheduledValues(ac.currentTime); m.gain.setTargetAtTime(0, ac.currentTime, 0.15);
+  setTimeout(() => m.disconnect(), 800); master = null; playing = false; clearTimeout(stopT);
+  document.body.classList.remove('ringing'); snd.textContent = '\ud83d\udd14'; snd.setAttribute('aria-label','Play the bells');
+};
+const play = () => {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    if (master) stop();
+    master = ac.createGain(); master.gain.value = 1; master.connect(ac.destination);
+    const t = ac.currentTime + 0.05, q = 0.3;
+    let x = t;
+    song.forEach(([f,b]) => { bell(f, x, 1.8, .14); x += b*q; });
+    const total = x - t, beats = Math.round(total / q);
+    for (let k=0;k<beats;k++) { const bt = t + k*q; if (k % 2 === 0) bell(k % 4 === 0 ? C3 : G3, bt, 1.2, .07); jingle(bt, .11); jingle(bt + q/2, .06); }
+    bell(C2, x, 3, .12); bell(C, x, 3, .12); bell(C3, x, 3, .1);
+    playing = true; document.body.classList.add('ringing');
+    snd.textContent = '\ud83d\udd07'; snd.setAttribute('aria-label','Stop the bells');
+    stopT = setTimeout(() => { playing = false; master = null; document.body.classList.remove('ringing'); snd.textContent = '\ud83d\udd14'; snd.setAttribute('aria-label','Play the bells'); }, (total + 3.2) * 1000);
+  } catch (e) {}
+};
+const gate = document.getElementById('gate'), snd = document.getElementById('snd');
+gate.onclick = () => { play(); gate.classList.add('gone'); snd.style.display = 'block'; setTimeout(()=>gate.remove(), 900); };
+snd.onclick = () => playing ? stop() : play();
+}
+</script>
+</body>
+</html>

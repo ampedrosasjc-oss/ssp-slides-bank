@@ -16,6 +16,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  // The Christmas card in /pasko/ is a separate page: leave it to the network.
+  if (url.pathname.includes("/pasko/")) return;
   // Voice clips: from the cache when saved, otherwise download and save.
   if (url.pathname.includes("/vt/")) {
     e.respondWith(caches.open(VOICE).then(c => c.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => { if (r.ok && r.status === 200) c.put(req, r.clone()); return r; }))));
