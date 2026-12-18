@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maligayang Pasko, SSP Coordinators</title>
-<meta name="claude:search" content="A Christmas greeting page for SSP coordinators across the Philippines and their leader, wishing them a merry Christmas and a restful break. It has a thank-you counter for the team leader, a coordinator bingo card, a joke year-in-review, a work-to-rest mode switch, a Noche Buena plate builder, a Kris Kringle theme generator, joke resolutions, a group chat escape simulator, a swat-the-requests game, a Christmas raffle wheel, a "Noted po" speed challenge, swaying parol lanterns to tap for holiday wishes, a countdown to Christmas and New Year, a break checklist and an out-of-office reply generator. It opens with a tap-to-open cover that rings Christmas bells. It looks like a dark green, dark blue and gold Filipino Christmas card with star lanterns.">
+<meta name="claude:search" content="A Christmas greeting page for SSP coordinators across the Philippines and their leader, wishing them a merry Christmas and a restful break. It has a thank-you counter for the team leader, a coordinator bingo card, a joke year-in-review, a work-to-rest mode switch, a Noche Buena plate builder, a Kris Kringle theme generator, joke resolutions, a group chat escape simulator, a swat-the-requests game, a Christmas raffle wheel, a "Noted po" speed challenge, tap-to-launch fireworks, a torotot noise maker, a jump-to-grow-taller game, a 12 round fruits picker, swaying parol lanterns to tap for holiday wishes, a countdown to Christmas and New Year, a break checklist and an out-of-office reply generator. It opens with a tap-to-open cover that rings Christmas bells. It looks like a dark green, dark blue and gold Filipino Christmas card with star lanterns.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -307,6 +307,66 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
         <div id="npc">0</div>
         <button id="np">Noted po!</button>
         <p id="npr" aria-live="polite">Tap the button to start.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ny{padding:56px 0;background:#081530;color:var(--cream)}
+.ny h2{color:var(--gold)}
+.ny .lead{color:#dbe4f3}
+#fw{width:100%;height:320px;display:block;border-radius:22px;border:3px solid var(--gold);background:linear-gradient(#081530,#0d1f45);cursor:crosshair;touch-action:manipulation}
+.fwrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 30px;align-items:center}
+.fwrow span{font-weight:800;color:var(--gold)}
+.nyg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px}
+.nyc{background:var(--cream);color:var(--ink);border:3px solid var(--gold);border-radius:24px;padding:22px}
+.nyc h3{font-size:24px}
+.nyc .hint{color:var(--soft);font-size:15px;margin:4px 0 14px}
+.toro{width:100%;min-height:80px;font:800 24px "Baloo 2",sans-serif;border-radius:20px;background:var(--red);color:var(--cream)}
+.toro.blow{animation:honk .15s 4}
+@keyframes honk{50%{transform:scale(1.04) rotate(-2deg)}}
+.meter2{height:22px;border-radius:99px;border:3px solid var(--ink);overflow:hidden;background:#e9eef6;margin:12px 0 6px}
+#noise{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .3s}
+.jump{position:relative;height:190px;background:#e9eef6;border:3px solid var(--ink);border-radius:18px;overflow:hidden;margin-bottom:12px}
+.jump .flr{position:absolute;left:0;right:0;bottom:0;height:26px;background:var(--red)}
+.jump svg{position:absolute;left:50%;bottom:26px;width:70px;margin-left:-35px;transition:transform .18s ease-out}
+.jump svg.up{transform:translateY(-80px)}
+.jump .ruler{position:absolute;right:10px;top:10px;bottom:30px;width:30px;border-left:3px solid var(--ink);background:repeating-linear-gradient(transparent 0 13px,var(--ink) 13px 15px) right/14px 100% no-repeat}
+#jh{font:800 32px "Baloo 2",sans-serif;color:var(--red)}
+.fruits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fruits button{min-height:52px;padding:4px;border-radius:12px;border-width:2px;font-size:13px;line-height:1.15;background:#fff}
+.fruits button.ok{background:var(--red);color:var(--cream)}
+.fruits button.no{background:#ffd6d6;text-decoration:line-through}
+#frr{font-weight:800;color:var(--red);min-height:48px;margin:10px 0 0}
+</style>
+<section class="ny">
+  <div class="wrap">
+    <h2>Media Noche practice</h2>
+    <p class="lead">Christmas, then New Year. Warm up now. Tap the sky to launch fireworks. As many as you want. No permit needed.</p>
+    <canvas id="fw" aria-label="Fireworks. Tap anywhere to launch one."></canvas>
+    <div class="fwrow"><button id="fwb">Launch a big one</button><button class="ghost" id="fwx" style="background:transparent;color:var(--cream);border-color:var(--gold)">Finale (50 at once)</button><span id="fwn">Fireworks launched: 0</span></div>
+    <div class="nyg">
+      <div class="nyc">
+        <h3>Torotot</h3>
+        <p class="hint">Pa-ingay para sa swerte. Turn your volume up. Apologies to your neighbours.</p>
+        <button class="toro" id="toro">PRRRRT!</button>
+        <div class="meter2"><div id="noise"></div></div>
+        <p id="tor" style="font-weight:800;margin:0;min-height:48px">Ingay level: tahimik</p>
+      </div>
+      <div class="nyc">
+        <h3>Jump to grow taller</h3>
+        <p class="hint">The tradition says jump at midnight to grow taller. Practice now. Results not guaranteed.</p>
+        <div class="jump"><div class="ruler"></div><svg id="jp" viewBox="0 0 70 100" aria-hidden="true"><circle cx="35" cy="18" r="14" fill="#e3b23c" stroke="#0b1a2e" stroke-width="3"/><path d="M35 32v36M35 44l-18-10M35 44l18-10M35 68l-14 28M35 68l14 28" stroke="#0b1a2e" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="16" r="2" fill="#0b1a2e"/><circle cx="40" cy="16" r="2" fill="#0b1a2e"/><path d="M29 22q6 5 12 0" stroke="#0b1a2e" stroke-width="2" fill="none"/></svg><div class="flr"></div></div>
+        <div class="row" style="align-items:center"><button id="jb">Jump!</button><span id="jh">+0.0 cm</span></div>
+        <p id="jr" style="font-weight:800;min-height:48px;margin:8px 0 0"></p>
+      </div>
+      <div class="nyc">
+        <h3>12 round fruits</h3>
+        <p class="hint">Pick exactly 12 round fruits for prosperity. Careful. Some are traps.</p>
+        <div class="fruits" id="fruits"></div>
+        <p id="frr" aria-live="polite">0 of 12 round fruits</p>
+        <button id="frx" style="background:#fff;margin-top:6px">Reset table</button>
       </div>
     </div>
   </div>
@@ -656,6 +716,82 @@ np.onclick = () => {
   }
   n++; $('npc').textContent = n; np.textContent = pick(['Noted po!','Noted po!','Noted po!','Noted po!!','NOTED PO']);
 };
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const pick = l => l[Math.floor(Math.random()*l.length)];
+let ac;
+const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; } catch (e) { return null; } };
+const beep = (f, d, type='sine', v=.08) => { const a = audio(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .05); };
+const boom = () => { const a = audio(); if (!a) return; const len = Math.floor(a.sampleRate*.6), b = a.createBuffer(1, len, a.sampleRate), d = b.getChannelData(0); for (let i=0;i<len;i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/len, 3); const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = .25; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); };
+
+// Sound effects for the earlier games
+document.getElementById('arena').addEventListener('click', e => { if (e.target.closest('.req')) beep(900 + Math.random()*400, .08, 'square', .05); });
+document.getElementById('np').addEventListener('click', () => beep(520 + Math.random()*120, .05, 'triangle', .05));
+document.getElementById('rwb').addEventListener('click', () => { for (let i=0;i<18;i++) setTimeout(() => beep(1200, .03, 'square', .03), i*i*12); setTimeout(() => { beep(784, .3); setTimeout(() => beep(1046, .5), 150); }, 4300); });
+
+// Fireworks
+const cv = $('fw'), cx = cv.getContext('2d'); let W = 0, H = 320, parts = [], rockets = [], raf = 0, count = 0, visible = false;
+const cols = ['#e3b23c','#ffd86b','#4fbf8a','#8fb8e8','#fbf8ef','#ff7a8f'];
+const size = () => { const d = devicePixelRatio || 1; W = cv.clientWidth; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); };
+const ro = new ResizeObserver(size); ro.observe(cv); size();
+const launch = (x, y, big) => { rockets.push({x, y: H, tx: x, ty: y, c: pick(cols), big}); count++; $('fwn').textContent = 'Fireworks launched: ' + count; if (!raf) raf = requestAnimationFrame(frame); };
+const burst = r => { const n = r.big ? 140 : 70; for (let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, sp = (r.big ? 5 : 3.2) * (0.4 + Math.random()); parts.push({x:r.tx, y:r.ty, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, life:60 + Math.random()*30, c: Math.random() < .7 ? r.c : pick(cols)}); } boom(); };
+const frame = () => {
+  cx.fillStyle = 'rgba(8,21,48,.25)'; cx.fillRect(0,0,W,H);
+  rockets = rockets.filter(r => { r.y -= 7; cx.fillStyle = r.c; cx.fillRect(r.x-1.5, r.y, 3, 8); if (r.y <= r.ty) { burst(r); return false; } return true; });
+  parts = parts.filter(p => { p.x += p.vx; p.y += p.vy; p.vy += .05; p.vx *= .985; p.vy *= .985; p.life--; cx.globalAlpha = Math.max(0, p.life/80); cx.fillStyle = p.c; cx.fillRect(p.x, p.y, 2.5, 2.5); cx.globalAlpha = 1; return p.life > 0; });
+  if (rockets.length || parts.length || visible) raf = requestAnimationFrame(frame); else { raf = 0; cx.clearRect(0,0,W,H); }
+};
+cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); launch(e.clientX - r.left, Math.min(e.clientY - r.top, H - 60), false); });
+$('fwb').onclick = () => launch(W/2, 80, true);
+$('fwx').onclick = () => { for (let i=0;i<50;i++) setTimeout(() => launch(30 + Math.random()*(W-60), 40 + Math.random()*150, i % 10 === 9), i*90); };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let autoT;
+new IntersectionObserver(es => { visible = es[0].isIntersecting; clearInterval(autoT); if (visible && !reduce) { if (!raf) raf = requestAnimationFrame(frame); autoT = setInterval(() => launch(40 + Math.random()*(W-80), 50 + Math.random()*120, false), 1800); } }).observe(cv);
+
+// Torotot
+let ing = 0, decay;
+const levels = ['tahimik','konting ingay','maingay na','kapitbahay is awake','barangay complaint incoming','ULTIMATE SWERTE UNLOCKED'];
+$('toro').onclick = () => {
+  const a = audio();
+  if (a) { const o = a.createOscillator(), l = a.createOscillator(), lg = a.createGain(), g = a.createGain(), f = a.createBiquadFilter(), t = a.currentTime; o.type = 'sawtooth'; o.frequency.value = 330 + Math.random()*60; l.frequency.value = 28; lg.gain.value = 18; l.connect(lg); lg.connect(o.frequency); f.type = 'lowpass'; f.frequency.value = 1800; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t+.04); g.gain.setValueAtTime(.12, t+.55); g.gain.exponentialRampToValueAtTime(.0001, t+.75); o.connect(f); f.connect(g); g.connect(a.destination); o.start(t); l.start(t); o.stop(t+.8); l.stop(t+.8); }
+  const b = $('toro'); b.classList.remove('blow'); void b.offsetWidth; b.classList.add('blow');
+  b.textContent = pick(['PRRRRT!','PRRRRRRRRT!','TOOOOT!','PRRT PRRT!','BWAAAAMP!']);
+  ing = Math.min(100, ing + 9); $('noise').style.width = ing + '%';
+  $('tor').textContent = 'Ingay level: ' + levels[Math.min(levels.length-1, Math.floor(ing/18))];
+  clearInterval(decay); decay = setInterval(() => { ing = Math.max(0, ing - 2); $('noise').style.width = ing + '%'; if (!ing) { clearInterval(decay); $('tor').textContent = 'Ingay level: tahimik'; } }, 400);
+};
+
+// Jump
+let cm = 0, jumps = 0;
+const jr = ['Boing.','Higher!','Feel that? That\u2019s growth.','Your knees say stop. Your dreams say jump.','The ruler is not moving. Ignore the ruler.','Trust the tradition.','Okay, you are now visibly taller. (To yourself.)'];
+$('jb').onclick = () => {
+  const p = $('jp'); p.classList.add('up'); setTimeout(() => p.classList.remove('up'), 180);
+  beep(300, .12, 'sine', .06); setTimeout(() => beep(600, .1, 'sine', .05), 60);
+  jumps++; cm = Math.round((cm + .1)*10)/10; $('jh').textContent = '+' + cm.toFixed(1) + ' cm';
+  $('jr').textContent = jumps === 12 ? '12 jumps! Official result: +1.2 cm. Allegedly. Measured by a coordinator, so it\u2019s documented.' : jumps === 50 ? '50 jumps. Please rest. That\u2019s the whole point of the break.' : jr[Math.min(jr.length-1, Math.floor(jumps/3))];
+};
+
+// 12 round fruits
+const fruits = [['Ubas',1],['Dalandan',1],['Mansanas',1],['Peras',1],['Melon',1],['Pakwan',1],['Chico',1],['Lansones',1],['Longan',1],['Kiat-kiat',1],['Lychee',1],['Ponkan',1],['Saging',0,'Saging is not round. It is a banana. You know this.'],['Pinya',0,'Pinya has spikes. The universe will notice.'],['Mangga',0,'Mangga is not round. Delicious, but not round.'],['Bond paper',0,'That\u2019s not a fruit. Close the laptop.']];
+let order = [];
+const drawF = () => {
+  order = fruits.map((f,i) => i).sort(() => Math.random() - .5);
+  $('fruits').innerHTML = order.map(i => `<button data-i="${i}">${fruits[i][0]}</button>`).join('');
+  $('frr').textContent = '0 of 12 round fruits';
+};
+$('fruits').onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.classList.contains('ok') || b.classList.contains('no')) return;
+  const f = fruits[b.dataset.i];
+  if (f[1]) { b.classList.add('ok'); beep(880, .12); const n = $('fruits').querySelectorAll('.ok').length;
+    $('frr').textContent = n === 12 ? '12 round fruits! Prosperity unlocked for 2027. Sweldo, please come in full.' : `${n} of 12 round fruits`;
+    if (n === 12) { [523,659,784,1046].forEach((f,i) => setTimeout(() => beep(f, .3), i*120)); } }
+  else { b.classList.add('no'); beep(160, .25, 'square', .05); $('frr').textContent = f[2]; }
+};
+$('frx').onclick = drawF; drawF();
 }
 </script>
 </body>
