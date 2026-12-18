@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maligayang Pasko, Teachers and Coaches</title>
+<meta name="claude:search" content="A colorful, funny Filipino Christmas card for teachers and coaches. It opens with ringing bells, shows a jeepney with a 'Bakasyon na po' signboard under fiesta banderitas, and has a teacher bingo card, a student excuse generator, a joke break-time final exam, a grade-your-break rubric, a pep talk generator for coaches and a box to pack away the red pen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff8ec;--ink:#1c1530;--soft:#5b4f6b;--pink:#ff3e8a;--yel:#ffcc00;--teal:#00a6a6;--or:#ff7a00;--blue:#2d5bff;--grn:#2bb24c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,4.6vw,38px);margin-bottom:8px}
+h3{font-size:22px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.lead{color:var(--soft);margin:0 0 22px;max-width:40em}
+button{font:800 16px Nunito,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:3px solid var(--ink);cursor:pointer;background:var(--yel);color:var(--ink)}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:22px;box-shadow:7px 7px 0 var(--c,var(--pink))}
+.hint{color:var(--soft);font-size:15px;margin:4px 0 14px}
+.out{font-weight:800;color:var(--pink);min-height:26px;margin:12px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.flags{height:46px;background:linear-gradient(var(--ink),var(--ink)) 0 6px/100% 3px no-repeat;display:flex;justify-content:space-around;overflow:hidden}
+.flags i{display:block;width:34px;height:40px;margin-top:6px;clip-path:polygon(0 0,100% 0,50% 100%);flex:none;animation:flap 2.4s ease-in-out infinite;transform-origin:50% 0}
+.flags i:nth-child(odd){animation-delay:-1.2s}
+@keyframes flap{50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:var(--pink);background:repeating-conic-gradient(from 0deg at 50% 45%,#ff3e8a 0 15deg,#ff5c9e 15deg 30deg);color:#fff;display:grid;place-items:center;text-align:center;padding:20px;transition:opacity .8s,visibility .8s;cursor:pointer;border:0;width:100%;height:100%;border-radius:0;font:inherit}
+#gate.gone{opacity:0;visibility:hidden}
+#gate .bells{width:min(240px,62vw);margin:0 auto 14px;display:block}
+#gate .bl{transform-origin:50% 8%;animation:ring 1.6s ease-in-out infinite}
+#gate .bl.r{animation-delay:-.8s}
+@keyframes ring{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+#gate h2{color:#ffcc00;font-size:clamp(30px,7vw,48px);margin:0 0 8px;text-shadow:3px 3px 0 #1c1530}
+#gate p{margin:0 0 22px;font-weight:800}
+#gate span.btn{display:inline-block;background:#ffcc00;color:#1c1530;border:3px solid #1c1530;border-radius:999px;padding:12px 26px;font-weight:800;box-shadow:4px 4px 0 #1c1530}
+#snd{position:fixed;right:14px;bottom:14px;z-index:40;min-height:48px;width:48px;padding:0;border-radius:50%;font-size:20px;background:#ffcc00;display:none}
+</style>
+<button id="gate" aria-label="Open the Christmas card and play bells">
+  <div>
+    <svg class="bells" viewBox="0 0 260 180" aria-hidden="true">
+      <path d="M40 18Q130 -6 220 18" stroke="#ffcc00" stroke-width="4" fill="none"/>
+      <path d="M118 30q12-16 24 0q-12 8-24 0z" fill="#2bb24c" stroke="#1c1530" stroke-width="3"/>
+      <path d="M130 30l-30 16M130 30l30 16" stroke="#2bb24c" stroke-width="8" stroke-linecap="round"/>
+      <g class="bl"><path d="M86 40c-26 0-34 34-38 60-3 16-12 22-16 28h108c-4-6-13-12-16-28-4-26-12-60-38-60z" fill="#ffcc00" stroke="#1c1530" stroke-width="4"/><circle cx="86" cy="134" r="10" fill="#ffcc00" stroke="#1c1530" stroke-width="4"/></g>
+      <g class="bl r"><path d="M174 40c-26 0-34 34-38 60-3 16-12 22-16 28h108c-4-6-13-12-16-28-4-26-12-60-38-60z" fill="#ffcc00" stroke="#1c1530" stroke-width="4"/><circle cx="174" cy="134" r="10" fill="#ffcc00" stroke="#1c1530" stroke-width="4"/></g>
+    </svg>
+    <h2>Pasko na, Ma'am at Sir!</h2>
+    <p>A Christmas card for our teachers and coaches. Sound on 🔔</p>
+    <span class="btn">Tap to open</span>
+  </div>
+</button>
+<button id="snd" aria-label="Stop the bells">🔔</button>
+
+<style>
+.hero{background:var(--yel);padding:0 0 50px;text-align:center;overflow:hidden;position:relative}
+.hero h1{font-size:clamp(38px,8vw,72px);color:var(--pink);text-shadow:4px 4px 0 var(--ink);margin-top:18px}
+.hero .to{font:400 clamp(18px,3vw,24px) Bungee,sans-serif;color:var(--ink);margin:10px 0 0}
+.hero p.msg{font-size:19px;max-width:34em;margin:16px auto 0;font-weight:700}
+.road{position:relative;height:200px;margin-top:20px}
+.road::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:8px;background:repeating-linear-gradient(90deg,var(--ink) 0 30px,transparent 30px 50px)}
+.jeep{position:absolute;bottom:18px;left:50%;width:min(420px,90vw);transform:translateX(-50%);animation:drive 1.2s ease-in-out infinite}
+@keyframes drive{50%{transform:translateX(-50%) translateY(-3px)}}
+.jeep.go{animation:away 2.4s ease-in forwards}
+@keyframes away{to{transform:translateX(120vw)}}
+</style>
+<header class="hero">
+  <div class="flags" id="flags1"></div>
+  <div class="wrap">
+    <h1>Maligayang Pasko!</h1>
+    <div class="to">To our dear teachers and coaches</div>
+    <p class="msg">Thank you for every lesson, every consultation, every "Ma'am, isa pa pong explain," and every student you never gave up on. Ngayon, kayo naman ang magpahinga.</p>
+    <div class="road">
+      <svg class="jeep" id="jeep" viewBox="0 0 420 190" role="img" aria-label="A colorful jeepney with a sign saying Bakasyon na po">
+        <rect x="70" y="10" width="250" height="30" rx="6" fill="#1c1530"/>
+        <text x="195" y="32" text-anchor="middle" font-family="Bungee, sans-serif" font-size="17" fill="#ffcc00">BAKASYON NA PO</text>
+        <path d="M30 60h330l30 40v50H20V70z" fill="#ff3e8a" stroke="#1c1530" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M30 60h330l4 6H26z" fill="#c9cfdb" stroke="#1c1530" stroke-width="3"/>
+        <rect x="46" y="74" width="54" height="34" rx="6" fill="#bfe9ff" stroke="#1c1530" stroke-width="4"/>
+        <rect x="110" y="74" width="54" height="34" rx="6" fill="#bfe9ff" stroke="#1c1530" stroke-width="4"/>
+        <rect x="174" y="74" width="54" height="34" rx="6" fill="#bfe9ff" stroke="#1c1530" stroke-width="4"/>
+        <rect x="238" y="74" width="54" height="34" rx="6" fill="#bfe9ff" stroke="#1c1530" stroke-width="4"/>
+        <path d="M302 74h52l22 30h-74z" fill="#bfe9ff" stroke="#1c1530" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M24 118h360" stroke="#ffcc00" stroke-width="8"/>
+        <path d="M24 130h360" stroke="#00a6a6" stroke-width="6"/>
+        <text x="200" y="146" text-anchor="middle" font-family="Bungee, sans-serif" font-size="11" fill="#1c1530">CLASSROOM — BAHAY — KAMA</text>
+        <rect x="380" y="112" width="18" height="12" rx="3" fill="#ffcc00" stroke="#1c1530" stroke-width="3"/>
+        <path d="M352 58l14-26M372 58l6-30" stroke="#c9cfdb" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="360" cy="30" r="6" fill="#ffcc00" stroke="#1c1530" stroke-width="2"/>
+        <circle cx="90" cy="156" r="22" fill="#1c1530"/><circle cx="90" cy="156" r="9" fill="#c9cfdb"/>
+        <circle cx="320" cy="156" r="22" fill="#1c1530"/><circle cx="320" cy="156" r="9" fill="#c9cfdb"/>
+        <path d="M150 52l8-14 8 14z" fill="#2bb24c" stroke="#1c1530" stroke-width="2"/><path d="M240 52l8-14 8 14z" fill="#2d5bff" stroke="#1c1530" stroke-width="2"/>
+      </svg>
+    </div>
+    <button id="para" style="background:var(--pink);color:#fff">Para po! (send the jeep on bakasyon)</button>
+    <p class="out" id="parar" style="color:var(--ink)" aria-live="polite"></p>
+  </div>
+</header>
+<div class="flags" id="flags2"></div>
+
+<style>
+.sec{padding:56px 0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:24px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bgrid button{aspect-ratio:1/1;min-height:0;border-radius:16px;background:#fff;font:800 clamp(12px,2.5vw,15px)/1.2 Nunito,sans-serif;padding:6px;position:relative}
+.bgrid button.on{background:var(--teal);color:#fff;box-shadow:inset 0 0 0 4px var(--yel)}
+.bgrid button.free{background:var(--yel)}
+#bres{font:400 clamp(20px,3vw,24px) Bungee,sans-serif;color:var(--pink);min-height:34px;margin:12px 0 6px}
+.big{font:800 clamp(20px,3vw,24px)/1.3 Nunito,sans-serif;min-height:66px;margin:0 0 14px}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <h2 style="color:var(--blue)">Semester survival games</h2>
+    <p class="lead">You survived the semester. Here's proof. Tap away.</p>
+    <div class="g2">
+      <div class="card" style="--c:var(--teal)">
+        <h3>Teacher Bingo</h3>
+        <p class="hint">Tap everything that happened to you this sem. Three in a row wins.</p>
+        <div class="bgrid" id="bgrid"></div>
+        <p id="bres" aria-live="polite"></p>
+        <button id="bnew" style="background:#fff">New card</button>
+      </div>
+      <div class="card" style="--c:var(--or)">
+        <h3>Student excuse generator</h3>
+        <p class="hint">Every excuse you heard this year. Rate them like you rate essays.</p>
+        <p class="big" id="exc">Tap the button, Ma'am/Sir.</p>
+        <div class="row"><button id="excb" style="background:var(--or);color:#fff">Generate excuse</button></div>
+        <div class="row" style="margin-top:10px" id="rate"><button data-r="Accepted">Accepted</button><button data-r="Late but accepted" style="background:#fff">Late but accepted</button><button data-r="Pa-explain sa office" style="background:#fff">See me after class</button></div>
+        <p class="out" id="excr" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="flags" id="flags3"></div>
+
+<style>
+.exam{padding:56px 0;background:var(--teal);color:#fff}
+.exam h2{color:var(--yel);text-shadow:3px 3px 0 var(--ink)}
+.exam .lead{color:#e6fffb}
+.paper{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:22px 22px 22px 56px;max-width:760px;background-image:linear-gradient(90deg,transparent 40px,#ff8fb3 40px 42px,transparent 42px),repeating-linear-gradient(transparent 0 31px,#cfe3ff 31px 32px);box-shadow:8px 8px 0 var(--ink)}
+.q{margin-bottom:22px}
+.q p{font-weight:800;margin:0 0 8px}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;border-radius:12px;background:#fff;border-width:2px;font-weight:700;min-height:42px}
+.q .opts button.pick{background:var(--yel)}
+#score{display:none;text-align:center}
+#score .mark{display:inline-grid;place-items:center;width:130px;height:130px;border-radius:50%;border:6px solid #e0002a;color:#e0002a;font:400 40px Bungee,sans-serif;transform:rotate(-12deg);margin:6px 0 10px}
+#score p{font-weight:800;color:#e0002a;font-size:19px;margin:0}
+</style>
+<section class="exam">
+  <div class="wrap">
+    <h2>Final exam: Christmas break</h2>
+    <p class="lead">Ikaw naman ang ie-exam. Answer honestly. Walang kopyahan.</p>
+    <div class="paper">
+      <div id="qs"></div>
+      <div id="score"><div class="mark" id="mark">1.0</div><p id="scoremsg"></p></div>
+      <button id="submit" style="background:var(--pink);color:#fff">Pass paper</button>
+    </div>
+  </div>
+</section>
+<div class="flags" id="flags4"></div>
+
+<style>
+.rub label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:700;cursor:pointer;border-bottom:2px dashed #e6dccb}
+.rub input{width:24px;height:24px;accent-color:var(--pink);flex:none}
+#gb{font:400 clamp(44px,8vw,60px)/1 Bungee,sans-serif;color:var(--blue);margin:14px 0 4px}
+#gbm{font-weight:800;min-height:48px}
+#pep{font:800 clamp(20px,3vw,24px)/1.3 Nunito,sans-serif;min-height:96px;margin:0 0 14px}
+.boxarea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.boxarea button{border-radius:16px;background:#fff;min-height:64px;font-size:15px;line-height:1.2;transition:transform .35s,opacity .35s}
+.boxarea button.in{transform:translateY(40px) scale(.3);opacity:0;pointer-events:none}
+.bx{height:90px;border:3px solid var(--ink);border-radius:8px 8px 16px 16px;background:repeating-linear-gradient(90deg,#d9a066 0 18px,#cf9358 18px 36px);display:grid;place-items:center;font:400 18px Bungee,sans-serif;color:var(--ink);position:relative}
+.bx b{font:800 15px Nunito,sans-serif;position:absolute;bottom:6px;right:12px}
+</style>
+<section class="sec">
+  <div class="wrap">
+    <div class="g2">
+      <div class="card rub" style="--c:var(--blue)">
+        <h3>Grade your break</h3>
+        <p class="hint">Rubric for a successful bakasyon. 1.0 is the highest, of course.</p>
+        <div id="rub"></div>
+        <div id="gb">5.0</div>
+        <div id="gbm">Incomplete. Please submit more rest.</div>
+      </div>
+      <div class="card" style="--c:var(--grn)">
+        <h3>Pep talk for coaches</h3>
+        <p class="hint">You gave pep talks all year. Here's one for you.</p>
+        <p id="pep">Tap for your pep talk, Coach.</p>
+        <button id="pepb" style="background:var(--grn);color:#fff">Pep talk, please</button>
+      </div>
+      <div class="card" style="--c:var(--or)">
+        <h3>Pack away the teacher stuff</h3>
+        <p class="hint">Tap each item to put it in the bakasyon box. See you in January, red pen.</p>
+        <div class="boxarea" id="items"></div>
+        <div class="bx">BAKASYON BOX<b id="bxn">0/6</b></div>
+        <p class="out" id="bxm" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ink);color:#fff;text-align:center;padding:44px 20px 50px}
+footer p{font:400 clamp(22px,4vw,32px)/1.2 Bungee,sans-serif;margin:0 0 10px;color:var(--yel)}
+</style>
+<div class="flags" id="flags5"></div>
+<footer>
+  <p>Maraming salamat po, mga Ma'am at Sir!</p>
+  <div>Maligayang Pasko at Manigong Bagong Taon po. Rest well. You deserve it.</div>
+  <div style="margin-top:10px;opacity:.85">With gratitude, Audrey</div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const pick = l => l[Math.floor(Math.random()*l.length)];
+const C = ['#ff3e8a','#ffcc00','#00a6a6','#ff7a00','#2d5bff','#2bb24c'];
+['flags1','flags2','flags3','flags4','flags5'].forEach((id,k) => { $(id).innerHTML = Array.from({length:30}, (_,i) => `<i style="background:${C[(i+k)%C.length]}"></i>`).join(''); });
+
+// Jeepney
+let paras = 0;
+$('para').onclick = () => {
+  const j = $('jeep'); paras++;
+  j.classList.remove('go'); void j.getBoundingClientRect(); j.classList.add('go');
+  $('parar').textContent = pick(['Bumaba na po ang stress. Ingat sa biyahe!','Bayad po, isang bakasyon. Sukli: isang buong break.','Route: Classroom → Bahay → Kama. No stopovers.','Driver says: "Wala pong lesson plan sa loob ng jeep."']);
+  setTimeout(() => { j.classList.remove('go'); }, 2600);
+};
+
+// Bingo
+const pool = ['"Ma\u2019am, may quiz po ba?"','Projector didn\u2019t work','Marker ran out mid-sentence','"Sir, pa-CR po"','Checked 200+ papers','"Ma\u2019am, wala pong signal"','Explained the same lesson 3 times','"Is this graded po?"','Student called you "Mommy/Daddy" by accident','Lunch at 3pm','Brought work home (again)','"Ma\u2019am, absent po ako last meeting, may ginawa po ba?"','Coached during your rest day','"Sir, pwede pong extension?"'];
+const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let card = [], marks = new Set([4]);
+const deal = () => { const p = [...pool].sort(() => Math.random() - .5).slice(0,8); card = [...p.slice(0,4), 'FREE: Survived the sem', ...p.slice(4)]; marks = new Set([4]); $('bres').textContent = ''; drawB(); };
+const drawB = () => { $('bgrid').innerHTML = card.map((c,i) => `<button data-i="${i}" class="${i===4?'free ':''}${marks.has(i)?'on':''}">${c}</button>`).join(''); };
+$('bgrid').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; if (i === 4) return;
+  marks.has(i) ? marks.delete(i) : marks.add(i); drawB();
+  $('bres').textContent = marks.size === 9 ? 'BLACKOUT! Full teacher experience.' : lines.some(l => l.every(x => marks.has(x))) ? 'BINGO! Prize: 2 weeks of rest.' : '';
+};
+$('bnew').onclick = deal; deal();
+
+// Excuses
+const exc = ['"Ma\u2019am, kinain po ng aso yung assignment ko." (Digital assignment.)','"Sir, na-lowbat po ako for 3 days."','"Ma\u2019am, nag-send po ako, baka hindi lang pumasok."','"Na-corrupt po yung file." (It\u2019s a 0 KB file named FINAL.)','"Sir, akala ko po next week pa."','"Ma\u2019am, nawala po yung signal sa buong barangay."','"Nasa group chat po kasi, hindi ko po nakita."','"Sir, nag-submit po ako sa ibang subject."','"Ma\u2019am, may lagnat po yung laptop ko."'];
+const rateMsg = {'Accepted':'Kind teacher energy. Merry Christmas to that student.','Late but accepted':'Balanced. Firm but fair. Classic.','Pa-explain sa office':'The legendary "See me after class." Chills.'};
+let ex = '';
+$('excb').onclick = () => { let n; do { n = pick(exc); } while (n === ex); ex = n; $('exc').textContent = ex; $('excr').textContent = ''; };
+$('rate').onclick = e => { const b = e.target.closest('button'); if (!b || !ex) return; $('excr').textContent = rateMsg[b.dataset.r]; };
+
+// Exam
+const Q = [
+  ['1. What will you do this break?', ['Rest','Check papers','Make next sem\u2019s lesson plans','Rest (but louder)'], [0,3]],
+  ['2. A student messages you on Dec 25. You:', ['Reply immediately','Reply in January','Greet them Merry Christmas and reply in January','Pretend you\u2019re a Christmas tree'], [2,3]],
+  ['3. Complete the sentence: "Ngayong Pasko, ako ay…"', ['magpapahinga','mag-checheck ng papers','kakain ng hamon','lahat ng nasa itaas maliban sa pangalawa'], [0,2,3]],
+  ['4. Your red pen should be:', ['In your hand','In the bakasyon box','Grading your Noche Buena','Resting, like you'], [1,3]]
+];
+const ans = {};
+$('qs').innerHTML = Q.map((q,i) => `<div class="q"><p>${q[0]}</p><div class="opts" data-q="${i}">${q[1].map((o,j) => `<button data-o="${j}">${String.fromCharCode(97+j)}) ${o}</button>`).join('')}</div></div>`).join('');
+$('qs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const box = b.parentElement; box.querySelectorAll('button').forEach(x => x.classList.remove('pick')); b.classList.add('pick'); ans[box.dataset.q] = +b.dataset.o; };
+$('submit').onclick = () => {
+  const done = Object.keys(ans).length;
+  if (done < Q.length) { $('submit').textContent = `Answer all items po (${done}/${Q.length})`; return; }
+  const right = Q.filter((q,i) => q[2].includes(ans[i])).length;
+  const g = right === 4 ? '1.0' : right === 3 ? '1.5' : right === 2 ? '2.0' : '3.0';
+  $('mark').textContent = g; $('score').style.display = 'block';
+  $('scoremsg').textContent = right === 4 ? 'Perfect! Excellent rester. Very good! ⭐' : right === 3 ? 'Very good! Konting rest pa po.' : right === 2 ? 'Passed! But please review the lesson: REST.' : 'Passed, because it\u2019s Christmas. Please rest more po.';
+  $('submit').textContent = 'Retake (optional)';
+};
+
+// Rubric
+const rub = ['Slept more than 6 hours','Ate Noche Buena without thinking of grades','Did not open the LMS','Spent time with family or friends','Watched something that isn\u2019t a lecture','Said "bahala na sa January" at least once'];
+$('rub').innerHTML = rub.map(r => `<label><input type="checkbox"><span>${r}</span></label>`).join('');
+const grades = [['5.0','Incomplete. Please submit more rest.'],['3.0','Passed. Barely. Rest harder.'],['2.75','Getting there. More sleep po.'],['2.25','Satisfactory. Nice.'],['1.75','Very good! Bakasyon mode is on.'],['1.25','Excellent! Almost a perfect break.'],['1.0','1.0! Summa cum rest. Very good!']];
+$('rub').onchange = () => { const n = $('rub').querySelectorAll('input:checked').length; $('gb').textContent = grades[n][0]; $('gbm').textContent = grades[n][1]; };
+
+// Pep talk
+const pep = ['Coach, you\u2019ve pushed everyone all year. This break, the only drill is: higa. Reps: unlimited.','Listen up! Game plan: Sleep. Eat. Repeat. Execute it with excellence.','You trained them well. Now train yourself to not check your phone. You can do it!','Every champion needs a rest day. You need about 14. Take them.','Halftime na po, Coach. Water break, snacks, and family time. Second half starts in January.','Remember: rest is part of the training program. That\u2019s science. (Probably.)'];
+let pi = -1;
+$('pepb').onclick = () => { let n; do { n = Math.floor(Math.random()*pep.length); } while (n === pi); pi = n; $('pep').textContent = pep[n]; };
+
+// Box
+const items = ['Red pen','Lesson plans','Class record','Whistle','Laptop charger','Stack of papers'];
+$('items').innerHTML = items.map(x => `<button>${x}</button>`).join('');
+let packed = 0;
+$('items').onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.classList.contains('in')) return; b.classList.add('in'); packed++;
+  $('bxn').textContent = packed + '/6';
+  $('bxm').textContent = packed === 6 ? 'All packed! Box sealed until January. Wala nang trabaho. Maligayang Pasko po!' : pick(['Bye muna!','See you in January.','Rest ka rin.','Into the box it goes.']);
+};
+}
+</script>
+<script>
+{
+let ac, master, playing = false, stopT;
+const bell = (f, t, dur, vol) => {
+  [[1,1],[2.76,.45],[5.4,.25],[8.93,.12]].forEach(([m,a]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f*m;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol*a, t+0.01); g.gain.exponentialRampToValueAtTime(0.0001, t+dur/m**0.4);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.1);
+  });
+};
+let nbuf;
+const jingle = (t, v) => {
+  if (!nbuf) { const len = Math.floor(ac.sampleRate*0.08); nbuf = ac.createBuffer(1, len, ac.sampleRate); const d = nbuf.getChannelData(0); for (let i=0;i<len;i++) d[i] = (Math.random()*2-1)*(1-i/len); }
+  const src = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = nbuf; hp.type = 'highpass'; hp.frequency.value = 6000; g.gain.value = v;
+  src.connect(hp); hp.connect(g); g.connect(master); src.start(t);
+};
+const C=523.3,D=587.3,E=659.3,F=698.5,G=784,A=880,Bb=932.3,C2=1046.5,G3=392,C3=261.6,F3=349.2;
+// Jingle Bells (public domain, 1857): chorus, verse, chorus
+const chorus1 = [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+const chorus2 = [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[G,1],[G,1],[F,1],[D,1],[C,4]];
+const verse = [[G3,1],[E,1],[D,1],[C,1],[G3,3],[G3,.5],[G3,.5],[G3,1],[E,1],[D,1],[C,1],[A/2,4],[A/2,1],[F,1],[E,1],[D,1],[G3*1.0,4],[G,1],[G,1],[F,1],[D,1],[E,4]];
+const song = [...chorus1, ...chorus2, ...verse, ...chorus1, ...chorus2];
+const stop = () => {
+  if (!master) return;
+  const m = master; m.gain.cancelScheduledValues(ac.currentTime); m.gain.setTargetAtTime(0, ac.currentTime, 0.15);
+  setTimeout(() => m.disconnect(), 800); master = null; playing = false; clearTimeout(stopT);
+  document.body.classList.remove('ringing'); snd.textContent = '\ud83d\udd14'; snd.setAttribute('aria-label','Play the bells');
+};
+const play = () => {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    if (master) stop();
+    master = ac.createGain(); master.gain.value = 1; master.connect(ac.destination);
+    const t = ac.currentTime + 0.05, q = 0.3;
+    let x = t;
+    song.forEach(([f,b]) => { bell(f, x, 1.8, .14); x += b*q; });
+    const total = x - t, beats = Math.round(total / q);
+    for (let k=0;k<beats;k++) { const bt = t + k*q; if (k % 2 === 0) bell(k % 4 === 0 ? C3 : G3, bt, 1.2, .07); jingle(bt, .11); jingle(bt + q/2, .06); }
+    bell(C2, x, 3, .12); bell(C, x, 3, .12); bell(C3, x, 3, .1);
+    playing = true; document.body.classList.add('ringing');
+    snd.textContent = '\ud83d\udd07'; snd.setAttribute('aria-label','Stop the bells');
+    stopT = setTimeout(() => { playing = false; master = null; document.body.classList.remove('ringing'); snd.textContent = '\ud83d\udd14'; snd.setAttribute('aria-label','Play the bells'); }, (total + 3.2) * 1000);
+  } catch (e) {}
+};
+const gate = document.getElementById('gate'), snd = document.getElementById('snd');
+gate.onclick = () => { play(); gate.classList.add('gone'); snd.style.display = 'block'; setTimeout(()=>gate.remove(), 900); };
+snd.onclick = () => playing ? stop() : play();
+}
+</script>
+</body>
+</html>
