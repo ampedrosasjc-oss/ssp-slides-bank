@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maligayang Pasko, SSP Coordinators</title>
-<meta name="claude:search" content="A Christmas greeting page for SSP coordinators across the Philippines and their leader, wishing them a merry Christmas and a restful break. It has a thank-you counter for the team leader, a coordinator bingo card, a joke year-in-review, a work-to-rest mode switch, a Noche Buena plate builder, a Kris Kringle theme generator, joke resolutions, swaying parol lanterns to tap for holiday wishes, a countdown to Christmas and New Year, a break checklist and an out-of-office reply generator. It opens with a tap-to-open cover that rings Christmas bells. It looks like a dark green, dark blue and gold Filipino Christmas card with star lanterns.">
+<meta name="claude:search" content="A Christmas greeting page for SSP coordinators across the Philippines and their leader, wishing them a merry Christmas and a restful break. It has a thank-you counter for the team leader, a coordinator bingo card, a joke year-in-review, a work-to-rest mode switch, a Noche Buena plate builder, a Kris Kringle theme generator, joke resolutions, a group chat escape simulator, a swat-the-requests game, a Christmas raffle wheel, a "Noted po" speed challenge, swaying parol lanterns to tap for holiday wishes, a countdown to Christmas and New Year, a break checklist and an out-of-office reply generator. It opens with a tap-to-open cover that rings Christmas bells. It looks like a dark green, dark blue and gold Filipino Christmas card with star lanterns.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -242,6 +242,71 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
         <p class="hint">Pick one. You probably won't keep it. That's tradition.</p>
         <p id="res">Tap below.</p>
         <div class="row"><button id="resb">New resolution</button><button class="ghost" id="resc">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fun{padding:56px 0;background:var(--deep);color:var(--cream)}
+.fun h2{color:var(--gold)}
+.fun .lead{color:#dbe4f3}
+.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px}
+.fcard{background:var(--cream);color:var(--ink);border:3px solid var(--gold);border-radius:24px;padding:22px}
+.fcard h3{font-size:26px}
+.fcard .hint{color:var(--soft);font-size:15px;margin:4px 0 14px}
+.gc{background:#e9eef6;border:3px solid var(--ink);border-radius:18px;padding:10px;height:230px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;margin-bottom:12px}
+.gc div{background:#fff;border-radius:14px 14px 14px 4px;padding:6px 10px;font-size:14px;max-width:90%;box-shadow:0 1px 0 rgba(0,0,0,.1);animation:pop .25s}
+.gc div b{display:block;font-size:12px;color:var(--red)}
+.gc div.sys{align-self:center;background:var(--gold);font-weight:800;border-radius:99px;text-align:center}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+#gcm{font-weight:800;color:var(--red);min-height:44px;margin:10px 0 0}
+.arena{position:relative;height:300px;background:#e9eef6;border:3px solid var(--ink);border-radius:18px;overflow:hidden;margin-bottom:12px;touch-action:manipulation}
+.arena .req{position:absolute;min-height:0;padding:6px 10px;border-radius:12px;background:#fff;border:2px solid var(--ink);font:800 13px Nunito,sans-serif;white-space:nowrap;box-shadow:3px 3px 0 var(--red)}
+.arena .req.hit{background:var(--red);color:#fff;transform:scale(.6);opacity:0;transition:.25s}
+#ahud{position:absolute;left:10px;top:8px;font:800 15px Nunito,sans-serif;color:var(--deep);z-index:2}
+.wheelw{position:relative;width:min(280px,100%);aspect-ratio:1;margin:0 auto 14px}
+.wptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);border:15px solid transparent;border-top:24px solid var(--ink);z-index:2}
+#rw{width:100%;height:100%;border-radius:50%;border:5px solid var(--ink);position:relative;transition:transform 4.2s cubic-bezier(.15,.8,.2,1);background:conic-gradient(#e3b23c 0 45deg,#0f4d34 0 90deg,#fbf8ef 0 135deg,#0d1f45 0 180deg,#e3b23c 0 225deg,#0f4d34 0 270deg,#fbf8ef 0 315deg,#0d1f45 0)}
+#rw span{position:absolute;left:50%;top:50%;width:46%;margin-top:-9px;transform-origin:0 50%;font:800 13px/18px Nunito,sans-serif;text-align:right;padding-right:8px}
+#rwr{font:700 clamp(20px,3vw,24px)/1.25 "Baloo 2",sans-serif;color:var(--red);min-height:60px;text-align:center;margin:10px 0 0}
+#np{width:100%;min-height:96px;font:800 clamp(26px,5vw,34px) "Baloo 2",sans-serif;border-radius:22px;background:var(--red);color:var(--cream);margin:6px 0 12px}
+#np:active{transform:scale(.97)}
+#npc{font:800 56px/1 "Baloo 2",sans-serif;color:var(--red);text-align:center}
+#npr{font-weight:800;text-align:center;min-height:48px;margin:8px 0 0}
+</style>
+<section class="fun">
+  <div class="wrap">
+    <h2>Coordinator survival games</h2>
+    <p class="lead">Practice for January. Or just play. Mostly just play.</p>
+    <div class="fg2">
+      <div class="fcard">
+        <h3>The GC simulator</h3>
+        <p class="hint">It's break time. The GC is still active. Try to escape.</p>
+        <div class="gc" id="gc"></div>
+        <div class="row"><button id="mute">Mute GC</button><button class="ghost" id="leave">Leave group</button></div>
+        <p id="gcm" aria-live="polite"></p>
+      </div>
+      <div class="fcard">
+        <h3>Swat the "pa-submit po"</h3>
+        <p class="hint">Requests keep popping up. Tap them before they pile up. 20 seconds. Good luck.</p>
+        <div class="arena" id="arena"><div id="ahud">Press start</div></div>
+        <div class="row"><button id="ago">Start</button></div>
+        <p class="out" id="ares" aria-live="polite"></p>
+      </div>
+      <div class="fcard">
+        <h3>Christmas raffle</h3>
+        <p class="hint">Everyone wins! (Some prizes are better than others.)</p>
+        <div class="wheelw"><div class="wptr"></div><div id="rw"></div></div>
+        <div class="row" style="justify-content:center"><button id="rwb">Spin the raffle</button></div>
+        <p id="rwr" aria-live="polite"></p>
+      </div>
+      <div class="fcard">
+        <h3>"Noted po" speed challenge</h3>
+        <p class="hint">How many times can you say "Noted po" in 10 seconds? This is the most important skill of the job.</p>
+        <div id="npc">0</div>
+        <button id="np">Noted po!</button>
+        <p id="npr" aria-live="polite">Tap the button to start.</p>
       </div>
     </div>
   </div>
@@ -505,6 +570,92 @@ const play = () => {
 const gate = document.getElementById('gate'), snd = document.getElementById('snd');
 gate.onclick = () => { play(); gate.classList.add('gone'); snd.style.display = 'block'; setTimeout(()=>gate.remove(), 900); };
 snd.onclick = () => playing ? stop() : play();
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const pick = l => l[Math.floor(Math.random()*l.length)];
+
+// GC simulator
+const who = ['Coordinator Luzon','Coordinator Visayas','Coordinator Mindanao','Coordinator NCR','Miss Kimmy','Unknown number'];
+const lines = ['Good day po! Quick reminder lang po…','Merry Christmas po! 🎄 Also, may I follow up po sa report?','Pa-confirm po kung natanggap ang email.','Kindly disregard my previous message po.','Noted po.','Noted po.','Noted po.','Hello po, saan po ulit yung link?','*sent a 47-page PDF*','Happy holidays! Reminder: deadline is January 2. 🙂','Sorry to disturb po during the break…','Thank you po!','Ma\u2019am/Sir quick question lang po','*sent a sticker*','Is this the final template po? Or final_final?'];
+const gc = $('gc');
+const add = (n, t, sys) => { const d = document.createElement('div'); if (sys) d.className = 'sys'; d.innerHTML = sys ? '' : '<b></b>'; if (!sys) d.querySelector('b').textContent = n; d.append(t); gc.append(d); while (gc.children.length > 6) gc.firstChild.remove(); };
+let muteLvl = 0, gcT;
+const tick = () => { add(pick(who), pick(lines)); gcT = setTimeout(tick, muteLvl >= 3 ? 9000 : 1600 + Math.random()*1400); };
+tick();
+const mutes = ['Muted for 8 hours. The GC has noticed.','Muted for 1 week. Messages still arriving. Telepathically.','Muted until January. Peace achieved. For 4 seconds.','Miss Kimmy has unmuted you for an "important announcement." It was a Christmas greeting. Wholesome. Still.'];
+$('mute').onclick = () => {
+  $('gcm').textContent = mutes[Math.min(muteLvl, mutes.length-1)];
+  if (muteLvl === 3) { add('', 'Miss Kimmy: Merry Christmas po sa lahat! Rest well. 🎄', true); }
+  muteLvl++;
+  if (muteLvl === 3) { clearTimeout(gcT); gcT = setTimeout(tick, 4000); }
+};
+const leaves = ['You cannot leave. You are needed.','Error: Your role as coordinator prevents leaving this group.','You left the group. You were added back 0.3 seconds later.','Leave request sent to Miss Kimmy. Status: pending (until forever).'];
+let li = 0;
+$('leave').onclick = () => { $('gcm').textContent = leaves[li++ % leaves.length]; if (li % leaves.length === 3) add('', 'Coordinator added you back', true); };
+
+// Swat game
+const reqs = ['Pa-submit po','Pa-check po','Pa-resend po','Pa-revise po','Pa-sign po','Pa-confirm po','Pa-update po','Quick lang po','URGENT po','Deadline today po'];
+const arena = $('arena');
+let score = 0, left = 0, spawnT, clockT, live = false;
+const spawn = () => {
+  if (!live) return;
+  const b = document.createElement('button'); b.className = 'req'; b.textContent = pick(reqs);
+  b.style.left = Math.random()*(arena.clientWidth - 130) + 'px'; b.style.top = (30 + Math.random()*(arena.clientHeight - 70)) + 'px';
+  b.onclick = () => { if (b.classList.contains('hit')) return; score++; b.classList.add('hit'); setTimeout(() => b.remove(), 250); $('ahud').textContent = `Swatted: ${score} · ${left}s`; };
+  arena.append(b);
+  const pile = arena.querySelectorAll('.req:not(.hit)').length;
+  if (pile >= 12) { end(true); return; }
+  spawnT = setTimeout(spawn, Math.max(260, 750 - (20-left)*25));
+};
+const end = buried => {
+  live = false; clearTimeout(spawnT); clearInterval(clockT);
+  const pile = arena.querySelectorAll('.req:not(.hit)').length;
+  $('ahud').textContent = 'Game over';
+  $('ares').textContent = buried ? `Buried under ${pile} requests. Realistic. Swatted: ${score}.` :
+    score >= 35 ? `${score} swatted! You are ready for January. Unfortunately.` :
+    score >= 20 ? `${score} swatted. Solid. ${pile} left for "tomorrow na lang."` :
+    `${score} swatted. The requests won. They always win. Merry Christmas anyway.`;
+  $('ago').textContent = 'Play again';
+};
+$('ago').onclick = () => {
+  arena.querySelectorAll('.req').forEach(x => x.remove());
+  score = 0; left = 20; live = true; $('ares').textContent = ''; $('ahud').textContent = `Swatted: 0 · 20s`;
+  clearInterval(clockT); clockT = setInterval(() => { left--; $('ahud').textContent = `Swatted: ${score} · ${left}s`; if (left <= 0) end(false); }, 1000);
+  spawn();
+};
+
+// Raffle
+const prizes = [['1 ream of bond paper','Practical. Emotional. Perfect.'],['Extended deadline','(It\u2019s fake. Sorry.)'],['A day with no memo','Rarest prize. Legendary.'],['Tumbler #47','To join tumblers #1 to #46.'],['Miss Kimmy\u2019s approval','The real grand prize.'],['Free "Noted po"','Use it wisely.'],['Ham (imaginary)','Smells amazing. Isn\u2019t real.'],['Full night of sleep','Valid until January 2.']];
+const short = ['Bond paper','Extension','No-memo day','Tumbler #47','Approval','Noted po','Ham','Full sleep'];
+const rw = $('rw');
+rw.innerHTML = prizes.map((p,i) => `<span style="transform:rotate(${i*45+22.5-90}deg);color:${['#0b1a2e','#fbf8ef','#0b1a2e','#fbf8ef'][i%4]}">${short[i]}</span>`).join('');
+let rot = 0, spinning = false;
+$('rwb').onclick = () => {
+  if (spinning) return; spinning = true; $('rwr').textContent = 'Spinning… the suspense…';
+  rot += 1800 + Math.floor(Math.random()*360); rw.style.transform = `rotate(${rot}deg)`;
+  setTimeout(() => { const a = (360 - rot % 360) % 360, p = prizes[Math.floor(a/45)]; $('rwr').textContent = `You won: ${p[0]}! ${p[1]}`; spinning = false; }, 4300);
+};
+
+// Noted po challenge
+let n = 0, running = false, best = 0, endT;
+try { best = +localStorage.getItem('ssp-noted') || 0; } catch (e) {}
+const np = $('np');
+np.onclick = () => {
+  if (!running && n > 0) { n = 0; }
+  if (!running) {
+    running = true; n = 0; $('npr').textContent = 'GO GO GO. Noted po. Noted po.';
+    endT = setTimeout(() => {
+      running = false;
+      if (n > best) { best = n; try { localStorage.setItem('ssp-noted', best); } catch (e) {} }
+      $('npr').textContent = (n >= 70 ? `${n}! Certified Noted Po Master. Miss Kimmy is proud.` : n >= 45 ? `${n}. Very professional. Very noted.` : n >= 20 ? `${n}. Respectable. You have been resting.` : `${n}. Break mode is working. Good.`) + ` Best: ${best}. Tap to try again.`;
+      np.textContent = 'Noted po!';
+    }, 10000);
+  }
+  n++; $('npc').textContent = n; np.textContent = pick(['Noted po!','Noted po!','Noted po!','Noted po!!','NOTED PO']);
+};
 }
 </script>
 </body>
